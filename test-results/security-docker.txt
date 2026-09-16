@@ -1,0 +1,10 @@
+ Container fixplesk-security-offline-lab-tests-1  Creating
+ Container fixplesk-security-offline-lab-tests-1  Created
+Attaching to tests-1
+tests-1  | ........................................................................ [ 70%]
+tests-1  | ..............................                                           [100%]
+tests-1  | 102 passed in 0.75s
+[Ktests-1 exited with code 0
+Aborting on container exit...
+ Container fixplesk-security-offline-lab-tests-1  Stopping
+ Container fixplesk-security-offline-lab-tests-1  Stopped

@@ -124,3 +124,23 @@ https://developer.wordpress.org/cli/commands/maintenance-mode/is-active/
 ## Dodatkowy model docroot 0.3.0
 
 lab/docroot_twin.py utrzymuje parametr docroot, rewizję i syntetyczny dziennik w pamięci. Testuje obsługiwaną składnię, izolację tenantów, nieznany skutek zapisu i konflikt rollbacku. Nie uruchamia Pleska, PHP ani HTTP; nie jest pełnym emulatorem URI-twin. Profil docker/compose.offline.yml uruchamia tests/offline z network_mode: none. Budowanie wymaga zależności. Nowego profilu Docker tutaj nie uruchomiono. Istniejące scenariusze prawdziwego lokalnego HTTP twin pozostały w regresji.
+
+## Demo jedną komendą (2026-09-16)
+
+`scripts/demo_twin.sh` uruchamia `docker/compose.demo.yml`: kontener bliźniaka
+(`Dockerfile.twin`, sieć wewnętrzna, read-only, cap_drop ALL) oraz kontener demo
+(`Dockerfile.demo`, tylko zależności runtime), który wykonuje `scripts/demo_llm_twin.py`:
+reset bliźniaka z wybraną usterką, offline diagnoza, podgląd dostawcy LLM, a po ustawieniu
+`DEEPSEEK_API_KEY` lub `OPENROUTER_API_KEY` — jedna doradcza odpowiedź modelu.
+Bez kluczy przepływ kończy się na diagnozie offline i podglądzie payloadu (kontrakt llm-preview).
+
+```bash
+DEEPSEEK_API_KEY=sk-... bash scripts/demo_twin.sh          # deepseek-flash (V4.1 Flash)
+OPENROUTER_API_KEY=sk-or-... bash scripts/demo_twin.sh      # openrouter/z-ai/glm-5.3
+bash scripts/demo_twin.sh                                   # tylko offline + preview
+```
+
+Wynik weryfikacji 2026-09-16: tests (744), offline-docker (187), twin-docker (pełny
+pakiet w kontenerze), guard-docker (111), security-docker (102), real-wordpress (CI)
+oraz demo_twin.sh — wszystkie zielone lokalnie i na GitHub Actions; raporty w
+`test-results/` i `docs/validation*/`.

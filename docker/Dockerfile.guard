@@ -5,6 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp
 WORKDIR /app
 COPY . /app
 # Build needs network or an approved mirror. Runtime intentionally has no network.
-RUN python -m pip install --no-cache-dir . 'pytest>=8,<10'
+RUN python -m pip install --no-cache-dir . 'pytest>=8,<10' \
+    && useradd --uid 65532 --no-create-home --home-dir /tmp --shell /usr/sbin/nologin guard
 USER 65532:65532
 CMD ["python", "-m", "pytest", "tests/assurance", "-q", "-p", "no:cacheprovider"]

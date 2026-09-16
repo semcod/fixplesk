@@ -1,0 +1,12 @@
+# Indeks dokumentacji fixplesk
+
+Dokumenty trwałe: `docs/information/<id>.md`; analizy: `docs/analysis/<id>.md`;
+decyzje: `docs/decisions/<id>.md`; plany refaktoryzacji: `docs/refactoring/<id>.md`.
+
+| Dokument | Rodzaj | Opis |
+|---|---|---|
+| [analysis/llm-benchmark.md](analysis/llm-benchmark.md) | analiza | Metodologia i wyniki benchmarku doradczego LLM (DeepSeek V4.1 Flash vs z.ai GLM-5.3); v1.0.0, 2026-09-16 |
+
+Dokumentacja historyczna projektu (README, ARCHITECTURE, DEEPSEEK, DIGITAL_TWIN,
+PRIVACY, SECURITY i pozostałe pliki w `docs/`) zachowuje dotychczasowe nazewnictwo;
+nowe analizy przyjmują strukturę katalogową powyżej.

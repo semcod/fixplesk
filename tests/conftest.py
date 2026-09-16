@@ -32,16 +32,20 @@ class FakeRunner:
 
 def _fixture_unix_user() -> str:
     euid = os.geteuid()
-    if euid != 0:
-        return pwd.getpwuid(euid).pw_name
-    for name in ("alice", "nobody"):
+    try:
+        current = pwd.getpwuid(euid)
+    except KeyError:
+        current = None
+    if current is not None and current.pw_uid != 0:
+        return current.pw_name
+    for name in ("alice", "guard", "nobody"):
         try:
             entry = pwd.getpwnam(name)
         except KeyError:
             continue
         if entry.pw_uid != 0:
             return name
-    return pwd.getpwuid(euid).pw_name
+    return "nobody"
 
 
 @pytest.fixture

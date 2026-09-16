@@ -26,6 +26,42 @@ Konfiguracja: `examples/deepseek/llm-section.toml`; pełne demo:
 `examples/deepseek/config.toml`. Poprzednie artefakty: `history/0.5.0/dist/`.
 Wyniki bieżącej weryfikacji: `docs/TESTING_0.6.0.md`.
 
+## Laboratorium Docker: cyfrowy bliźniak i doradca LLM jedną komendą
+
+`bash scripts/demo_twin.sh` uruchamia w izolowanym Dockerze deterministyczny bliźniak
+Plesk/WordPress (sieć wewnętrzna, read-only, `cap_drop: ALL`) i kontener demo, który
+wstrzykuje usterkę, wykonuje offline diagnozę, a po podaniu klucza wysyła jeden
+zminimalizowany payload doradczy do wybranego modelu. Bez kluczy przepływ jest w pełni
+offline i kończy się podglądem kontraktu dostawcy (`llm-preview`).
+
+```bash
+DEEPSEEK_API_KEY=sk-... bash scripts/demo_twin.sh        # deepseek-flash (V4.1 Flash, direct)
+OPENROUTER_API_KEY=sk-or-... bash scripts/demo_twin.sh    # openrouter/z-ai/glm-5.3 (ZDR)
+bash scripts/demo_twin.sh                                 # offline + preview, bez kluczy
+```
+
+Pozostałe profile izolowane: `scripts/test_offline_docker.sh` (network_mode: none),
+`scripts/test_twin_docker.sh` (pełny pakiet testów wobec bliźniaka),
+`scripts/test_guard_docker.sh`, `scripts/test_security_docker.sh`,
+`scripts/test_wordpress_docker.sh` (prawdziwy WordPress). Szczegóły: `docs/DIGITAL_TWIN.md`.
+
+## Benchmark doradczy LLM: DeepSeek V4.1 Flash vs z.ai GLM-5.3
+
+`scripts/benchmark_llm.py` porównuje silniki na tych samych scenariuszach (załączone
+snapshoty + usterki syntetycznego bliźniaka), mierząc skuteczność walidacji `Advice`,
+latencję, zużycie tokenów i koszt. Ceny wariantów OpenRouter pobierane są na żywo;
+klucze tylko ze środowiska.
+
+```bash
+python scripts/benchmark_llm.py --selftest                        # bez sieci i kluczy
+DEEPSEEK_API_KEY=... OPENROUTER_API_KEY=... \
+  python scripts/benchmark_llm.py --repeats 3                     # właściwy pomiar
+```
+
+Wyniki trafiają do `test-results/llm-benchmark.{json,md}`; metodologia i status:
+`docs/analysis/llm-benchmark.md`. z.ai nie ma dedykowanego adaptera bezpośredniego —
+modele GLM są osiągalne przez OpenRouter z wymuszonym routingiem ZDR.
+
 ## Funkcje zachowane z 0.5.0
 
 | Funkcja | Implementacja | Granica |
