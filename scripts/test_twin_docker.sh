@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p test-results
+chmod 0777 test-results
 compose=(docker compose -f docker/compose.twin.yml)
 cleanup() { "${compose[@]}" down --volumes --remove-orphans; }
 trap cleanup EXIT

@@ -30,13 +30,27 @@ class FakeRunner:
         return CommandResult(tuple(argv), *result)
 
 
+def _fixture_unix_user() -> str:
+    euid = os.geteuid()
+    if euid != 0:
+        return pwd.getpwuid(euid).pw_name
+    for name in ("alice", "nobody"):
+        try:
+            entry = pwd.getpwnam(name)
+        except KeyError:
+            continue
+        if entry.pw_uid != 0:
+            return name
+    return pwd.getpwuid(euid).pw_name
+
+
 @pytest.fixture
 def config(tmp_path):
     return Config(principal=Principal(id="operator", role="admin", tenant_id="admin"),
                   state_dir=tmp_path / "state",
                   targets=[Target(domain="example.com", tenant_id="tenant-a", subscription_id="sub-a",
                                   domain_id=1, plesk_client_id=5, document_root=tmp_path / "site",
-                                  unix_user=pwd.getpwuid(os.geteuid()).pw_name, allowed_roots=[tmp_path],
+                                  unix_user=_fixture_unix_user(), allowed_roots=[tmp_path],
                                   instance_id=7, php_version="8.2", php_handler="plesk-php82-fpm",
                                   php_fpm_socket=tmp_path / "php.sock", php_fpm_service="plesk-php82-fpm.service",
                                   allowed_php_handlers=["plesk-php82-fpm"],

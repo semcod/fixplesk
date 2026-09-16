@@ -31,7 +31,8 @@ llm = ["litellm>=1.70,<2"]
 graphs = ["networkx>=3.2,<4"]
 analysis = ["scikit-learn>=1.4,<2"]
 solver = ["z3-solver>=4.13,<5"]
-dev = ["pytest>=8,<10", "pytest-cov>=5,<8", "build>=1.2,<2", "ruff>=0.11,<1",
+ dev = ["pytest>=8,<10", "pytest-cov>=5,<8", "build>=1.2,<2", "ruff>=0.11,<1",
+    "setuptools>=77",
     "goal>=2.1.0; python_version >= '3.12'",
     "costs>=0.1.53; python_version >= '3.9'",
 ]
