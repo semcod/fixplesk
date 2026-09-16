@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "kind": "file_audit",
+  "domain": "demo.test",
+  "tenant": "demo-tenant",
+  "root": "/mnt/data/work05/demo05-complete/synthetic-site",
+  "started_at": "2026-09-15T20:41:52.622394+00:00",
+  "limits": {
+    "max_entries": 20000,
+    "max_depth": 24,
+    "max_file_bytes": 8000000,
+    "max_total_bytes": 128000000,
+    "max_seconds": 60.0,
+    "large_file_bytes": 50000000
+  },
+  "entries": [
+    {
+      "path": "wp-admin",
+      "kind": "directory",
+      "device": 28,
+      "inode": 1313601,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 1517,
+      "size": 4096,
+      "mtime_ns": 1789504910462853910,
+      "ctime_ns": 1789504910462853910,
+      "nlink": 2,
+      "sha256": null,
+      "hash_complete": false,
+      "signals": [
+        {
+          "code": "special_mode_bits",
+          "strength": "measured",
+          "note": "Setuid/setgid wymaga oceny; nie usuwaj flag automatycznie."
+        }
+      ]
+    },
+    {
+      "path": "wp-content",
+      "kind": "directory",
+      "device": 28,
+      "inode": 1313570,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 1517,
+      "size": 4096,
+      "mtime_ns": 1789504910462853910,
+      "ctime_ns": 1789504910462853910,
+      "nlink": 3,
+      "sha256": null,
+      "hash_complete": false,
+      "signals": [
+        {
+          "code": "special_mode_bits",
+          "strength": "measured",
+          "note": "Setuid/setgid wymaga oceny; nie usuwaj flag automatycznie."
+        }
+      ]
+    },
+    {
+      "path": "backup.sql",
+      "kind": "file",
+      "device": 28,
+      "inode": 1313650,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 420,
+      "size": 44,
+      "mtime_ns": 1789504910464118602,
+      "ctime_ns": 1789504910464118602,
+      "nlink": 1,
+      "sha256": "510e5151292a7c3494facf3c0fae6db76c46815458a0220362f5ea0f049d8242",
+      "hash_complete": true,
+      "signals": [
+        {
+          "code": "public_root_sensitive_candidate",
+          "strength": "context",
+          "note": "Artefakt pod document_root. Dost\u0119p HTTP NIE zosta\u0142 sprawdzony."
+        }
+      ]
+    },
+    {
+      "path": "index.php",
+      "kind": "file",
+      "device": 28,
+      "inode": 1313617,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 416,
+      "size": 58,
+      "mtime_ns": 1789504910463630928,
+      "ctime_ns": 1789504912611781386,
+      "nlink": 1,
+      "sha256": "ee86d92c6540200cb2f48494a872282498790b9338c976c24337c9eca92e1e62",
+      "hash_complete": true,
+      "signals": []
+    },
+    {
+      "path": "wp-load.php",
+      "kind": "file",
+      "device": 28,
+      "inode": 1313633,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 420,
+      "size": 0,
+      "mtime_ns": 1789504910463630928,
+      "ctime_ns": 1789504910463630928,
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_complete": true,
+      "signals": [
+        {
+          "code": "empty_critical_file",
+          "strength": "measured",
+          "note": "Pusty istotny plik; nie jest to dow\u00f3d infekcji."
+        }
+      ]
+    },
+    {
+      "path": "wp-content/uploads",
+      "kind": "directory",
+      "device": 28,
+      "inode": 1313585,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 1517,
+      "size": 4096,
+      "mtime_ns": 1789504910464367767,
+      "ctime_ns": 1789504910464367767,
+      "nlink": 2,
+      "sha256": null,
+      "hash_complete": false,
+      "signals": [
+        {
+          "code": "special_mode_bits",
+          "strength": "measured",
+          "note": "Setuid/setgid wymaga oceny; nie usuwaj flag automatycznie."
+        }
+      ]
+    },
+    {
+      "path": "wp-content/uploads/inert.txt",
+      "kind": "file",
+      "device": 28,
+      "inode": 1313665,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 420,
+      "size": 70,
+      "mtime_ns": 1789504910464367767,
+      "ctime_ns": 1789504910464367767,
+      "nlink": 1,
+      "sha256": "cffb1404259d198a3f8d0fd49101e4ace4925cc2efdde3b3c15114ebc34dd344",
+      "hash_complete": true,
+      "signals": [
+        {
+          "code": "php_marker_in_upload",
+          "strength": "heuristic",
+          "note": "Znacznik PHP w pliku uploads; marker nie dowodzi wykonania."
+        },
+        {
+          "code": "encoded_execution_pattern",
+          "strength": "heuristic",
+          "note": "Z\u0142o\u017cony wzorzec dekodowania/wykonania; brak uruchamiania pr\u00f3bki."
+        }
+      ]
+    },
+    {
+      "path": "wp-content/uploads/link",
+      "kind": "symlink",
+      "device": 28,
+      "inode": 1313681,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 511,
+      "size": 26,
+      "mtime_ns": 1789504910464367767,
+      "ctime_ns": 1789504910464367767,
+      "nlink": 1,
+      "sha256": null,
+      "hash_complete": false,
+      "signals": [
+        {
+          "code": "world_writable",
+          "strength": "measured",
+          "note": "POSIX other ma prawo zapisu; sprawd\u017a ACL i to\u017csamo\u015b\u0107 us\u0142ugi."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "path": "wp-content/uploads/link",
+      "reason": "symlink_not_followed"
+    }
+  ],
+  "bytes_read": 172,
+  "checksum_context": {},
+  "scope": "document_root_only",
+  "public_exposure_verified": false,
+  "malware_verdict": "not_determined",
+  "raw_content_stored": false,
+  "notice": "Skan jest odczytowy, nie atomowym snapshotem. Brak trafie\u0144 nie dowodzi czysto\u015bci; brak LLM.",
+  "root_identity": {
+    "device": 28,
+    "inode": 1313554,
+    "uid": 0,
+    "gid": 1001,
+    "mode": 1472,
+    "size": 4096,
+    "mtime_ns": 1789504910463630928,
+    "ctime_ns": 1789504910463630928,
+    "nlink": 4
+  },
+  "missing_expected_files": [],
+  "missing_file_assessment": "unknown_due_to_gaps",
+  "finished_at": "2026-09-15T20:41:52.623446+00:00",
+  "coverage": "partial",
+  "finding_count": 7,
+  "report_digest": "bbd24d79fc4ed839571a431d73beeccf88fff2ad6d6f8fa9956c3e49c4ef8bb8"
+}

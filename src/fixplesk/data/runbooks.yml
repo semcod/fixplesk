@@ -1,0 +1,1751 @@
+schema_version: 1
+reviewed_on: '2026-09-15'
+checks:
+- id: identity.confirmed
+  question: Czy potwierdzono obiekt Plesk i jego zakres?
+  collect: Odczytaj site/subdomain --info oraz metadane właściciela i subskrypcji z uprawnionego API/panelu.
+    Zapisz kod wyjścia; błędy dostępu i timeout traktuj oddzielnie od braku obiektu.
+  expected: Dokładna domena, typ obiektu, parent, konto, subskrypcja i źródło pozytywnej identyfikacji.
+  cost: 1
+  warning: ''
+- id: cli.www_root_supported
+  question: Czy lokalna pomoc dokumentuje -www-root?
+  collect: Zachowaj plesk bin site --help oraz plesk bin subdomain --help. Użyj capability-check; żadnego próbnego
+    zapisu.
+  expected: Osobny token --update albo -u oraz -www-root, a dla subdomain również -domain; zgodność z danym
+    narzędziem.
+  cost: 1
+  warning: ''
+- id: cli.option_rejected
+  question: Czy poprzednia komenda rzeczywiście odrzuciła opcję?
+  collect: Sprawdź stderr i exit code konkretnego wywołania. Zachowaj argumenty bez haseł.
+  expected: Unknown/unrecognized option odnoszące się do opcji polecenia, nie wyjątek aplikacji.
+  cost: 1
+  warning: ''
+- id: cli.access_ok
+  question: Czy konto ma dostęp do odczytu Plesk?
+  collect: Sprawdź kod wyniku polecenia informacyjnego i zgodność roli. Nie zmieniaj roli automatycznie.
+  expected: Odczyt zaakceptowany; permission denied nie jest not found.
+  cost: 1
+  warning: ''
+- id: paths.current_exists
+  question: Czy skonfigurowany docroot istnieje?
+  collect: Sprawdź dokładny document_root z Plesk przez stat/readlink jako administrator oraz możliwość przejścia
+    po katalogach jako użytkownik witryny.
+  expected: Istnienie katalogu to osobny fakt od prawa jego odczytu.
+  cost: 1
+  warning: ''
+- id: paths.candidate_unique
+  question: Czy znaleziono dokładnie jeden właściwy katalog witryny?
+  collect: Przeszukaj wyłącznie zatwierdzony katalog subskrypcji. Zestaw pliki core, Toolkit instance ID i
+    site URL; uwzględnij staging.
+  expected: Jedna jednoznacznie związana z domeną instalacja; nie wybieraj pierwszego wyniku find.
+  cost: 2
+  warning: ''
+- id: paths.inside_subscription
+  question: Czy docelowa ścieżka i jej realpath pozostają w subskrypcji?
+  collect: Porównaj komponenty ścieżki i wynik readlink -e/realpath. Sprawdź symlinki i tożsamość właściciela.
+  expected: Brak wyjścia poza root, traversal i wskazania innego tenanta.
+  cost: 1
+  warning: ''
+- id: paths.wp_layout_confirmed
+  question: Czy potwierdzono układ WordPress i wejście index.php?
+  collect: Sprawdź wp-load.php, wp-settings.php, wp-admin, wp-includes/version.php i index.php bez uruchamiania
+    PHP. wp-config.php może być wyżej; core może leżeć w podkatalogu.
+  expected: Powiązanie wejścia HTTP z instalacją core; sam wp-config.php nie wystarcza.
+  cost: 2
+  warning: ''
+- id: paths.access_ok
+  question: Czy użytkownik puli i serwera może odczytać katalog?
+  collect: Sprawdź namei/stat, UID/GID, ACL i polityki MAC na dokładnej ścieżce. Nie używaj chmod 777.
+  expected: Możliwe przejście przez rodziców i odczyt wymaganych plików.
+  cost: 1
+  warning: ''
+- id: paths.vhost_matches
+  question: Czy wygenerowany vhost wskazuje oczekiwany katalog?
+  collect: Porównaj ustawienia panelu/API z aktywną konfiguracją vhost i hostem żądania, uwzględniając proxy.
+  expected: Zgodność identyfikatora domeny i ścieżki Plesk z konfiguracją serwera.
+  cost: 2
+  warning: ''
+- id: fpm.handler_registered
+  question: Czy handler PHP istnieje i jest przypisany do witryny?
+  collect: Sprawdź plesk bin php_handler --list, handler ID i powiązaną jednostkę/pulę. Nie zgaduj wersji usługi.
+  expected: Dokładne powiązanie witryna → handler → pula → service → socket.
+  cost: 1
+  warning: ''
+- id: fpm.service_active
+  question: Czy właściwa jednostka FPM jest aktywna?
+  collect: Odczytaj status jawnie zidentyfikowanej jednostki systemd oraz jej dziennik.
+  expected: Stan konkretnej jednostki; działanie procesu nie potwierdza zdrowia aplikacji.
+  cost: 1
+  warning: ''
+- id: fpm.socket_exists
+  question: Czy istnieje rzeczywisty socket nasłuchującej puli?
+  collect: Sprawdź typ pliku socket, nasłuch i ścieżkę listen w puli oraz proxy vhost.
+  expected: Socket UNIX lub prawidłowy adres TCP; nie zwykły plik o tej samej nazwie.
+  cost: 1
+  warning: ''
+- id: fpm.socket_matches
+  question: Czy proxy i pula wskazują ten sam endpoint?
+  collect: Porównaj konfigurację Apache/nginx z listen puli, UID/GID i ACL socketu.
+  expected: Ten sam endpoint i prawo dostępu procesu proxy.
+  cost: 2
+  warning: ''
+- id: fpm.config_valid
+  question: Czy konfiguracja dokładnej wersji PHP-FPM przechodzi test?
+  collect: Użyj trybu testu konfiguracji właściwego binarnego PHP-FPM po lokalnym --help. Nie restartuj na
+    ślepo.
+  expected: Test konfiguracji bez zastosowania zmian zakończony poprawnie.
+  cost: 2
+  warning: ''
+- id: scope.shared_reviewed
+  question: Czy oceniono wpływ na pozostałe domeny?
+  collect: Zidentyfikuj inne pule/domeny korzystające z usługi, cache, bazy lub handlera. Uzgodnij okno i monitoring.
+  expected: Lista zależności i zatwierdzony zakres; restart współdzielony wymaga osobnej zgody.
+  cost: 3
+  warning: ''
+- id: load.pool_saturated
+  question: Czy limit puli pokrywa się czasowo z awarią?
+  collect: Zestaw pm.max_children, aktywne procesy, kolejkę i liczby żądań w tym samym oknie czasu.
+  expected: Spójne pomiary, nie pojedyncza historyczna linia logu.
+  cost: 2
+  warning: ''
+- id: load.slow_dependency
+  question: Czy slowlog/trace wskazuje wolny SQL lub zewnętrzne API?
+  collect: Skoreluj request ID/czas z PHP slowlog, opóźnieniami bazy i integracji. Ogranicz dane osobowe.
+  expected: Powtarzalny wolny komponent, nie tylko ogólny timeout.
+  cost: 3
+  warning: ''
+- id: load.memory_headroom
+  question: Czy RAM/cgroup ma zapas na proponowaną konfigurację?
+  collect: Oblicz konserwatywny budżet z RSS pracowników, liczby procesów, RAM innych usług i limitu konta.
+  expected: Nowy limit mieści się w budżecie; brak OOM i presji pamięci.
+  cost: 2
+  warning: ''
+- id: upstream.endpoint_correct
+  question: Czy upstream wskazuje właściwą usługę i port?
+  collect: Porównaj nginx upstream, konfigurację proxy i rzeczywisty nasłuch. Nie zakładaj, że upstream jest
+    FPM.
+  expected: Zgodne adresy i protokoły; brak pomylenia Apache, FPM i innego backendu.
+  cost: 1
+  warning: ''
+- id: upstream.reachable
+  question: Czy upstream jest osiągalny z procesu proxy?
+  collect: Sprawdź nasłuch, politykę połączeń i dziennik docelowej usługi. Odróżnij connect refused od timeout.
+  expected: Osiągalność w odpowiednim kontekście konta/sieci.
+  cost: 2
+  warning: ''
+- id: wp.plugin_attributed
+  question: Czy błąd da się powiązać z jedną wtyczką?
+  collect: Powiąż stack trace, wersję, ostatni deploy i reprodukcję na staging. Nazwa w ścieżce nie jest sama
+    dowodem winy.
+  expected: Jedna wskazana wtyczka i ograniczony, powtarzalny test.
+  cost: 3
+  warning: ''
+- id: wp.recent_deploy
+  question: Czy początek błędów pokrywa się z wdrożeniem?
+  collect: Porównaj historię wdrożeń i wersji z pierwszym wystąpieniem błędu, nie tylko mtime pliku.
+  expected: Udokumentowane zdarzenie zmiany i korelacja czasowa.
+  cost: 1
+  warning: ''
+- id: wp.php_compatible
+  question: Czy kod i wtyczki wspierają aktywne PHP?
+  collect: Porównaj jawne wymagania wersji PHP dla core i wskazanych komponentów z wersją handlera.
+  expected: Brak znanej sprzeczności wymagań; test staging nadal potrzebny.
+  cost: 2
+  warning: ''
+- id: wp.maintenance_active
+  question: Czy maintenance jest aktualnie aktywny?
+  collect: Odczytaj stan maintenance i wiek artefaktu właściwej instalacji; odróżnij WordPress od trybu serwisowego
+    Plesk.
+  expected: Wskazana warstwa faktycznie obsługuje maintenance.
+  cost: 1
+  warning: ''
+- id: wp.update_running
+  question: Czy trwa aktualizacja albo migracja?
+  collect: Sprawdź zadania Toolkit, deploy, procesy i blokady aktualizacji. Brak widocznego procesu nie zawsze
+    kończy zdalny task.
+  expected: Pozytywne potwierdzenie trwającej pracy albo świeże potwierdzenie jej zakończenia.
+  cost: 2
+  warning: ''
+- id: wp.multisite
+  question: Czy instalacja działa jako multisite?
+  collect: Sprawdź konfigurację sieci bez ujawniania sekretów oraz zakres konkretnej zmiany.
+  expected: Wartość jawna; brak danych nie oznacza pojedynczej witryny.
+  cost: 1
+  warning: ''
+- id: db.reachable
+  question: Czy serwer bazy odpowiada?
+  collect: Odczytaj status właściwego endpointu bazy/socketu. Nie wypisuj hasła, nie skanuj innych tenantów.
+  expected: Połączenie transportowe i poprawny endpoint; osobno uwierzytelnienie.
+  cost: 2
+  warning: ''
+- id: db.auth_ok
+  question: Czy właściwe konto bazy ma dostęp do swojej bazy?
+  collect: Sprawdź lokalnie uwierzytelnienie i grants dla tej aplikacji. Nie resetuj wspólnego hasła.
+  expected: Połączenie i minimalne wymagane uprawnienia bez ujawniania poświadczeń.
+  cost: 2
+  warning: ''
+- id: db.endpoint_matches
+  question: Czy DB_HOST odpowiada zarejestrowanemu serwerowi?
+  collect: Porównaj host, port/socket i mapę bazy w Plesk. Użyj redagowanych metadanych wp-config.
+  expected: Ten sam zatwierdzony endpoint; localhost/socket i TCP mogą być różne.
+  cost: 1
+  warning: ''
+- id: db.corruption_confirmed
+  question: Czy potwierdzono uszkodzenie tabel?
+  collect: Oceń wynik kontroli bazy i log silnika w oknie diagnostycznym; wp db check uruchamia mysqlcheck.
+  expected: Konkretny silnik i tabela z błędem, nie tylko ogólny komunikat.
+  cost: 4
+  warning: Kontrola może obciążać/ blokować tabele; nie traktuj jej jako bezkosztowej sondy.
+- id: db.myisam
+  question: Czy uszkodzona tabela jest MyISAM?
+  collect: Odczytaj silnik konkretnej tabeli. Nie zakładaj go na podstawie wersji WordPress.
+  expected: Potwierdzony silnik; dla InnoDB inna procedura odzyskiwania.
+  cost: 1
+  warning: ''
+- id: backup.restore_tested
+  question: Czy istnieje odpowiednia kopia i sprawdzona procedura odtworzenia?
+  collect: Sprawdź zakres, integralność, czas kopii oraz próbę restore na odizolowanym staging. Manifest pliku
+    nie dowodzi spójności aplikacji.
+  expected: Odtworzone pliki+baza+konfiguracja lub właściwy preimage dla danej zmiany.
+  cost: 5
+  warning: ''
+- id: storage.bytes_exhausted
+  question: Czy wyczerpały się wolne bajty?
+  collect: Odczytaj df dla właściwego mountu i limity konta, bez usuwania plików.
+  expected: Brak miejsca na mount powiązanym z błędem.
+  cost: 1
+  warning: ''
+- id: storage.inodes_exhausted
+  question: Czy wyczerpały się inode?
+  collect: Odczytaj df -i dla właściwego systemu plików.
+  expected: Brak inode, także przy wolnych gigabajtach.
+  cost: 1
+  warning: ''
+- id: storage.quota_exceeded
+  question: Czy limit subskrypcji/użytkownika został przekroczony?
+  collect: Sprawdź quota konta i limity Plesk, nie myl ich z pojemnością maszyny.
+  expected: Konkretny limit blokujący zapis.
+  cost: 1
+  warning: ''
+- id: storage.mount_healthy
+  question: Czy właściwy mount jest obecny i zapisywalny?
+  collect: Sprawdź mount, read-only, błędy I/O oraz stan wolumenu przed mkdir lub restore.
+  expected: Brak zaginionego mountu i błędów urządzenia.
+  cost: 2
+  warning: ''
+- id: security.mac_denial
+  question: Czy SELinux/AppArmor odrzuca operację?
+  collect: Odczytaj ograniczony fragment audytu dla procesu i pliku. Nie wyłączaj całej polityki.
+  expected: Konkretne naruszenie reguły MAC, nie przypuszczenie.
+  cost: 2
+  warning: ''
+- id: security.open_basedir_denial
+  question: Czy PHP open_basedir blokuje wymaganą ścieżkę?
+  collect: Porównaj komunikat PHP, realpath i wartości PHP dla tej witryny.
+  expected: Wymagana ścieżka poza dozwolonym zakresem danego handlera.
+  cost: 1
+  warning: ''
+- id: waf.limit_hit
+  question: Czy audit WAF potwierdza przekroczenie limitu body?
+  collect: Porównaj fazę reguły, limit request/response i rozmiar tej samej transakcji.
+  expected: Konkretny limit, faza i identyfikator transakcji; request to nie response.
+  cost: 2
+  warning: ''
+- id: waf.false_positive
+  question: Czy blokowane żądanie jest potwierdzonym poprawnym ruchem?
+  collect: Odtwórz minimalne legalne żądanie na staging i oceń ID reguły, URI oraz dane bez sekretów.
+  expected: Przejrzany false positive, nie tylko skarga użytkownika.
+  cost: 4
+  warning: ''
+- id: waf.scoped_exception
+  question: Czy wyjątek da się ograniczyć i odwrócić?
+  collect: Ustal host, URI, ID, czas wygaśnięcia i poprzednią konfigurację. Oceń dostępne mechanizmy wersji
+    WAF.
+  expected: Najmniejszy zakres oraz monitorowanie; bez wyłączenia całej zapory.
+  cost: 3
+  warning: ''
+- id: toolkit.instance_matches
+  question: Czy ID Toolkit wskazuje tę domenę i ścieżkę?
+  collect: Odczytaj informacje instancji i porównaj dokładny URL, ścieżkę, tenant i subskrypcję.
+  expected: Jednoznaczna zgodność; odkrycie ID nie przyznaje dostępu.
+  cost: 1
+  warning: ''
+- id: toolkit.metadata_stale
+  question: Czy aplikacja działa, lecz metadane Toolkit są nieaktualne?
+  collect: Porównaj metadane ze stanem plików i kontrolowanym testem aplikacji.
+  expected: Rozbieżność rejestru przy działającej aplikacji, nie uszkodzenie plików.
+  cost: 2
+  warning: ''
+- id: integrity.manifest_trusted
+  question: Czy manifest checksum pasuje do wersji i locale?
+  collect: Sprawdź pochodzenie lokalnego manifestu, wersję, locale i podpis/hash z zaufanego źródła.
+  expected: Właściwy manifest; jego brak offline to UNKNOWN, nie mismatch.
+  cost: 2
+  warning: ''
+- id: integrity.mismatch_reproduced
+  question: Czy niezgodność jest powtarzalna?
+  collect: Porównaj pliki z zaufanym manifestem; zachowaj kopię dowodową i metadane.
+  expected: Dokładna lista plików i sum bez nadpisywania.
+  cost: 3
+  warning: ''
+- id: integrity.intentional_change
+  question: Czy zmodyfikowany plik pochodzi z zatwierdzonego deploy?
+  collect: Porównaj repozytorium/release artefact z plikiem. Brak potwierdzenia nie dowodzi włamania.
+  expected: Pochodzenie zmiany udokumentowane; przegląd bezpieczeństwa pozostaje niezależny.
+  cost: 3
+  warning: ''
+- id: tls.name_matches
+  question: Czy certyfikat pasuje do SNI i nazwy hosta?
+  collect: Odczytaj certyfikat dla dokładnego SNI, nie samego adresu IP.
+  expected: Host należy do SAN; wildcard ma ograniczony zakres.
+  cost: 1
+  warning: ''
+- id: tls.time_valid
+  question: Czy zegar i okres ważności certyfikatu są prawidłowe?
+  collect: Sprawdź czas systemu i notBefore/notAfter certyfikatu.
+  expected: Aktualna ważność bez obchodzenia TLS.
+  cost: 1
+  warning: ''
+- id: tls.chain_valid
+  question: Czy klient buduje poprawny łańcuch certyfikatu?
+  collect: Oceń intermediates i zaufane CA właściwego klienta. Nie stosuj verify=False.
+  expected: Łańcuch poprawny przy aktywnej weryfikacji.
+  cost: 2
+  warning: ''
+- id: url.home_siteurl_correct
+  question: Czy home/siteurl i mapowanie core są zamierzone?
+  collect: Odczytaj oba URL i ewentualne stałe nadpisujące DB. Uwzględnij core w podkatalogu.
+  expected: Znane i celowe różnice; nierówne home/siteurl nie muszą być błędem.
+  cost: 1
+  warning: ''
+- id: url.proxy_https_consistent
+  question: Czy proxy i aplikacja zgodnie rozpoznają HTTPS?
+  collect: Porównaj schemat na edge/origin i zaufane nagłówki proxy. Nie ufaj dowolnemu klientowi X-Forwarded-Proto.
+  expected: Spójna decyzja o HTTPS przy ograniczonym zaufaniu.
+  cost: 2
+  warning: ''
+- id: url.loop_reproduced
+  question: Czy łańcuch Location potwierdza pętlę?
+  collect: Zapisz ograniczoną liczbę odpowiedzi bez cookies/sekretów. Sprawdź każdy host i schemat.
+  expected: Powtarzający się cykl; nie śledź przekierowań bez ograniczeń.
+  cost: 2
+  warning: ''
+- id: cron.disabled
+  question: Czy wyłączono pseudo-cron WordPress?
+  collect: Odczytaj DISABLE_WP_CRON jako flagę; nie eksportuj wp-config.php.
+  expected: Jawny stan flagi.
+  cost: 1
+  warning: ''
+- id: cron.external_present
+  question: Czy istnieje i działa alternatywny scheduler?
+  collect: Sprawdź dokładne zadanie systemowe/Toolkit i ostatni sukces, konto, ścieżkę, wersję PHP.
+  expected: Istnienie zadania oraz świeży sukces; sama konfiguracja nie wystarcza.
+  cost: 2
+  warning: ''
+- id: cron.event_fails
+  question: Czy konkretne zadanie nie kończy się poprawnie?
+  collect: Zestaw listę harmonogramu z dziennikiem błędu. Nie wykonuj wszystkich zaległych eventów testowo.
+  expected: Nazwa zadania, czas i wynik; operacja może wysyłać maile lub pobierać płatności.
+  cost: 2
+  warning: ''
+- id: rewrite.front_works
+  question: Czy działa wejście główne, a nie działają permalink URLs?
+  collect: Porównaj kontrolowane odpowiedzi kilku zasobów i właściwy vhost. Sam HEAD bywa niemiarodajny.
+  expected: Wzorzec specyficzny dla routingu, nie cała aplikacja.
+  cost: 2
+  warning: ''
+- id: rewrite.rules_missing
+  question: Czy brakuje reguł routingu właściwego serwera?
+  collect: Odczytaj rewrite i konfigurację nginx/Apache; nie zakładaj użycia .htaccess na nginx.
+  expected: Dokładna brakująca/błędna reguła oraz serwer ją interpretujący.
+  cost: 2
+  warning: ''
+- id: dns.authoritative_correct
+  question: Czy serwer autorytatywny publikuje oczekiwane rekordy?
+  collect: Porównaj delegację i rekordy autorytatywne z zamierzoną architekturą CDN/proxy.
+  expected: Prawidłowe A/AAAA/CNAME i delegacja; strefa Plesk może nie być autorytatywna.
+  cost: 2
+  warning: ''
+- id: dns.recursive_agrees
+  question: Czy resolver klienta zgadza się z autorytatywnym?
+  collect: Sprawdź odpowiedzi i TTL wybranych resolverów; nie kasuj strefy.
+  expected: Zbieżność lub wyjaśniony stan cache propagacji.
+  cost: 2
+  warning: ''
+- id: http.health_verified
+  question: Czy test aplikacyjny potwierdza oczekiwaną witrynę?
+  collect: 'Użyj ograniczonego, bezpiecznego testu HTTPS: kod, właściwy host/treść, logowanie (302 może być
+    poprawne), kontrola logów i sąsiednich tenantów.'
+  expected: Nie tylko 200/strona domyślna. Żadne działanie biznesowe nie jest uruchamiane testem.
+  cost: 3
+  warning: ''
+runbooks:
+- id: plesk_cli_syntax
+  title: Odrzucona opcja CLI Plesk
+  patterns:
+  - PLESK_CLI_UNKNOWN_OPTION
+  priority: 95
+  summary: Błąd parsera CLI jest problemem składni/wersji lub wybranego narzędzia, nie dowodem uszkodzenia
+    WordPress.
+  steps:
+  - title: Zachowaj błąd
+    action: Odczytaj stderr, exit code, wersję i dokładne argumenty poprzedniego wywołania.
+    validates: Odrzucona opcja i brak pomylenia błędu uprawnień.
+    on_failure: Nie próbuj kolejnych opcji przez zapisy.
+  - title: Ustal tożsamość i możliwości
+    action: Odczytaj site/subdomain --help oraz --info. Rozpoznaj obiekt pozytywnie, bez wnioskowania z nieudanego
+      domain --info.
+    validates: Potwierdzony typ/parent i token -www-root.
+    on_failure: UNKNOWN oznacza procedurę ręczną lub eskalację do administratora.
+  - title: Zbuduj plan dla właściwego interfejsu
+    action: Użyj docroot-plan. Dla subdomain wymagaj nazwy względnej, -domain i ścieżki względnej do subskrypcji.
+    validates: Przedstawiony argv, bez shell i bez --httpdocs/--docroot/--hgroup.
+    on_failure: Brak potwierdzenia składni blokuje propozycję zapisu.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: unsupported_option
+    title: Użyto nieobsługiwanej opcji
+    requires:
+      cli.option_rejected: true
+      cli.www_root_supported: true
+      identity.confirmed: true
+    why: Pozytywna pomoc wskazuje obsługiwany interfejs; nie wymaga LLM.
+    repair: Zastąp błędną składnię planem -www-root dopiero po audycie docroot; nie wykonuj korekty w pętli
+      retry.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: insufficient_access
+    title: To błąd dostępu, nie klasyfikacji domeny
+    requires:
+      cli.access_ok: false
+    why: Odmowa dostępu nie mówi, czy obiekt jest domeną czy subdomeną.
+    repair: Przekaż uprawnionemu operatorowi zadanie odczytu w wymaganym zakresie.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie eskaluj konta ani nie pomijaj kontroli zakresu.
+  never:
+  - Zgadywanie --httpdocs lub --hgroup
+  - Wnioskowanie typu obiektu wyłącznie z błędu domain --info
+  - Próbne zapisy w celu wykrycia opcji
+  docs_refs:
+  - plesk_docs.site_cli
+  - plesk_docs.subdomain_cli
+- id: document_root
+  title: Docroot, File Manager i brakujący katalog
+  patterns:
+  - DOCROOT_NOT_FOUND
+  - FS_PATH_MISSING
+  - WP_NOT_INSTALLED
+  priority: 98
+  summary: Rozróżnij nieprawidłowe mapowanie, usunięte pliki, brak mountu i odmowę dostępu. Zmiana ścieżki
+    nie odtworzy danych.
+  steps:
+  - title: Ustal obiekt
+    action: Powiąż domenę z typem Plesk, kontem, subskrypcją i parent. Zapisz obecny document_root.
+    validates: Pozytywna identyfikacja i poprzednia wartość do rollbacku.
+    on_failure: STOP przy niejednoznacznym obiekcie lub braku dostępu.
+  - title: Sprawdź system plików
+    action: Sprawdź mount, aktualny docroot, realpath, właściciela i ACL. Szukaj tylko w dozwolonej subskrypcji.
+    validates: Rozróżnienie ENOENT, permission denied i brakującego mountu.
+    on_failure: Nie twórz pustego katalogu, który zamaskuje brak mountu.
+  - title: Powiąż instalację
+    action: Porównaj index.php, core, mapę Toolkit i URL. wp-config.php może być katalog wyżej; core w podkatalogu.
+    validates: Jedyny zgodny kandydat, bez ujawniania katalogu nadrzędnego z sekretami.
+    on_failure: 'Wiele instalacji lub nietypowy layout: ręczny przegląd; nie wybieraj pierwszej.'
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Zmień jedynie mapowanie
+    action: Po weryfikacji lokalnej pomocy przedstaw site/subdomain --update z -www-root względnym do root
+      subskrypcji. Nie przenoś plików.
+    validates: Docroot wskazuje zatwierdzony katalog; nie restartuj automatycznie FPM.
+    on_failure: Przy timeout nie zakładaj, że zmiana nie zaszła. Odczytaj stan po zakończeniu procesu.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: mapping_wrong
+    title: Plesk wskazuje nieistniejący katalog, właściwa instalacja istnieje
+    requires:
+      identity.confirmed: true
+      cli.www_root_supported: true
+      paths.current_exists: false
+      paths.candidate_unique: true
+      paths.inside_subscription: true
+      paths.wp_layout_confirmed: true
+      paths.access_ok: true
+      storage.mount_healthy: true
+    why: Dowody odróżniają złe mapowanie od utraty plików i granic uprawnień.
+    repair: Przedstaw pojedynczą zmianę docroot za pomocą docroot-plan; wykonanie pozostaje ręczne w tej wersji.
+    rollback: Odczytaj bieżącą wartość. Jeśli nadal równa planowanej i proces zakończony, przywróć poprzednią
+      wartość tym samym interfejsem. Nie usuwaj plików ani nowych katalogów. Sprawdź zdrowie niezależnie od
+      odtworzenia parametru.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: mount_missing
+    title: Nie ma właściwego mountu lub jest uszkodzony
+    requires:
+      storage.mount_healthy: false
+    why: Zmiana docroot mogłaby ukryć problem z wolumenem i zapisywać dane w złym miejscu.
+    repair: Zatrzymaj zmiany aplikacji; napraw warstwę storage zgodnie z procedurą operatora.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: STOP przy błędach I/O; nie wykonuj mkdir/chown jako naprawy.
+  - id: access_denied
+    title: Katalog istnieje, ale jest niedostępny
+    requires:
+      paths.current_exists: true
+      paths.access_ok: false
+    why: Istnienie i dostęp to różne warunki.
+    repair: Przejdź do runbooka permissions; docroot pozostaw bez zmiany.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: missing_installation
+    title: Nie znaleziono jednoznacznej instalacji
+    requires:
+      paths.current_exists: false
+      paths.candidate_unique: false
+      storage.mount_healthy: true
+    why: Nie ma dowodu, że przestawienie wskaźnika przywróci witrynę.
+    repair: Wyjaśnij usunięcie/migrację/staging; odtworzenie dopiero z właściwej kopii.
+    rollback: 'Restore może nadpisać nowsze dane: przed nim zrób osobny punkt powrotu i uzgodnij okno.'
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Wybór root wyłącznie po wp-config.php
+  - Ścieżka innego tenanta lub symlink poza subskrypcję
+  - Automatyczny restart wszystkich usług
+  - Ręczna edycja bazy Plesk
+  docs_refs:
+  - plesk_docs.site_cli
+  - plesk_docs.subdomain_cli
+  - wordpress_docs.hardening
+  - wordpress_docs.own_directory
+- id: fpm_connectivity
+  title: 'Apache → FPM: AH01075/AH02454/AH01079'
+  patterns:
+  - AH01075
+  - AH02454
+  - AH01079
+  priority: 90
+  summary: Te sygnatury wskazują problem komunikacji. Nie identyfikują samodzielnie błędu produktu ani właściwej
+    jednostki systemd.
+  steps:
+  - title: Skoreluj żądanie
+    action: Powiąż czas/request ID z logiem Apache, puli FPM i WAF tej domeny.
+    validates: Ten sam incydent, a nie historyczny komunikat innego vhosta.
+    on_failure: 'Brak korelacji: zbieraj odczyty zamiast restartować.'
+  - title: Sprawdź mapę endpointów
+    action: Zidentyfikuj handler, service i socket. Odczytaj aktywność, listen, uprawnienia i zgodność vhost.
+    validates: Pozytywne powiązanie konkretnej witryny z procesem.
+    on_failure: Nie używaj umownego plesk-php-fpm jako nazwy usługi.
+  - title: Wyklucz błędną konfigurację i przeciążenie
+    action: Sprawdź konfigurację właściwego PHP-FPM, slowlog, WAF i obciążenie.
+    validates: Rozdzielenie błędu startu od nasycenia kolejki i limitu WAF.
+    on_failure: Nie podnoś timeoutów, aby zamaskować przyczynę.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: service_stopped
+    title: Właściwa usługa nie działa
+    requires:
+      fpm.handler_registered: true
+      fpm.service_active: false
+      fpm.config_valid: true
+      scope.shared_reviewed: true
+    why: Poprawna konfiguracja i znany zakres pozwalają rozważyć kontrolowany start.
+    repair: Operator może zaplanować start/restart dokładnej jednostki, z osobną zgodą dla usługi współdzielonej.
+    rollback: Restart nie ma sensownego uniwersalnego undo; nie zatrzymuj zdrowej usługi, aby odtworzyć awarię.
+      Przy pogorszeniu eskaluj i przywróć tylko jawnie zmienioną konfigurację.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: endpoint_mismatch
+    title: Proxy i pula używają różnych endpointów
+    requires:
+      fpm.service_active: true
+      fpm.socket_matches: false
+    why: Restart nie naprawi niezgodnych ścieżek konfiguracji.
+    repair: Popraw powiązanie przez wspierany interfejs Plesk; ewentualna regeneracja tylko jednej domeny po
+      diagnozie.
+    rollback: Zachowaj poprzedni parametr i własne dyrektywy; odtwórz przez Plesk po porównaniu aktualnego
+      stanu.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: bad_config
+    title: Konfiguracja FPM nie przechodzi testu
+    requires:
+      fpm.config_valid: false
+    why: Ponowny restart niesprawnej konfiguracji zwykle powtórzy błąd.
+    repair: Oceń ostatnią zmianę konfiguracji i bezpiecznie odtwórz poprzednią wersję.
+    rollback: Przechowaj obie wersje, po przywróceniu wykonaj test konfiguracji przed reload/start.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Tworzenie pliku zamiast socketu
+  - Przypisywanie każdego AH01075 do PPPM-14763
+  - Restart usługi wybranej z nazwy domeny
+  docs_refs:
+  - php_docs.fpm
+  - plesk_docs.logs
+  - plesk_docs.repair_web
+- id: capacity
+  title: Timeouty i nasycenie puli
+  patterns:
+  - FPM_MAX_CHILDREN
+  - PHP_TIMEOUT
+  - UPSTREAM_TIMEOUT
+  - HTTP_504
+  priority: 85
+  summary: Powiększanie puli bez budżetu RAM może spowodować OOM i pogorszyć wiele witryn.
+  steps:
+  - title: Zbierz okno pomiarów
+    action: Porównaj kolejkę, aktywne procesy, RSS, RAM/cgroup i liczbę żądań.
+    validates: Spójne znaczniki czasu oraz wartości przed incydentem i w jego trakcie.
+    on_failure: Nie wyciągaj wniosku z pojedynczej próbki.
+  - title: Znajdź kosztowną zależność
+    action: Powiąż slowlog z SQL, API, pluginem i ruchem. Rozdziel nieefektywny kod od wzrostu popytu.
+    validates: Powtarzalny koszt w odpowiedniej warstwie.
+    on_failure: 'Brak wskazania przyczyny: pozostaw hipotezy jawnie otwarte.'
+  - title: Oceń minimalną korektę
+    action: Najpierw kod/cache/limit ruchu dla witryny; zmianę pm.max_children rozważ tylko z policzonym zapasem
+      i staging.
+    validates: Budżet pamięci i latencja nie pogarszają sąsiadów.
+    on_failure: Przerwij przy OOM, rosnącej kolejce lub pogorszeniu innych domen.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: capacity_only
+    title: Popyt przekracza pulę, a RAM ma zapas
+    requires:
+      load.pool_saturated: true
+      load.memory_headroom: true
+      load.slow_dependency: false
+      scope.shared_reviewed: true
+    why: Ograniczenie równoległości może być wąskim gardłem po wykluczeniu wolnej zależności.
+    repair: Mała, obserwowalna korekta limitu puli dla właściwego handlera, nie dla całego serwera.
+    rollback: Zachowaj stare limity i konfigurację; wróć do nich przy przekroczeniu ustalonego budżetu RAM
+      lub latencji.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: slow_dependency
+    title: Wolny SQL/API blokuje pracowników
+    requires:
+      load.slow_dependency: true
+    why: Więcej pracowników może zwielokrotnić obciążenie tej samej zależności.
+    repair: Napraw konkretną zależność lub czasowo ogranicz wywołania przez zatwierdzony mechanizm aplikacji.
+    rollback: Cofnij konkretny deploy/parametr, nie wykonuj ślepego flush współdzielonego cache.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Nieograniczone pm.max_children
+  - Jednoczesne zwiększanie wszystkich timeoutów
+  docs_refs:
+  - php_docs.fpm
+  - plesk_docs.logs
+- id: upstream
+  title: 502 i odmowa połączenia do upstream
+  patterns:
+  - UPSTREAM_REFUSED
+  - HTTP_502
+  priority: 84
+  summary: Najpierw zidentyfikuj, czy nginx łączy się do Apache, FPM czy innego backendu.
+  steps:
+  - title: Zidentyfikuj backend
+    action: Odczytaj vhost i upstream właściwej domeny.
+    validates: Konkretny endpoint, protokół i proces.
+    on_failure: STOP przy braku tożsamości backendu.
+  - title: Sprawdź osiągalność
+    action: Porównaj nasłuch, stan procesu, firewall i log docelowej usługi.
+    validates: Rozróżnienie odmowy, timeoutu i błędnego adresu.
+    on_failure: Nie obchodź TLS ani kontroli sieci.
+  - title: Zaproponuj jedną korektę
+    action: Błędny endpoint popraw w konfiguracji Plesk; niedziałający proces obsłuż jego własną procedurą.
+    validates: Brak przypadkowego restartu FPM przy awarii Apache.
+    on_failure: Przerwij przy wzroście zakresu awarii.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: wrong_endpoint
+    title: Błędne mapowanie upstream
+    requires:
+      upstream.endpoint_correct: false
+    why: Połączenie nie trafia do zamierzonej usługi.
+    repair: Skoryguj tylko właściwe mapowanie po przeglądzie konfiguracji.
+    rollback: Przywróć poprzednią konfigurację po sprawdzeniu driftu; testuj składnię przed zastosowaniem.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: backend_unreachable
+    title: Poprawny endpoint nie odpowiada
+    requires:
+      upstream.endpoint_correct: true
+      upstream.reachable: false
+    why: Kierunek jest poprawny, ale brakuje dostępności backendu.
+    repair: Zbadaj proces/limit/politykę konkretnego backendu; nie zmieniaj docroot bez dowodu.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Założenie upstream=FPM
+  - Restart wszystkich usług
+  docs_refs:
+  - plesk_docs.logs
+  - php_docs.fpm
+- id: php_application
+  title: Fatal error, parse error i biały ekran
+  patterns:
+  - PHP_FATAL
+  - PHP_PARSE
+  - WHITE_SCREEN
+  - HTTP_500
+  priority: 83
+  summary: Ścieżka w stack trace wskazuje miejsce awarii, ale nie zawsze źródło konfliktu.
+  steps:
+  - title: Zabezpiecz ślad błędu
+    action: Zbierz ograniczony trace, wersję PHP/core/wtyczek i ostatnie wdrożenie. Debug nie może wyświetlać
+      sekretów klientom.
+    validates: To samo żądanie i jedna wersja kodu.
+    on_failure: Nie wysyłaj pełnego wp-config ani logów do LLM.
+  - title: Odtwórz na staging
+    action: Odtwórz problem z właściwą wersją PHP i listą komponentów; sprawdź kompatybilność.
+    validates: Minimalna reprodukcja, nie przypadkowe wyłączenie wszystkiego.
+    on_failure: Bez staging użyj tylko odczytu i zaplanuj okno operatora.
+  - title: Izoluj jeden komponent
+    action: Plan wyłączenia jednej potwierdzonej wtyczki wymaga odczytu wersji/stanu, backupu i postcondition.
+    validates: Zachowanie core i funkcji aplikacji, nie tylko HTTP 200.
+    on_failure: Nie aktualizuj jednocześnie core, motywu i wszystkich wtyczek.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: plugin_regression
+    title: Potwierdzona regresja jednej wtyczki
+    requires:
+      wp.plugin_attributed: true
+      wp.recent_deploy: true
+      backup.restore_tested: true
+    why: Izolacja jednego komponentu ogranicza zasięg i pozwala sprawdzić hipotezę.
+    repair: Zbuduj zatwierdzony plan plugin_deactivate dla konkretnego sluga z kontrolą wersji i testem zdrowia.
+    rollback: Wbudowana kompensacja odtwarza flagę przy zgodnej wersji; nie cofa efektów hooków, bazy i plików.
+      Pełny powrót wymaga kopii.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: php_incompatible
+    title: Aktywne PHP jest niezgodne z kodem
+    requires:
+      wp.php_compatible: false
+    why: Zmiana wersji runtime mogła ujawnić niezgodny kod.
+    repair: Zweryfikuj wspierany handler i staging; rozważ powrót do znanej zgodnej wersji, bez globalnej zmiany.
+    rollback: Zachowaj poprzedni handler i ustawienia domeny. Cofnięcie runtime nie cofa migracji bazy.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Wyłączenie wszystkich wtyczek bez dowodu
+  - Debug display na produkcji
+  - Odtwarzanie niezgodnej wersji bazy
+  docs_refs:
+  - wordpress_docs.common_errors
+  - php_docs.fpm
+- id: php_memory
+  title: Przekroczony limit pamięci PHP
+  patterns:
+  - PHP_MEMORY
+  priority: 87
+  summary: Limit PHP i dostępny RAM maszyny to różne ograniczenia. Błąd może wynikać z wycieku lub dużego zadania.
+  steps:
+  - title: Odczytaj limity
+    action: Porównaj memory_limit, WP_MEMORY_LIMIT, limit cgroup i RSS.
+    validates: Właściwy handler SAPI, a nie tylko konfiguracja CLI.
+    on_failure: Nie zakładaj równości PHP CLI i FPM.
+  - title: Zidentyfikuj koszt
+    action: Powiąż trace, zadanie i ostatnią wersję wtyczki z zużyciem.
+    validates: Powtarzalny wzrost po konkretnym wywołaniu.
+    on_failure: Brak pomiarów blokuje automatyczną zmianę limitu.
+  - title: Zaproponuj korektę
+    action: Najpierw napraw kosztowny kod/zadanie; małe zwiększenie limitu tylko z budżetem puli.
+    validates: Iloczyn równoległości i zużycia mieści się w zasobach.
+    on_failure: STOP przy braku zapasu RAM.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: limit_too_small
+    title: Limit aplikacji jest za mały przy dostępnym RAM
+    requires:
+      load.memory_headroom: true
+      wp.plugin_attributed: false
+    why: Dostępny RAM dopuszcza rozważenie ograniczonej korekty, lecz nie dowodzi jej konieczności.
+    repair: Po pomiarze realnego zapotrzebowania przetestuj małą zmianę per-site.
+    rollback: Przywróć poprzednie limity i ponownie oceń RSS/latencję.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: plugin_memory
+    title: Konkretny komponent zużywa pamięć
+    requires:
+      wp.plugin_attributed: true
+    why: Odizolowanie źródła kosztu jest bardziej celowane niż zwiększanie limitu wszystkich procesów.
+    repair: Przejdź do runbooka regresji wtyczki.
+    rollback: Wymagana kopia i ograniczona kompensacja flagi; efekty aplikacji pozostają poza nią.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - memory_limit=-1 jako naprawa
+  - Podniesienie limitu całej maszyny bez pomiarów
+  docs_refs:
+  - wordpress_docs.common_errors
+  - php_docs.fpm
+- id: maintenance
+  title: Pozostały lub zamierzony maintenance
+  patterns:
+  - WP_MAINTENANCE
+  priority: 75
+  summary: Usunięcie maintenance podczas aktywnej aktualizacji może odsłonić niespójny kod.
+  steps:
+  - title: Ustal warstwę maintenance
+    action: Odczytaj stan WordPress i tryb dostępności Plesk.
+    validates: Wiadomo, kto wystawia komunikat.
+    on_failure: Nie usuwaj losowego pliku .maintenance.
+  - title: Sprawdź aktywne zadania
+    action: Porównaj zadania Toolkit, aktualizacje, deploy i blokady.
+    validates: Świeże potwierdzenie zakończenia zadania.
+    on_failure: UNKNOWN nie jest zgodą na wyłączenie maintenance.
+  - title: Przygotuj zmianę flagi
+    action: Po kontroli spójności instalacji zaplanuj maintenance_deactivate i test funkcjonalny.
+    validates: Poprzednia flaga oraz kontrola zdrowia objęte planem.
+    on_failure: Nie wykonuj zmiany podczas migracji.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: stale_flag
+    title: Maintenance pozostał po zakończonej pracy
+    requires:
+      wp.maintenance_active: true
+      wp.update_running: false
+      paths.wp_layout_confirmed: true
+    why: Stan blokady nie odpowiada już wykonywanej pracy.
+    repair: Zatwierdź zmianę flagi maintenance z odczytem stanu przed i po.
+    rollback: Kompensacja może ponownie włączyć maintenance; nie przywraca spójności plików lub bazy po aktualizacji.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: update_in_progress
+    title: Aktualizacja nadal trwa
+    requires:
+      wp.maintenance_active: true
+      wp.update_running: true
+    why: Blokada może celowo chronić użytkowników przed częściowym wdrożeniem.
+    repair: Nie naprawiaj flagi; obserwuj zakończenie lub uruchom procedurę odzyskiwania zadania.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: STOP dla zdejmowania maintenance.
+  never:
+  - Wyłączanie maintenance bez sprawdzenia zadań
+  docs_refs:
+  - wp_cli.maintenance
+  - wordpress_docs.common_errors
+- id: http_503_differential
+  title: 'HTTP 503: wybór warstwy przyczyny'
+  patterns:
+  - HTTP_503
+  priority: 74
+  summary: 503 nie rozstrzyga pomiędzy maintenance, FPM, WAF, limitem zasobów i aplikacją.
+  steps:
+  - title: Ustal emitenta odpowiedzi
+    action: Sprawdź nagłówki/treść w granicach prywatności, log vhosta i ścieżkę edge → origin.
+    validates: Wiadomo, która warstwa wystawiła 503.
+    on_failure: Bez korelacji nie restartuj backendu.
+  - title: Porównaj niezależne hipotezy
+    action: Zbierz status maintenance, zadań, FPM, kolejki i logu WAF.
+    validates: Wymagane fakty są jawne, a nie wyprowadzone z samego kodu HTTP.
+    on_failure: Odrzuć hipotezy sprzeczne z dowodami; brak danych pozostaw UNKNOWN.
+  - title: Wybierz procedurę szczegółową
+    action: Przejdź do maintenance, fpm_connectivity, capacity lub waf_response dopiero po odczytach.
+    validates: Jeden ograniczony plan zamiast zestawu przypadkowych napraw.
+    on_failure: Przy wielu potwierdzonych przyczynach uzgodnij kolejność i osobne punkty powrotu.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: maintenance
+    title: Maintenance bez aktywnej aktualizacji
+    requires:
+      wp.maintenance_active: true
+      wp.update_running: false
+    why: Dostępny odczyt wyjaśnia emitowany komunikat.
+    repair: Użyj procedury maintenance.
+    rollback: Odtwórz tylko stan flagi; pełna aplikacja wymaga niezależnej weryfikacji.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: fpm_down
+    title: Zatrzymany właściwy FPM
+    requires:
+      fpm.handler_registered: true
+      fpm.service_active: false
+    why: Potwierdzony backend nie działa.
+    repair: Użyj procedury FPM, najpierw test konfiguracji i zakresu.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: overload
+    title: Nasycona pula
+    requires:
+      load.pool_saturated: true
+    why: Pula osiągnęła ograniczenie w oknie incydentu.
+    repair: Użyj capacity; oceń slowlog i budżet RAM.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - 503 = restart
+  - 503 = wyłącz WAF
+  docs_refs:
+  - wordpress_docs.common_errors
+  - plesk_docs.logs
+- id: database_connection
+  title: 'Baza: transport, endpoint czy uwierzytelnienie'
+  patterns:
+  - DB_CONNECTION
+  - DB_ACCESS_DENIED
+  priority: 93
+  summary: Naprawa tabel nie naprawia hasła, DNS bazy ani niedziałającego socketu.
+  steps:
+  - title: Odczytaj bez sekretów
+    action: Porównaj DB_HOST, port/socket, nazwę bazy i rolę użytkownika lokalnie.
+    validates: Endpoint i uprawniony zakres; DB_PASSWORD nigdy w raporcie.
+    on_failure: Nie eksportuj pełnego wp-config ani zmiennych środowiskowych.
+  - title: Rozdziel warstwy
+    action: Sprawdź transport, a następnie uwierzytelnienie i grants.
+    validates: Connect refused, timeout i access denied mają oddzielne ścieżki.
+    on_failure: Nie resetuj hasła używanego przez inne aplikacje.
+  - title: Napraw pojedynczy czynnik
+    action: Skoryguj potwierdzony endpoint lub poświadczenie przez zaufany mechanizm; usługę współdzieloną
+      traktuj osobno.
+    validates: Minimalny dostęp działa dla tej bazy.
+    on_failure: Nie uruchamiaj wp db repair przy problemie transportu.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: wrong_host
+    title: Nieprawidłowy endpoint
+    requires:
+      db.endpoint_matches: false
+    why: Aplikacja kieruje połączenia w inne miejsce.
+    repair: Skoryguj endpoint per-site po kontroli poprzedniej konfiguracji.
+    rollback: Przywróć poprzedni parametr przy braku driftu, bez ujawnienia sekretu.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: auth_failed
+    title: Serwer odpowiada, ale odrzuca dostęp
+    requires:
+      db.reachable: true
+      db.auth_ok: false
+      db.endpoint_matches: true
+    why: Transport działa, problem dotyczy konta/uprawnień.
+    repair: Uzgodnij grants/sekret dla konkretnej aplikacji, sprawdź innych konsumentów tego konta.
+    rollback: Cofnięcie rotacji wymaga zgodnej rotacji wszystkich konsumentów; samo przywrócenie pliku nie
+      wystarczy.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: service_unreachable
+    title: Właściwy serwer nie odpowiada
+    requires:
+      db.reachable: false
+      db.endpoint_matches: true
+    why: Brak dostępu poprzedza działanie zapytań SQL.
+    repair: Zbadaj usługę, socket, sieć i storage bez naprawiania tabel.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Reset wszystkich haseł
+  - wp db repair na błąd połączenia
+  - Restart wspólnej bazy bez zgody
+  docs_refs:
+  - wordpress_docs.common_errors
+  - wp_cli.db_check
+- id: database_integrity
+  title: Uszkodzenie tabel i odzyskiwanie danych
+  patterns:
+  - DB_TABLE_CORRUPT
+  priority: 100
+  summary: Najpierw ustal silnik tabel i zabezpiecz dane. Uniwersalne REPAIR nie jest bezpiecznym założeniem.
+  steps:
+  - title: Zabezpiecz dowody
+    action: Wstrzymaj nowe zmiany w aplikacji zgodnie z procedurą; zachowaj logi, backup i stan storage.
+    validates: Kopia adekwatna do sposobu odzyskiwania, bez nadpisania jedynej kopii.
+    on_failure: STOP przy błędach urządzenia lub braku sprawnego storage.
+  - title: Potwierdź tabelę i silnik
+    action: Odczytaj silnik, komunikat kontroli i zakres uszkodzenia. Zaplanuj koszt kontrolnych zapytań.
+    validates: Rozróżnienie MyISAM/InnoDB oraz faktyczne uszkodzenie.
+    on_failure: Nie uruchamiaj ciężkiego check bez oceny blokad.
+  - title: Wybierz odzyskiwanie
+    action: Najpierw próbne odtworzenie na staging; dobierz procedurę do silnika i celu RPO/RTO.
+    validates: Odtworzona spójność aplikacji i akceptowalna utrata danych.
+    on_failure: Ręczny przegląd obowiązkowy; brak automatycznego repair wszystkich tabel.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: myisam
+    title: Potwierdzony przypadek MyISAM z kopią
+    requires:
+      db.corruption_confirmed: true
+      db.myisam: true
+      backup.restore_tested: true
+    why: Metoda naprawy zależy od silnika, a kopia ogranicza utratę danych.
+    repair: DBA/operator testuje właściwą procedurę na kopii przed produkcją.
+    rollback: Rollback oznacza kontrolowane odtworzenie kopii; operacja naprawy tabel może być nieodwracalna.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: innodb_or_other
+    title: Uszkodzenie nie dotyczy MyISAM
+    requires:
+      db.corruption_confirmed: true
+      db.myisam: false
+    why: Nie wolno przenieść procedury MyISAM na inny silnik.
+    repair: Eskaluj do procedury silnika; odtwarzanie, eksport awaryjny lub replika według zbadanej sytuacji.
+    rollback: Plan danych obejmuje RPO i nowy punkt powrotu; nie zakładaj, że odtworzenie plików tabel jest
+      wystarczające.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Automatyczne REPAIR wszystkich tabel
+  - Nadpisanie jedynego backupu
+  docs_refs:
+  - wp_cli.db_check
+  - wordpress_docs.troubleshooting
+- id: storage
+  title: Brak miejsca, inode i quota
+  patterns:
+  - DISK_FULL
+  priority: 99
+  summary: Pełny dysk, wyczerpane inode i quota to oddzielne przyczyny, a kasowanie danych może zniszczyć dowody.
+  steps:
+  - title: Ustal mount
+    action: Powiąż ścieżkę błędu z mountem i subskrypcją. Sprawdź read-only i I/O.
+    validates: Nie myl pojemności hosta z quota użytkownika.
+    on_failure: STOP przy błędzie storage.
+  - title: Zmierz trzy limity
+    action: Odczytaj bajty, inode i quota; sklasyfikuj rodzaj ograniczenia.
+    validates: Jawna przyczyna braku zapisu.
+    on_failure: Nie uruchamiaj aktualizacji ani restore na zapełnionym storage.
+  - title: Przygotuj bezpieczne miejsce
+    action: Operator może rozszerzyć zasób albo przenieść wyłącznie zatwierdzone, odtwarzalne pliki zgodnie
+      z retencją.
+    validates: Nie usuwa danych DB, jedynego backupu i aktywnych plików aplikacji.
+    on_failure: Usunięcie pliku nie ma automatycznego undo; preferuj zachowanie kopii.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: bytes
+    title: Wyczerpano miejsce
+    requires:
+      storage.bytes_exhausted: true
+    why: System plików nie ma przestrzeni na zapis.
+    repair: Rozszerz zasób lub zastosuj zatwierdzoną retencję po identyfikacji plików.
+    rollback: Zachowaj przeniesione pliki i manifest; usunięcie wymaga kopii.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: inodes
+    title: Wyczerpano inode
+    requires:
+      storage.inodes_exhausted: true
+    why: Duża liczba małych plików blokuje zapis mimo wolnych bajtów.
+    repair: Zidentyfikuj właściciela i bezpieczną retencję konkretnego cache/session spool.
+    rollback: Nie kasuj współdzielonego cache; zachowaj zakres i procedurę odtworzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: quota
+    title: Przekroczona quota
+    requires:
+      storage.quota_exceeded: true
+    why: Ograniczenie dotyczy konta, nie całego serwera.
+    repair: Uzgodnij zmianę limitu lub retencję właściciela subskrypcji.
+    rollback: Przywrócenie niższego limitu może ponownie blokować zapis; najpierw oceń zużycie.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - rm -rf na logach/backupach
+  - Usuwanie plików silnika bazy
+  - Kopia na ten sam pełny wolumen
+  docs_refs:
+  - plesk_docs.logs
+  - plesk_docs.repair_fs
+- id: permissions
+  title: Uprawnienia, ACL, MAC i open_basedir
+  patterns:
+  - PERMISSION_DENIED
+  - OPEN_BASEDIR
+  priority: 89
+  summary: chmod 777 i rekursywny chown nie rozpoznają przyczyny i naruszają izolację kont.
+  steps:
+  - title: Ustal proces i plik
+    action: Sprawdź rzeczywisty UID/GID procesu i komponenty ścieżki.
+    validates: Wiadomo, który proces potrzebuje jakiej operacji.
+    on_failure: Nie wnioskuj użytkownika systemowego z loginu WordPress.
+  - title: Rozdziel mechanizmy
+    action: Oceń POSIX, ACL, SELinux/AppArmor i open_basedir; sprawdź też reguły dostępu HTTP.
+    validates: Konkretny mechanizm odrzucający operację.
+    on_failure: UNKNOWN nie uzasadnia wyłączenia zabezpieczeń.
+  - title: Zastosuj minimum
+    action: Zachowaj tryb, UID/GID, ACL i etykiety. Popraw tylko potwierdzony zasób/parametr przez właściwy
+      mechanizm.
+    validates: Najmniejsze potrzebne uprawnienia bez dostępu innych tenantów.
+    on_failure: STOP przy symlinku poza zakres lub nieoczekiwanym właścicielu.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: posix_acl
+    title: Brak prawa przejścia/odczytu
+    requires:
+      paths.current_exists: true
+      paths.access_ok: false
+      security.mac_denial: false
+      security.open_basedir_denial: false
+    why: Inne mechanizmy zostały osobno sprawdzone; problem wskazuje prawa plikowe.
+    repair: Popraw dokładny zasób po zapisaniu pełnego preimage praw.
+    rollback: Odtwórz UID/GID, mode i ACL tylko przy zgodnym inode/ścieżce; sprawdź brak obcej zmiany.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: mac
+    title: Potwierdzona blokada MAC
+    requires:
+      security.mac_denial: true
+    why: Uprawnienia POSIX mogą być poprawne, a polityka nadal odrzuca dostęp.
+    repair: Skoryguj zgodną z aplikacją etykietę/politykę w minimalnym zakresie.
+    rollback: Zachowaj i odtwórz poprzednią etykietę/regułę; nie przełączaj całego systemu w permissive.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: basedir
+    title: Ograniczenie open_basedir
+    requires:
+      security.open_basedir_denial: true
+      paths.inside_subscription: true
+    why: Wymagana ścieżka jest legalna dla konta, lecz poza limitem aplikacji.
+    repair: Dostosuj per-site do minimalnych wymaganych katalogów po przeglądzie.
+    rollback: Przywróć poprzedni limit i przetestuj aplikację.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - chmod 777
+  - chown -R całej subskrypcji
+  - Wyłączenie SELinux/WAF globalnie
+  docs_refs:
+  - wordpress_docs.hardening
+  - plesk_docs.repair_fs
+- id: waf_response
+  title: 'WAF: przekroczony limit response body'
+  patterns:
+  - WAF_RESPONSE_TOO_LARGE
+  priority: 82
+  summary: Zbyt duża odpowiedź może być legalna lub wynikać z błędnego kodu. Request body i response body mają
+    inne limity.
+  steps:
+  - title: Potwierdź transakcję
+    action: Odczytaj audit ID, fazę, domenę, URI i wielkość odpowiedzi bez payloadów osobowych.
+    validates: Ten sam request i konkretny limit.
+    on_failure: Nie wyłączaj WAF na podstawie samego 503.
+  - title: Sprawdź legalność i źródło rozmiaru
+    action: Odtwórz bezpiecznie na staging; sprawdź zapętlony debug lub nadmiar danych aplikacji.
+    validates: Odpowiedź jest potrzebna i rozmiar uzasadniony.
+    on_failure: Podejrzany ruch zachowaj do analizy bezpieczeństwa.
+  - title: Wybierz najmniejszą zmianę
+    action: Preferuj korektę aplikacji; wyjątek/limit WAF tylko per-site w obsługiwanym zakresie i z terminem
+      wygaśnięcia.
+    validates: Ochrona reszty ruchu działa.
+    on_failure: Nie wykonuj automatycznej modyfikacji ID/reguł w tej wersji.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: legitimate_large_response
+    title: Legalna odpowiedź przekracza limit
+    requires:
+      waf.limit_hit: true
+      waf.false_positive: true
+      waf.scoped_exception: true
+    why: Trzy warunki ograniczają ryzyko niepotrzebnego rozluźnienia zapory.
+    repair: Ręczny przegląd najmniejszego limitu/wyjątku lub zmniejszenie odpowiedzi.
+    rollback: Odtwórz poprzedni limit/wyjątek; zweryfikuj usunięcie tymczasowego wyjątku i test ochrony.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: unknown_payload
+    title: Nie potwierdzono false positive
+    requires:
+      waf.limit_hit: true
+      waf.false_positive: false
+    why: Zapora może prawidłowo chronić witrynę.
+    repair: Nie osłabiaj ochrony; analiza aplikacji i bezpieczeństwa.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Wyłączenie całej zapory
+  - Zmiana request limit na błąd response
+  docs_refs:
+  - plesk_docs.modsecurity
+- id: waf_block
+  title: 403 i blokada reguły WAF
+  patterns:
+  - WAF_BLOCK
+  - HTTP_403
+  priority: 81
+  summary: 403 może pochodzić z WAF, aplikacji albo uprawnień; najpierw ustal emitenta.
+  steps:
+  - title: Znajdź emitenta
+    action: Powiąż kod HTTP z audit ID WAF lub logiem odmowy Apache/aplikacji.
+    validates: Konkretny mechanizm i reguła.
+    on_failure: Nie zakładaj, że każdy 403 to ModSecurity.
+  - title: Oceń poprawność blokady
+    action: Odtwórz minimalne legalne żądanie na staging, bez ruchu atakującego produkcję.
+    validates: Przejrzany false positive oraz zakres wyjątku.
+    on_failure: 'Brak potwierdzenia: pozostaw ochronę.'
+  - title: Ogranicz wyjątek
+    action: Ręcznie zatwierdź host/URI/ID i czas życia; utrzymaj resztę reguł.
+    validates: Test poprawnego żądania i niezależny test ochrony.
+    on_failure: STOP przy braku możliwości ograniczenia wyjątku.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: false_positive
+    title: Potwierdzony false positive możliwy do ograniczenia
+    requires:
+      waf.false_positive: true
+      waf.scoped_exception: true
+    why: Wyjątek może być mniejszy niż całkowite wyłączenie ochrony.
+    repair: Zastosuj ręczną procedurę per-site po przeglądzie konfiguracji WAF.
+    rollback: Usuń konkretny wyjątek lub odtwórz preimage; nie resetuj całego rulesetu.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: valid_block
+    title: Blokada nie jest false positive
+    requires:
+      waf.false_positive: false
+    why: Brak powodu do rozluźnienia ochrony.
+    repair: Kontynuuj analizę ruchu/aplikacji zamiast naprawiać zabezpieczenie.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Automatyczne DetectionOnly na serwerze
+  - Traktowanie 403 jako zgody na wyłączenie WAF
+  docs_refs:
+  - plesk_docs.modsecurity
+  - wordpress_docs.hardening
+- id: toolkit
+  title: 'BROKEN: rejestr Toolkit czy uszkodzona aplikacja'
+  patterns:
+  - WP_TOOLKIT_BROKEN
+  priority: 80
+  summary: Stan BROKEN nie uzasadnia kasowania rekordów SQLite ani naprawiania przypadkowej instancji.
+  steps:
+  - title: Potwierdź instancję
+    action: Porównaj ID, URL, ścieżkę, właściciela i subskrypcję.
+    validates: Jednoznaczny cel, który nadal istnieje.
+    on_failure: STOP przy ID związanym z inną domeną.
+  - title: Sprawdź pliki i bootstrap
+    action: Oceń katalog, konfigurację PHP i bezpieczny test aplikacji.
+    validates: Rozdzielenie problemu plików/PHP od metadanych.
+    on_failure: Nie uruchamiaj całego WordPress jako root.
+  - title: Wybierz obsługiwany mechanizm
+    action: Dla samych metadanych użyj wspieranej funkcji ponownego odczytu/skanowania po sprawdzeniu pomocy
+      i zakresu.
+    validates: Nowy odczyt odpowiada rzeczywistej instalacji.
+    on_failure: Nie zgaduj komendy repair_instance ani security_scan.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: stale_metadata
+    title: Aplikacja działa, metadane są stare
+    requires:
+      toolkit.instance_matches: true
+      toolkit.metadata_stale: true
+      http.health_verified: true
+    why: Przy sprawnej aplikacji problem może dotyczyć wyłącznie rejestru.
+    repair: Operator wybiera udokumentowane odświeżenie/ponowne wykrycie bez usuwania danych.
+    rollback: Zachowaj eksport metadanych; nie odtwarzaj na ślepo całej bazy Toolkit.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: files_missing
+    title: Pliki aplikacji nie odpowiadają rejestrowi
+    requires:
+      paths.wp_layout_confirmed: false
+    why: Odświeżenie metadanych nie odtworzy kodu.
+    repair: Przejdź do document_root / backup restore po wyjaśnieniu mapowania.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Kasowanie rekordów SQLite Toolkit
+  - Przejęcie uprawnień z odkrytego ID
+  docs_refs:
+  - kb.toolkit_broken
+  - plesk_docs.wp_toolkit
+- id: integrity
+  title: Checksum mismatch i dowody integralności
+  patterns:
+  - CHECKSUM_MISMATCH
+  priority: 97
+  summary: Brak dostępu do serwera checksum jest brakiem weryfikacji, nie dowodem infekcji.
+  steps:
+  - title: Ustal wersję i manifest
+    action: Zweryfikuj pochodzenie manifestu, locale i wersję. Offline wymaga uprzednio zaufanego materiału.
+    validates: Wiarygodny wzorzec do porównania.
+    on_failure: 'Brak manifestu: UNKNOWN, nie automatyczny reinstall.'
+  - title: Zachowaj pliki dowodowe
+    action: Odczytaj sumy i metadane; nie nadpisuj niezgodnych plików przed analizą.
+    validates: Powtarzalny mismatch i zachowane dowody.
+    on_failure: STOP przed czyszczeniem logów.
+  - title: Rozróżnij deploy i incydent
+    action: Porównaj artefakt wydania z rzeczywistymi plikami; przejrzyj użytkowników, wtyczki i persistence
+      w odrębnej procedurze.
+    validates: Zmiana zamierzona lub plan obsługi incydentu.
+    on_failure: Nie deklaruj usunięcia infekcji po reinstalacji core.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: unplanned_change
+    title: Potwierdzona nieplanowana niezgodność
+    requires:
+      integrity.manifest_trusted: true
+      integrity.mismatch_reproduced: true
+      integrity.intentional_change: false
+    why: Potwierdzono różnicę względem zaufanego wzorca; nie dowiedziono jeszcze przyczyny.
+    repair: Zabezpiecz incydent i przetestuj odtworzenie z zaufanego źródła na staging.
+    rollback: Restore musi obejmować właściwe dane i konta; nie cofaj dowodów ani nie nadpisuj ich jedynych
+      kopii.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: planned_change
+    title: Zmiana jest częścią zatwierdzonego wdrożenia
+    requires:
+      integrity.manifest_trusted: true
+      integrity.mismatch_reproduced: true
+      integrity.intentional_change: true
+    why: Porównanie z upstream nie zastępuje kontroli własnego artefaktu.
+    repair: Oceń zasadność modyfikacji core i prowadź osobny manifest wydania.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Brak sieci = infekcja
+  - Reinstall jako uniwersalne usunięcie malware
+  docs_refs:
+  - wp_cli.core_checksums
+  - wordpress_docs.hardening
+- id: tls
+  title: 'TLS: nazwa, czas i łańcuch'
+  patterns:
+  - SSL_HANDSHAKE
+  priority: 78
+  summary: Wyłączenie weryfikacji certyfikatu ukrywa błąd zamiast go naprawiać.
+  steps:
+  - title: Sprawdź dokładny host
+    action: Odczytaj certyfikat dla właściwego SNI i porównaj SAN.
+    validates: Nie badaj wyłącznie domyślnego certyfikatu IP.
+    on_failure: 'Brak właściwego certyfikatu: zbadaj przypisanie Plesk.'
+  - title: Sprawdź czas i zaufanie
+    action: Porównaj zegar, ważność i łańcuch intermediates z CA klienta.
+    validates: Konkretny powód odrzucenia TLS.
+    on_failure: Nigdy verify=False ani --insecure.
+  - title: Zmień minimalny element
+    action: Po backupie i sprawdzeniu klienta odnowień skoryguj przypisanie/łańcuch/certyfikat.
+    validates: HTTPS działa z włączoną weryfikacją.
+    on_failure: Nie odnawiaj wszystkich domen w pętli.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: wrong_sni
+    title: Certyfikat nie pasuje do nazwy
+    requires:
+      tls.name_matches: false
+    why: Weryfikacja nazwy odrzuca odpowiedź niezależnie od dostępności aplikacji.
+    repair: Popraw przypisanie certyfikatu dla konkretnego vhosta.
+    rollback: Zachowaj wcześniejsze przypisanie i certyfikat; rollback nie oznacza powrotu do wygasłego certyfikatu
+      jako zdrowego.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: expired
+    title: Błędny czas lub ważność
+    requires:
+      tls.time_valid: false
+    why: Należy rozdzielić awarię zegara i wygaśnięcie certyfikatu.
+    repair: Skoryguj potwierdzony czynnik; sprawdź mechanizm odnawiania.
+    rollback: Zmiana zegara ma szeroki wpływ; wymaga osobnej procedury infrastruktury.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: chain
+    title: Niepoprawny łańcuch zaufania
+    requires:
+      tls.name_matches: true
+      tls.time_valid: true
+      tls.chain_valid: false
+    why: Nazwa i czas są poprawne, brakuje zgodnego łańcucha/CA.
+    repair: Dostarcz prawidłowe intermediates lub popraw zaufanie właściwego klienta.
+    rollback: Przywróć poprzedni bundle tylko po kontroli wpływu i bezpieczeństwa.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Wyłączenie TLS verification
+  - Test IP bez SNI jako dowód domeny
+  docs_refs:
+  - plesk_docs.logs
+- id: redirects
+  title: Pętla przekierowań i mapowanie URL
+  patterns:
+  - REDIRECT_LOOP
+  priority: 73
+  summary: home i siteurl mogą celowo być różne. Pętla może powstawać między edge, Plesk i WordPress.
+  steps:
+  - title: Zapisz ograniczony łańcuch
+    action: Odczytaj odpowiedzi Location z limitem liczby kroków i listą hostów.
+    validates: Powtarzający się cykl, bez cookies i sekretów.
+    on_failure: Nie podążaj za niezatwierdzonym hostem.
+  - title: Porównaj warstwy
+    action: Sprawdź home/siteurl, stałe nadpisujące DB, SEO redirect, HTTPS i zaufanie nagłówkom proxy.
+    validates: Zidentyfikowane dwie sprzeczne decyzje.
+    on_failure: Nie ustawiaj home=siteurl bez poznania układu core.
+  - title: Skoryguj jeden przełącznik
+    action: Usuń potwierdzoną sprzeczność w najmniejszym zakresie; unikaj masowego search-replace.
+    validates: Brak cyklu i poprawne logowanie.
+    on_failure: Jeśli zmiana dotyka serializowanych danych, wymaga osobnego planu i kopii.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: proxy_scheme
+    title: Proxy i aplikacja nie zgadzają się co do HTTPS
+    requires:
+      url.loop_reproduced: true
+      url.proxy_https_consistent: false
+    why: Sprzeczny schemat powoduje powtarzane przekierowania.
+    repair: Popraw zaufaną konfigurację schematu jednej warstwy.
+    rollback: Zachowaj poprzedni parametr; porównaj przed cofnięciem i przetestuj logowanie.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: wrong_urls
+    title: URL nie odpowiada zamierzonemu układowi
+    requires:
+      url.loop_reproduced: true
+      url.home_siteurl_correct: false
+    why: Znana mapa aplikacji pozwala rozpoznać błędny URL.
+    repair: Skoryguj tylko potwierdzoną opcję lub stałą, bez globalnego replace.
+    rollback: Zapisz stare home/siteurl i źródło nadpisania; rollback tylko przy zgodnym stanie.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Automatyczne home=siteurl
+  - Search-replace wszystkich tabel jako pierwsza próba
+  docs_refs:
+  - wordpress_docs.wp_config
+  - wordpress_docs.own_directory
+- id: cron
+  title: Zadania WordPress i alternatywny scheduler
+  patterns:
+  - CRON_FAILURE
+  priority: 65
+  summary: Uruchomienie zaległego zadania może wysłać wiadomości, pobrać płatność lub zmienić dane.
+  steps:
+  - title: Odczytaj harmonogram
+    action: Zidentyfikuj konkretne zdarzenie, flagę pseudo-cron i zadanie systemowe.
+    validates: Właściwa instalacja, użytkownik i PHP.
+    on_failure: Nie uruchamiaj wszystkich eventów w celu testu.
+  - title: Sprawdź ostatni wynik
+    action: Porównaj dziennik zadania z błędem aplikacji i blokadami.
+    validates: Świeży sukces albo powtarzalny błąd.
+    on_failure: Sama obecność wpisu crontab nie oznacza działania.
+  - title: Zaproponuj ograniczoną naprawę
+    action: Napraw brakujący scheduler albo kod konkretnego zadania na staging, unikając duplikatów.
+    validates: Jedna ścieżka wywołań bez podwójnego wykonania.
+    on_failure: Rerun operacji biznesowej wymaga osobnej oceny idempotencji.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: missing_scheduler
+    title: Pseudo-cron wyłączony bez alternatywy
+    requires:
+      cron.disabled: true
+      cron.external_present: false
+    why: Brakuje mechanizmu wyzwalania zadań.
+    repair: Zaplanuj poprawne zadanie systemowe z tożsamością i blokadą; nie włączaj jednocześnie dwóch schedulerów.
+    rollback: Odtwórz poprzednią konfigurację; nie cofa to już wykonanych eventów.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: event_error
+    title: Scheduler działa, konkretne zadanie zawodzi
+    requires:
+      cron.external_present: true
+      cron.event_fails: true
+    why: Problem dotyczy wykonania, nie mechanizmu wyzwalania.
+    repair: Napraw potwierdzony callback/zależność na staging.
+    rollback: Wykonane efekty biznesowe mogą być nieodwracalne; wymagają dedykowanej kompensacji.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Uruchom wszystkie zaległe cron
+  - Retry płatności/wiadomości bez idempotencji
+  docs_refs:
+  - wordpress_docs.wp_config
+  - wordpress_docs.common_errors
+- id: permalinks
+  title: 404 i reguły routingu
+  patterns:
+  - HTTP_404
+  priority: 60
+  summary: 404 może być prawidłową odpowiedzią. Flush rewrite nie naprawi złego docroot ani reguł nginx.
+  steps:
+  - title: Sprawdź zamierzony URL
+    action: Porównaj istniejący zasób, front controller i znaną ścieżkę permalink.
+    validates: 404 dotyczy zasobu, który powinien istnieć.
+    on_failure: Nie traktuj skanów botów jako awarii aplikacji.
+  - title: Ustal warstwę routingu
+    action: Odczytaj vhost, tryb nginx/Apache i reguły WordPress.
+    validates: Błąd w konkretnej warstwie, nie zgadywanie .htaccess.
+    on_failure: Sprawdź docroot przed rewrite flush.
+  - title: Przetestuj najmniejszą korektę
+    action: Dla potwierdzonych reguł WP zaplanuj flush; --hard ma skutki dla .htaccess i zależy od środowiska.
+    validates: Istniejące i nieistniejące URL zachowują oczekiwane kody.
+    on_failure: Nie nadpisuj własnych reguł serwera.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: rewrite_lost
+    title: Front działa, reguł permalink brakuje
+    requires:
+      rewrite.front_works: true
+      rewrite.rules_missing: true
+      paths.vhost_matches: true
+    why: Mapowanie i aplikacja działają, więc można zawęzić do routingu.
+    repair: Wybierz kontrolowaną naprawę reguł właściwego serwera; flush WP tylko dla jego zakresu.
+    rollback: Zachowaj opcje rewrite i .htaccess/custom config, jeżeli są zmieniane. Cofnięcie polecenia flush
+      nie jest uniwersalnie dostępne.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: wrong_vhost
+    title: Żądanie trafia do nieprawidłowego mapowania
+    requires:
+      paths.vhost_matches: false
+    why: Routing aplikacji nie wyjaśni błędu wyboru witryny.
+    repair: Przejdź do document_root i weryfikacji hosta.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - Każdy 404 = flush
+  - Nadpisywanie .htaccess na nginx
+  docs_refs:
+  - wp_cli.rewrite_flush
+  - wordpress_docs.common_errors
+- id: dns
+  title: DNS i odróżnienie origin od panelu
+  patterns:
+  - DNS_FAILURE
+  priority: 70
+  summary: Plesk może nie zarządzać autorytatywną strefą tej domeny; korekta lokalnej strefy może niczego nie
+    zmienić.
+  steps:
+  - title: Ustal autorytet
+    action: Odczytaj delegację i mapę CDN/proxy; nie zakładaj bezpośredniego IP origin.
+    validates: Wiadomo, gdzie rzeczywiście zarządza się rekordem.
+    on_failure: Bez uprawnień do tej strefy nie proponuj zapisu.
+  - title: Porównaj odpowiedzi
+    action: Porównaj autorytatywny i rekursywny resolver, A/AAAA/CNAME, TTL i błąd klienta.
+    validates: NXDOMAIN, timeout i cache mają oddzielne przyczyny.
+    on_failure: Brak sieci diagnosty pozostaje UNKNOWN.
+  - title: Zaplanuj minimalną zmianę
+    action: Koryguj tylko potwierdzony rekord u właściwego dostawcy, z zachowaniem starego RRset.
+    validates: Oczekiwane odpowiedzi i poprawny HTTPS po propagacji.
+    on_failure: Nie usuwaj całej strefy ani nie wyłączaj DNS Plesk na próbę.
+  - title: Zabezpiecz punkt powrotu
+    action: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij
+      timeout i kryterium sukcesu.
+    validates: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.
+    on_failure: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.
+  - title: Sprawdź rezultat i sąsiadów
+    action: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące
+      komponent.
+    validates: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.
+    on_failure: 'Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.'
+  hypotheses:
+  - id: wrong_authority_data
+    title: Autorytatywny rekord jest nieprawidłowy
+    requires:
+      dns.authoritative_correct: false
+    why: Błędna odpowiedź pochodzi ze źródła prawdy DNS.
+    repair: Operator właściwej strefy zmienia pojedynczy RRset po zatwierdzeniu.
+    rollback: Odtwórz poprzedni RRset; propagacja i cache mogą opóźnić powrót.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  - id: resolver_cache
+    title: Autorytatywna strefa poprawna, resolver ma inne dane
+    requires:
+      dns.authoritative_correct: true
+      dns.recursive_agrees: false
+    why: Zmiana prawidłowej strefy nie jest pierwszym krokiem.
+    repair: Wyjaśnij TTL/cache/delegację i łączność konkretnego resolvera.
+    rollback: Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji
+      i zatwierdzenia.
+    stop: Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj
+      dziennik i uzgodnij stan.
+  never:
+  - DNS w Plesk zawsze autorytatywny
+  - Brak internetu = rekord nie istnieje
+  docs_refs:
+  - plesk_docs.logs

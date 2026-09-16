@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "cwd_outside_project": true,
+  "PYTHONPATH_unset": true,
+  "installed_import": "/mnt/data/work/fixplesk-smoke-venv/lib/python3.13/site-packages/fixplesk/__init__.py",
+  "dependency_mode": "existing dependencies shared through .pth; no network dependency install",
+  "commands": [
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/python",
+        "-c",
+        "import fixplesk; from pathlib import Path; import sys; assert str(Path(fixplesk.__file__).resolve()).startswith(sys.prefix); print(fixplesk.__file__)"
+      ],
+      "returncode": 0,
+      "stdout": "/mnt/data/work/fixplesk-smoke-venv/lib/python3.13/site-packages/fixplesk/__init__.py",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "fixplesk 0.2.0",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "demo",
+        "--format",
+        "html",
+        "--output",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/report.html",
+        "--snapshot-out",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/snapshot.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "rules",
+        "validate"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"valid\": true,\n  \"count\": 28\n}",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "llm-preview",
+        "--snapshot",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/snapshot.json",
+        "--output",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/privacy.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "schema",
+        "plan",
+        "--output",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/plan.schema.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "schema",
+        "execution",
+        "--output",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/execution.schema.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "schema",
+        "backup",
+        "--output",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/backup.schema.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "--config",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/config.toml",
+        "explain",
+        "--plan",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/plan.json",
+        "--format",
+        "json",
+        "--output",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/explain.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/mnt/data/work/fixplesk-smoke-venv/bin/fixplesk",
+        "--config",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/config.toml",
+        "apply",
+        "--plan",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/plan.json",
+        "--dry-run",
+        "--output",
+        "/tmp/fixplesk-wheel-smoke-0i_uo_08/dry-run.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

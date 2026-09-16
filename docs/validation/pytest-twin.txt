@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0
+rootdir: /mnt/data/work05/fixplesk
+configfile: pyproject.toml
+plugins: cov-7.0.0
+collected 24 items
+
+tests/twin/test_scenarios.py ........................                    [100%]
+
+- generated xml file: /mnt/data/work05/fixplesk/docs/validation/junit-twin.xml -
+============================== 24 passed in 2.04s ==============================

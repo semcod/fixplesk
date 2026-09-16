@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "domain": "alpha.test",
+  "tenant_id": "tenant-alpha",
+  "subscription_id": "sub-alpha",
+  "collected_at": "2026-09-15T15:18:14.709679Z",
+  "plesk": {
+    "php_version": "8.3.9",
+    "php_handler": "fpm",
+    "document_root": "/var/www/vhosts/alpha.test/httpdocs"
+  },
+  "wordpress": {
+    "core_version": "6.6.1",
+    "debug_mode": true,
+    "plugins": [
+      {
+        "name": "bad-plugin",
+        "version": "1.0.0",
+        "status": "active"
+      }
+    ],
+    "users": [
+      {
+        "user_login": "alice-private",
+        "email": "alice@alpha.test",
+        "display_name": "Synthetic Person",
+        "password": "LAB_ONLY_PERSON_PASSWORD"
+      }
+    ]
+  },
+  "logs": {
+    "apache": [
+      "PHP Fatal error in /var/www/vhosts/alpha.test/httpdocs/wp-content/plugins/bad-plugin/main.php; client 192.0.2.15 alice@alpha.test"
+    ]
+  },
+  "observations": {},
+  "events": [],
+  "provenance": {},
+  "warnings": []
+}

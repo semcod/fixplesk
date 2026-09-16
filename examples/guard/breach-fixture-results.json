@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "password": {
+    "kind": "password_exposure",
+    "checked_at": "2026-09-15T20:41:52.720482+00:00",
+    "status": "found_in_password_corpus",
+    "occurrences": 7,
+    "account_password_verified": false,
+    "email_linkage_proven": false,
+    "plaintext_stored": false,
+    "hash_stored": false,
+    "notice": "Sprawdzono podan\u0105 warto\u015b\u0107, nie has\u0142o konta. Trafienie nie wskazuje e-maila ani \u017ar\u00f3d\u0142a wycieku; brak trafienia nie certyfikuje has\u0142a."
+  },
+  "email": {
+    "kind": "email_exposure",
+    "account_ref": "DEMO-ACCOUNT",
+    "checked_at": "2026-09-15T20:41:52.720936+00:00",
+    "status": "address_reported_in_breaches",
+    "breach_names": [
+      "SyntheticDemoNotARealBreach"
+    ],
+    "raw_email_stored": false,
+    "unrelated_accounts_stored": false,
+    "current_password_exposed": "unknown",
+    "account_taken_over": "unknown",
+    "notice": "Adres w bazie wyciek\u00f3w nie dowodzi wycieku obecnego has\u0142a ani w\u0142amania na t\u0119 skrzynk\u0119. Zakres API nie obejmuje wszystkich wyciek\u00f3w."
+  }
+}

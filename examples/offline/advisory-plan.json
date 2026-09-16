@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "domain": "site.example.test",
+  "tenant_id": "tenant-a",
+  "subscription_id": "sub-a",
+  "created_at": "2026-09-15T18:47:10.630098Z",
+  "origin": "rules",
+  "inventory_digest": null,
+  "failure_policy": "stop",
+  "findings": [],
+  "steps": [
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Ustal obiekt: Powiąż domenę z typem Plesk, kontem, subskrypcją i parent. Zapisz obecny document_root. Walidacja: Pozytywna identyfikacja i poprzednia wartość do rollbacku. Błąd: STOP przy niejednoznacznym obiekcie lub braku dostępu.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli",
+          "wordpress_docs.hardening",
+          "wordpress_docs.own_directory"
+        ]
+      },
+      "rationale": "Rozróżnij nieprawidłowe mapowanie, usunięte pliki, brak mountu i odmowę dostępu. Zmiana ścieżki nie odtworzy danych.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Sprawdź system plików: Sprawdź mount, aktualny docroot, realpath, właściciela i ACL. Szukaj tylko w dozwolonej subskrypcji. Walidacja: Rozróżnienie ENOENT, permission denied i brakującego mountu. Błąd: Nie twórz pustego katalogu, który zamaskuje brak mountu.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli",
+          "wordpress_docs.hardening",
+          "wordpress_docs.own_directory"
+        ]
+      },
+      "rationale": "Rozróżnij nieprawidłowe mapowanie, usunięte pliki, brak mountu i odmowę dostępu. Zmiana ścieżki nie odtworzy danych.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Powiąż instalację: Porównaj index.php, core, mapę Toolkit i URL. wp-config.php może być katalog wyżej; core w podkatalogu. Walidacja: Jedyny zgodny kandydat, bez ujawniania katalogu nadrzędnego z sekretami. Błąd: Wiele instalacji lub nietypowy layout: ręczny przegląd; nie wybieraj pierwszej.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli",
+          "wordpress_docs.hardening",
+          "wordpress_docs.own_directory"
+        ]
+      },
+      "rationale": "Rozróżnij nieprawidłowe mapowanie, usunięte pliki, brak mountu i odmowę dostępu. Zmiana ścieżki nie odtworzy danych.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Zabezpiecz punkt powrotu: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij timeout i kryterium sukcesu. Walidacja: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora. Błąd: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli",
+          "wordpress_docs.hardening",
+          "wordpress_docs.own_directory"
+        ]
+      },
+      "rationale": "Rozróżnij nieprawidłowe mapowanie, usunięte pliki, brak mountu i odmowę dostępu. Zmiana ścieżki nie odtworzy danych.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Zmień jedynie mapowanie: Po weryfikacji lokalnej pomocy przedstaw site/subdomain --update z -www-root względnym do root subskrypcji. Nie przenoś plików. Walidacja: Docroot wskazuje zatwierdzony katalog; nie restartuj automatycznie FPM. Błąd: Przy timeout nie zakładaj, że zmiana nie zaszła. Odczytaj stan po zakończeniu procesu.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli",
+          "wordpress_docs.hardening",
+          "wordpress_docs.own_directory"
+        ]
+      },
+      "rationale": "Rozróżnij nieprawidłowe mapowanie, usunięte pliki, brak mountu i odmowę dostępu. Zmiana ścieżki nie odtworzy danych.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Sprawdź rezultat i sąsiadów: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące komponent. Walidacja: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza. Błąd: Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli",
+          "wordpress_docs.hardening",
+          "wordpress_docs.own_directory"
+        ]
+      },
+      "rationale": "Rozróżnij nieprawidłowe mapowanie, usunięte pliki, brak mountu i odmowę dostępu. Zmiana ścieżki nie odtworzy danych.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Zachowaj błąd: Odczytaj stderr, exit code, wersję i dokładne argumenty poprzedniego wywołania. Walidacja: Odrzucona opcja i brak pomylenia błędu uprawnień. Błąd: Nie próbuj kolejnych opcji przez zapisy.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli"
+        ]
+      },
+      "rationale": "Błąd parsera CLI jest problemem składni/wersji lub wybranego narzędzia, nie dowodem uszkodzenia WordPress.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Ustal tożsamość i możliwości: Odczytaj site/subdomain --help oraz --info. Rozpoznaj obiekt pozytywnie, bez wnioskowania z nieudanego domain --info. Walidacja: Potwierdzony typ/parent i token -www-root. Błąd: UNKNOWN oznacza procedurę ręczną lub eskalację do administratora.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli"
+        ]
+      },
+      "rationale": "Błąd parsera CLI jest problemem składni/wersji lub wybranego narzędzia, nie dowodem uszkodzenia WordPress.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Zbuduj plan dla właściwego interfejsu: Użyj docroot-plan. Dla subdomain wymagaj nazwy względnej, -domain i ścieżki względnej do subskrypcji. Walidacja: Przedstawiony argv, bez shell i bez --httpdocs/--docroot/--hgroup. Błąd: Brak potwierdzenia składni blokuje propozycję zapisu.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli"
+        ]
+      },
+      "rationale": "Błąd parsera CLI jest problemem składni/wersji lub wybranego narzędzia, nie dowodem uszkodzenia WordPress.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Zabezpiecz punkt powrotu: Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij timeout i kryterium sukcesu. Walidacja: Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora. Błąd: STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli"
+        ]
+      },
+      "rationale": "Błąd parsera CLI jest problemem składni/wersji lub wybranego narzędzia, nie dowodem uszkodzenia WordPress.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Sprawdź rezultat i sąsiadów: Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące komponent. Walidacja: Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza. Błąd: Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry.",
+        "docs": [
+          "plesk_docs.site_cli",
+          "plesk_docs.subdomain_cli"
+        ]
+      },
+      "rationale": "Błąd parsera CLI jest problemem składni/wersji lub wybranego narzędzia, nie dowodem uszkodzenia WordPress.",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    }
+  ],
+  "warnings": [
+    "Plan opisowy: same sugestie, bez komend i bez zatwierdzonej naprawy. Pełne rozgałęzienia i rollback znajdują się w raporcie triage."
+  ]
+}

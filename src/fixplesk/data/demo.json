@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "domain": "example.com",
+  "tenant_id": "demo",
+  "subscription_id": "demo-subscription",
+  "collected_at": "2026-09-15T10:00:00Z",
+  "plesk": {
+    "php_version": "8.2",
+    "php_handler": "plesk-php82-fpm",
+    "modsecurity_mode": "on",
+    "modsecurity_ruleset": "OWASP"
+  },
+  "wordpress": {
+    "core_version": "6.6.1",
+    "required_php_version": "7.2.24",
+    "debug_mode": true,
+    "multisite": false,
+    "plugins": [
+      {
+        "name": "example-plugin",
+        "version": "1.0.0",
+        "status": "active",
+        "update": "available"
+      }
+    ]
+  },
+  "logs": {
+    "apache_errors": [
+      "[proxy_fcgi:error] AH01075: Error dispatching request to : (polling)",
+      "[proxy:error] AH02454: FCGI: attempt to connect to Unix domain socket failed",
+      "ModSecurity: Output filter: Response body too large (over limit of 1048576, total not specified)",
+      "PHP Fatal error: Allowed memory size of 134217728 bytes exhausted in /var/www/vhosts/example.com/httpdocs/wp-content/plugins/example-plugin/main.php on line 42"
+    ],
+    "access_log": [
+      "192.0.2.5 - - [15/Sep/2026:12:00:00 +0200] \"GET / HTTP/1.1\" 503 420"
+    ]
+  },
+  "observations": {
+    "synthetic": true,
+    "successful_sources": [
+      "bundled-demo"
+    ]
+  },
+  "provenance": {
+    "all": "synthetic fixture, no server queried"
+  },
+  "warnings": [
+    "Dane syntetyczne do demonstracji; wersje nie są rekomendacją ani odczytem aktualnego serwera."
+  ]
+}

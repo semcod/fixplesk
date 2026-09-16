@@ -1,0 +1,12 @@
+# EXAMPLE ONLY. Not installed or enabled by fixplesk.
+[Unit]
+Description=Refresh approved fixplesk feeds daily
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=30m
+Persistent=true
+Unit=fixplesk-feed-refresh.service
+
+[Install]
+WantedBy=timers.target

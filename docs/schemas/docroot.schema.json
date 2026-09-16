@@ -1,0 +1,287 @@
+{
+  "$defs": {
+    "CapabilityCapture": {
+      "additionalProperties": false,
+      "properties": {
+        "utility": {
+          "enum": [
+            "site",
+            "subdomain"
+          ],
+          "title": "Utility",
+          "type": "string"
+        },
+        "stdout": {
+          "maxLength": 200000,
+          "title": "Stdout",
+          "type": "string"
+        },
+        "returncode": {
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0,
+          "title": "Returncode",
+          "type": "integer"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "utility",
+        "stdout",
+        "captured_at",
+        "source"
+      ],
+      "title": "CapabilityCapture",
+      "type": "object"
+    },
+    "PathObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "realpath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Realpath"
+        },
+        "is_directory": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Directory"
+        },
+        "readable_by_site_user": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Readable By Site User"
+        },
+        "owner_matches": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Matches"
+        },
+        "matches_instance": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matches Instance"
+        },
+        "entries": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Entries",
+          "type": "array"
+        },
+        "config_location": {
+          "default": "unknown",
+          "enum": [
+            "root",
+            "parent",
+            "other",
+            "unknown"
+          ],
+          "title": "Config Location",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "observed_at",
+        "source"
+      ],
+      "title": "PathObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "domain": {
+      "title": "Domain",
+      "type": "string"
+    },
+    "tenant_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "subscription_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Subscription Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "unknown",
+      "enum": [
+        "site",
+        "subdomain",
+        "unknown"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "parent_domain": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Domain"
+    },
+    "subdomain_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subdomain Name"
+    },
+    "identity_confirmed": {
+      "default": false,
+      "title": "Identity Confirmed",
+      "type": "boolean"
+    },
+    "identity_source": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Identity Source",
+      "type": "string"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "subscription_root": {
+      "title": "Subscription Root",
+      "type": "string"
+    },
+    "current_document_root": {
+      "title": "Current Document Root",
+      "type": "string"
+    },
+    "current_value_confirmed": {
+      "default": false,
+      "title": "Current Value Confirmed",
+      "type": "boolean"
+    },
+    "mount_healthy": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mount Healthy"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/PathObservation"
+      },
+      "maxItems": 50,
+      "title": "Candidates",
+      "type": "array"
+    },
+    "capabilities": {
+      "items": {
+        "$ref": "#/$defs/CapabilityCapture"
+      },
+      "maxItems": 4,
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "max_age_seconds": {
+      "default": 900,
+      "maximum": 3600,
+      "minimum": 30,
+      "title": "Max Age Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "domain",
+    "tenant_id",
+    "subscription_id",
+    "observed_at",
+    "subscription_root",
+    "current_document_root"
+  ],
+  "title": "DocrootInvestigation",
+  "type": "object"
+}

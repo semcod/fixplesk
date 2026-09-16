@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-09-15T20:23:39.465351+00:00",
+  "results": [
+    {
+      "source": "cisa-kev",
+      "status": "not_verified",
+      "error_type": "ValueError",
+      "message": "Odczyt HTTPS nieudany; szczeg\u00f3\u0142y URL/klucza nie s\u0105 zapisywane"
+    },
+    {
+      "source": "wp-checksums",
+      "status": "not_verified",
+      "error_type": "ValueError",
+      "message": "Odczyt HTTPS nieudany; szczeg\u00f3\u0142y URL/klucza nie s\u0105 zapisywane"
+    }
+  ]
+}

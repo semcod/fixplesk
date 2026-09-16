@@ -1,0 +1,71 @@
+{
+  "kind": "guard_permission_execution",
+  "digest": "1735ebd95c0ca0642efb097914794ef55f921f824c75e4f319073c6b9d208699",
+  "domain": "demo.test",
+  "tenant": "demo-tenant",
+  "status": "succeeded_within_observed_scope",
+  "started_at": "2026-09-15T20:41:52.606326+00:00",
+  "before": {
+    "kind": "observations",
+    "domain": "demo.test",
+    "tenant": "demo-tenant",
+    "observed_at": "2026-09-15T20:41:52.609106+00:00",
+    "http": [
+      {
+        "path": "/",
+        "passed": true,
+        "status_code": 200,
+        "content_sha256": "synthetic-stable-content",
+        "body_truncated": false
+      }
+    ],
+    "services": [],
+    "checks_passed": true,
+    "coverage": {
+      "services": [],
+      "http_paths": [
+        "/"
+      ]
+    },
+    "synthetic": true
+  },
+  "after": {
+    "kind": "observations",
+    "domain": "demo.test",
+    "tenant": "demo-tenant",
+    "observed_at": "2026-09-15T20:41:52.613495+00:00",
+    "http": [
+      {
+        "path": "/",
+        "passed": true,
+        "status_code": 200,
+        "content_sha256": "synthetic-stable-content",
+        "body_truncated": false
+      }
+    ],
+    "services": [],
+    "checks_passed": true,
+    "coverage": {
+      "services": [],
+      "http_paths": [
+        "/"
+      ]
+    },
+    "synthetic": true
+  },
+  "comparison": {
+    "accepted": true,
+    "changes": [],
+    "scope": {
+      "services": [],
+      "http_paths": [
+        "/"
+      ]
+    },
+    "content_drift_permitted": false,
+    "causation_proven": false,
+    "unobserved_services_healthy": "unknown"
+  },
+  "logs": [],
+  "finished_at": "2026-09-15T20:41:52.617531+00:00"
+}

@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "ExportRow": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "area": {
+          "enum": [
+            "option",
+            "post"
+          ],
+          "title": "Area",
+          "type": "string"
+        },
+        "field": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 200000,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "area",
+        "field",
+        "value"
+      ],
+      "title": "ExportRow",
+      "type": "object"
+    },
+    "UserRole": {
+      "additionalProperties": false,
+      "properties": {
+        "account_ref": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Account Ref",
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Roles",
+          "type": "array"
+        },
+        "approved": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved"
+        }
+      },
+      "required": [
+        "account_ref",
+        "roles"
+      ],
+      "title": "UserRole",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "domain": {
+      "maxLength": 253,
+      "title": "Domain",
+      "type": "string"
+    },
+    "tenant": {
+      "maxLength": 128,
+      "title": "Tenant",
+      "type": "string"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "allowed_url_hosts": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Allowed Url Hosts",
+      "type": "array"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/ExportRow"
+      },
+      "maxItems": 1000,
+      "title": "Rows",
+      "type": "array"
+    },
+    "users": {
+      "items": {
+        "$ref": "#/$defs/UserRole"
+      },
+      "maxItems": 10000,
+      "title": "Users",
+      "type": "array"
+    }
+  },
+  "required": [
+    "domain",
+    "tenant",
+    "observed_at"
+  ],
+  "title": "WPDataExport",
+  "type": "object"
+}

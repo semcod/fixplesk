@@ -1,0 +1,32 @@
+{
+  "python_compile": true,
+  "php_syntax": [
+    {
+      "path": "integrations/plesk/htdocs/index.php",
+      "status": "syntax_ok"
+    },
+    {
+      "path": "integrations/plesk/plib/controllers/IndexController.php",
+      "status": "syntax_ok"
+    },
+    {
+      "path": "integrations/wordpress/fixplesk-agent/fixplesk-agent.php",
+      "status": "syntax_ok"
+    }
+  ],
+  "schemas_valid": [
+    "docs/guard/schemas/hash-indicator.schema.json",
+    "docs/guard/schemas/wp-data.schema.json",
+    "docs/guard/schemas/scan-limits.schema.json",
+    "docs/guard/schemas/policy.schema.json",
+    "docs/guard/schemas/script.schema.json",
+    "docs/guard/schemas/permission-plan.schema.json"
+  ],
+  "docker_compose_static": "loaded and guardrails checked; not executed",
+  "docker_available": false,
+  "live_feed_smoke": "transport failed",
+  "lint": "ruff not installed; not run",
+  "sample_script_executed": true,
+  "sample_fchmod_executed": true,
+  "sample_network_observations": "synthetic"
+}

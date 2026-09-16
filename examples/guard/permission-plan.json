@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "guard_permission_plan",
+  "id": "65be6189681c424b996d0deca442021f",
+  "created_at": "2026-09-15T20:41:52.603406Z",
+  "domain": "demo.test",
+  "tenant_id": "demo-tenant",
+  "inventory_digest": "aa358281b84d3451a9f452b521ae733221f008fe423f57c93930e224dbcf237f",
+  "path": "index.php",
+  "before": {
+    "device": 28,
+    "inode": 1313617,
+    "uid": 0,
+    "gid": 1001,
+    "mode": 438,
+    "size": 58,
+    "mtime_ns": 1789504910463630928,
+    "ctime_ns": 1789504910463630928,
+    "nlink": 1,
+    "sha256": "ee86d92c6540200cb2f48494a872282498790b9338c976c24337c9eca92e1e62"
+  },
+  "root_device": 28,
+  "root_inode": 1313554,
+  "new_mode": 416,
+  "observation_policy": {
+    "http_checks": [
+      {
+        "path": "/",
+        "expected_status": 200,
+        "required_text": "DEMO"
+      }
+    ],
+    "services": [],
+    "max_response_bytes": 128000,
+    "allow_content_drift": false,
+    "collect_log_deltas": true
+  },
+  "why": "Synthetic fixture only: remove group/other write access",
+  "allow_restore_previous_mode": false,
+  "rollback_notice": "Restoring old mode can reopen exposure; restoring file permissions does not restore application state."
+}

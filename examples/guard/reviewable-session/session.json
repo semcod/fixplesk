@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "fixplesk-0-9v0k9cho",
+  "created_at": "2026-09-15T20:41:50.471654+00:00",
+  "domain": "demo.test",
+  "tenant": "demo-tenant",
+  "inventory_digest": "aa358281b84d3451a9f452b521ae733221f008fe423f57c93930e224dbcf237f",
+  "root": "/mnt/data/work05/demo05-complete/synthetic-site",
+  "scope": "configured_local_document_root",
+  "script_operations": [
+    "file.stat",
+    "file.sha256"
+  ],
+  "arbitrary_code_execution": false,
+  "retention": "temporary; export before cleanup/reboot",
+  "records": {
+    "read-dd287e89458b18a946e0": {
+      "id": "read-dd287e89458b18a946e0",
+      "spec": {
+        "schema_version": 1,
+        "origin": "llm",
+        "operation": "file.sha256",
+        "path": "index.php",
+        "purpose": "Synthetic proposal: read full checksum only",
+        "max_bytes": 8000000,
+        "timeout_seconds": 20
+      },
+      "sha256": "dd287e89458b18a946e0be2c6fb6594c7f7394b523c842992717f2da2400f574",
+      "script": "scripts/read-dd287e89458b18a946e0.py",
+      "rollback": "rollbacks/read-dd287e89458b18a946e0.py",
+      "rollback_sha256": "4f5fd94d506d644c096e8f79a1cfc66d3f360b30a2a52e7526de59bd14f6eeaf",
+      "mutation": false,
+      "network": false,
+      "review_status": "requires_digest_approval",
+      "origin_attested": false
+    }
+  }
+}

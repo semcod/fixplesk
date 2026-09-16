@@ -1,0 +1,30 @@
+{
+  "package": "fixplesk",
+  "version": "0.5.0",
+  "python": "3.13.5",
+  "tests": {
+    "tests": 664,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 6
+  },
+  "passed": 658,
+  "distinct_testcases": 664,
+  "partitions": 5,
+  "coverage": {
+    "covered_lines": 5198,
+    "num_statements": 5942,
+    "percent_covered": 87.47896331201616,
+    "percent_covered_display": "87",
+    "missing_lines": 744,
+    "excluded_lines": 3,
+    "percent_statements_covered": 87.47896331201616,
+    "percent_statements_covered_display": "87"
+  },
+  "new_tests_passed": 118,
+  "docker_executed": false,
+  "live_plesk_tested": false,
+  "paid_providers_called": false,
+  "live_feed_smoke": "2 transport failures; no successful feed download",
+  "warnings": "2 DeprecationWarning about os.fork with coverage threads in real SIGKILL tests"
+}

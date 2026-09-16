@@ -1,0 +1,12 @@
+# Override image references with reviewed immutable digests in your own CI.
+ARG WORDPRESS_IMAGE=wordpress:php8.3-apache
+ARG WP_CLI_IMAGE=wordpress:cli-php8.3
+FROM ${WP_CLI_IMAGE} AS wpcli
+FROM ${WORDPRESS_IMAGE}
+COPY --from=wpcli /usr/local/bin/wp /usr/local/bin/wp
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv mariadb-client curl \
+    && rm -rf /var/lib/apt/lists/*
+COPY . /app
+RUN python3 -m venv /opt/fixplesk-venv \
+    && /opt/fixplesk-venv/bin/pip install --no-cache-dir '/app[dev]'
+WORKDIR /var/www/html

@@ -1,0 +1,20 @@
+# SYNTHETIC: only explain; no server is contacted by this script.
+methods = ["wp_toolkit"]
+[principal]
+id = "lab-operator"
+role = "admin"
+tenant_id = "lab-admin"
+[[targets]]
+domain = "alpha.test"
+tenant_id = "tenant-alpha"
+subscription_id = "sub-alpha"
+document_root = "/var/www/vhosts/alpha.test/httpdocs"
+unix_user = "alice"
+wp_backend = "wp_toolkit"
+instance_id = 1
+allow_mutations = true
+probe_url = "https://alpha.test/"
+[llm]
+backend = "openrouter"
+privacy_mode = "strict"
+require_zdr = true

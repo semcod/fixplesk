@@ -1,0 +1,16 @@
+name: offline decision and docroot twin
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with dependencies, then test without a network
+        run: bash scripts/test_offline_docker.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-docker-log
+          path: test-results/offline-docker.txt

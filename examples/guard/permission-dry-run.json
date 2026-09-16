@@ -1,0 +1,67 @@
+{
+  "status": "dry_run",
+  "digest": "1735ebd95c0ca0642efb097914794ef55f921f824c75e4f319073c6b9d208699",
+  "plan": {
+    "schema_version": 1,
+    "kind": "guard_permission_plan",
+    "id": "65be6189681c424b996d0deca442021f",
+    "created_at": "2026-09-15T20:41:52.603406Z",
+    "domain": "demo.test",
+    "tenant_id": "demo-tenant",
+    "inventory_digest": "aa358281b84d3451a9f452b521ae733221f008fe423f57c93930e224dbcf237f",
+    "path": "index.php",
+    "before": {
+      "device": 28,
+      "inode": 1313617,
+      "uid": 0,
+      "gid": 1001,
+      "mode": 438,
+      "size": 58,
+      "mtime_ns": 1789504910463630928,
+      "ctime_ns": 1789504910463630928,
+      "nlink": 1,
+      "sha256": "ee86d92c6540200cb2f48494a872282498790b9338c976c24337c9eca92e1e62"
+    },
+    "root_device": 28,
+    "root_inode": 1313554,
+    "new_mode": 416,
+    "observation_policy": {
+      "http_checks": [
+        {
+          "path": "/",
+          "expected_status": 200,
+          "required_text": "DEMO"
+        }
+      ],
+      "services": [],
+      "max_response_bytes": 128000,
+      "allow_content_drift": false,
+      "collect_log_deltas": true
+    },
+    "why": "Synthetic fixture only: remove group/other write access",
+    "allow_restore_previous_mode": false,
+    "rollback_notice": "Restoring old mode can reopen exposure; restoring file permissions does not restore application state."
+  },
+  "steps": [
+    "Sprawd\u017a uprawnienia operatora, aktualno\u015b\u0107 planu, to\u017csamo\u015b\u0107 inventory i blokady wsp\u00f3lnego Store.",
+    "Wykonaj baseline HTTP/us\u0142ug i zapisz pozycje log\u00f3w. B\u0142\u0105d baseline zatrzymuje zmian\u0119.",
+    "Ponownie odczytaj inode, hash, w\u0142a\u015bciciela, ACL i prawa. Zapisz zamiar w SQLite przed fchmod.",
+    "Zmie\u0144 prawa jednego przypi\u0119tego deskryptora. Sprawd\u017a t\u0119 sam\u0105 \u015bcie\u017ck\u0119 i to\u017csamo\u015b\u0107 pliku.",
+    "Powt\u00f3rz zadeklarowane sondy, por\u00f3wnaj tre\u015b\u0107/status/procesy i policz nowe sygnatury w logach.",
+    "Przy niepowodzeniu zatrzymaj si\u0119; rollback tylko przy zgodzie na stare prawa i braku konfliktu."
+  ],
+  "static_validated": [
+    "schema",
+    "restrictive_mode_transition"
+  ],
+  "not_validated": [
+    "live_permissions",
+    "current_file",
+    "HTTP",
+    "service_states",
+    "application_semantics"
+  ],
+  "scope": "one regular local file; no ACL/symlink/chown/directory changes",
+  "all_services_tested": false,
+  "writes_performed": false
+}

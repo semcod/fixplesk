@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0
+rootdir: /mnt/data/work05/fixplesk
+configfile: pyproject.toml
+plugins: cov-7.0.0
+collected 197 items
+
+tests/test_cli_reports.py ...................                            [  9%]
+tests/test_dsl.py ..................................                     [ 26%]
+tests/test_executor.py ..................                                [ 36%]
+tests/test_models_security.py .............................              [ 50%]
+tests/test_more_integration_contracts.py .............                   [ 57%]
+tests/test_normalizer_files.py ....................................      [ 75%]
+tests/test_php_integrations.py .............                             [ 82%]
+tests/test_privacy_boundary.py .........................                 [ 94%]
+tests/test_providers_llm_sources.py ..........                           [100%]
+
+- generated xml file: /mnt/data/work05/fixplesk/docs/validation/junit-core.xml -
+============================= 197 passed in 17.67s =============================

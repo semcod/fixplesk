@@ -1,0 +1,85 @@
+[
+  {
+    "kind": "php_lint",
+    "file": "integrations/plesk/htdocs/index.php",
+    "code": 0,
+    "output": "No syntax errors detected in /mnt/data/work/fixplesk/integrations/plesk/htdocs/index.php"
+  },
+  {
+    "kind": "php_lint",
+    "file": "integrations/plesk/plib/controllers/IndexController.php",
+    "code": 0,
+    "output": "No syntax errors detected in /mnt/data/work/fixplesk/integrations/plesk/plib/controllers/IndexController.php"
+  },
+  {
+    "kind": "php_lint",
+    "file": "integrations/plesk/plib/views/scripts/index/index.phtml",
+    "code": 0,
+    "output": "No syntax errors detected in /mnt/data/work/fixplesk/integrations/plesk/plib/views/scripts/index/index.phtml"
+  },
+  {
+    "kind": "php_lint",
+    "file": "integrations/wordpress/fixplesk-agent/fixplesk-agent.php",
+    "code": 0,
+    "output": "No syntax errors detected in /mnt/data/work/fixplesk/integrations/wordpress/fixplesk-agent/fixplesk-agent.php"
+  },
+  {
+    "kind": "bash_syntax",
+    "file": "lab/wordpress/bootstrap.sh",
+    "code": 0
+  },
+  {
+    "kind": "bash_syntax",
+    "file": "scripts/test_twin_docker.sh",
+    "code": 0
+  },
+  {
+    "kind": "bash_syntax",
+    "file": "scripts/test_wordpress_docker.sh",
+    "code": 0
+  },
+  {
+    "kind": "bash_syntax",
+    "file": "scripts/verify_uri_twin.sh",
+    "code": 0
+  },
+  {
+    "kind": "node_syntax_only",
+    "file": "scripts/verify_uri_twin.mjs",
+    "code": 0,
+    "upstream_test_executed": false
+  },
+  {
+    "kind": "yaml_parse_only",
+    "file": ".github/workflows/docker.yml",
+    "passed": true,
+    "docker_schema_validation_executed": false
+  },
+  {
+    "kind": "yaml_parse_only",
+    "file": ".github/workflows/tests.yml",
+    "passed": true,
+    "docker_schema_validation_executed": false
+  },
+  {
+    "kind": "yaml_parse_only",
+    "file": "docker/compose.twin.yml",
+    "passed": true,
+    "docker_schema_validation_executed": false
+  },
+  {
+    "kind": "yaml_parse_only",
+    "file": "docker/compose.wordpress.yml",
+    "passed": true,
+    "docker_schema_validation_executed": false
+  },
+  {
+    "kind": "python_compileall",
+    "code": 0
+  },
+  {
+    "kind": "docker_available",
+    "available": false,
+    "docker_tests_executed": false
+  }
+]

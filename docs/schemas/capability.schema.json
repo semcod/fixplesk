@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "utility": {
+      "enum": [
+        "site",
+        "subdomain"
+      ],
+      "title": "Utility",
+      "type": "string"
+    },
+    "stdout": {
+      "maxLength": 200000,
+      "title": "Stdout",
+      "type": "string"
+    },
+    "returncode": {
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0,
+      "title": "Returncode",
+      "type": "integer"
+    },
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "utility",
+    "stdout",
+    "captured_at",
+    "source"
+  ],
+  "title": "CapabilityCapture",
+  "type": "object"
+}

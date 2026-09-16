@@ -1,0 +1,59 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;unsafe-inline&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<title>fixplesk · example.com</title>
+<style>body{font:16px/1.65 system-ui,sans-serif;max-width:960px;margin:3rem auto;padding:0 1.5rem;color:#172535;background:#f4f7fa}header,section{background:white;border:1px solid #d9e1e9;border-radius:10px;padding:1.6rem;margin:1rem 0}h1,h2{line-height:1.3}small{color:#53667b}code{overflow-wrap:anywhere}li{margin:.4rem 0}.warning{border-left:5px solid #ad5a13}a{color:#174e82}</style></head><body>
+<header><small>FIXPLESK / RAPORT DIAGNOSTYCZNY</small><h1>example.com</h1>
+<p>2026-09-15T10:00:00+00:00 · Konto demo</p>
+<p>6 typów zdarzeń · 8 rozpoznań</p>
+<p>Raport nie wykonał napraw. Brak błędów nie jest dowodem sprawności witryny.</p>
+<small>SHA-256 planu: <code>6bf13fe139e18343be718f68d99c057835bc44a3194e430478f355078c028575</code></small></header>
+<section class="warning"><h2>Braki i ograniczenia</h2><ul>
+<li>Dane syntetyczne do demonstracji; wersje nie są rekomendacją ani odczytem aktualnego serwera.</li>
+</ul></section>
+<section><small>CRITICAL · php_memory</small>
+<h2>Wyczerpany limit pamięci PHP</h2><p>Zużycie pamięci przekroczyło limit; nie wiadomo jeszcze, czy przyczyną jest konfiguracja czy kod.</p><ul>
+<li>Porównaj memory_limit, WP_MEMORY_LIMIT i zasoby konta. Sprawdź kosztowne operacje/wtyczki; nie podnoś limitu bez oceny pamięci całej maszyny.</li>
+</ul></section>
+<section><small>ERROR · http_503</small>
+<h2>HTTP 503 — usługa niedostępna</h2><p>Kod 503 jest objawem, nie jednoznaczną diagnozą. Możliwe są problemy backendu, limity lub maintenance.</p><ul>
+<li>Skoreluj czas żądania z Apache/nginx, FPM, WordPress i WAF. Nie zakładaj, że AH01075 zawsze oznacza ten sam błąd produktu.</li>
+</ul></section>
+<section><small>ERROR · php_fatal</small>
+<h2>Błąd krytyczny PHP / WordPress</h2><p>Stack trace może wskazywać plik lub wtyczkę, ale nie dowodzi winy całego komponentu.</p><ul>
+<li>wp_cli.plugin_list</li>
+<li>wp_cli.theme_list</li>
+<li>Sprawdź ostatnie wdrożenie, wersję PHP i stack trace. Konflikty wtyczek testuj na staging po wykonaniu kopii.</li>
+</ul></section>
+<section><small>ERROR · php_fpm_proxy</small>
+<h2>Błąd połączenia Apache → PHP-FPM</h2><p>Sygnatura proxy_fcgi wskazuje problem komunikacji z backendem. Sama nie dowodzi awarii konkretnej usługi ani błędu PPPM-14763.</p><ul>
+<li>checks.php_fpm_active</li>
+<li>checks.php_fpm_socket</li>
+<li>Porównaj logi i konfigurację socketu. Restart współdzielonego FPM rozważ dopiero po sprawdzeniu zasięgu; nie jest uruchamiany przez tę regułę.</li>
+</ul></section>
+<section><small>ERROR · php_fpm_socket</small>
+<h2>Apache nie może połączyć się z socketem</h2><p>Sprawdź istnienie socketu, uprawnienia oraz zgodność ścieżki w konfiguracji domeny.</p><ul>
+<li>checks.php_fpm_socket</li>
+<li>checks.document_root</li>
+<li>Nie twórz ręcznie pliku udającego socket. Sprawdź pulę FPM i właściciela katalogów.</li>
+</ul></section>
+<section><small>ERROR · waf_response_limit</small>
+<h2>ModSecurity: przekroczony limit odpowiedzi</h2><p>WAF zgłosił przekroczenie limitu response body. To nie dowodzi, że całe WAF należy wyłączyć.</p><ul>
+<li>Sprawdź SecResponseBodyLimit, rozmiar odpowiedzi i ścieżkę żądania. Przetestuj najmniejszą zmianę dla jednej domeny; pozostaw WAF aktywny.</li>
+</ul></section>
+<section><small>WARNING · debug_in_production</small>
+<h2>Włączony tryb debug WordPress</h2><p>Tryb debug jest przydatny w diagnostyce, lecz może ujawniać dane, zwłaszcza z debug_display.</p><ul>
+<li>Sprawdź WP_DEBUG_DISPLAY i dostęp publiczny do debug.log. Ustal czas wyłączenia debug po zakończeniu diagnostyki.</li>
+</ul></section>
+<section><small>INFO · plugin_updates_available</small>
+<h2>Dostępne aktualizacje wtyczek</h2><p>WP-CLI zgłosiło aktualizacje. Samo to nie oznacza znanej podatności.</p><ul>
+<li>Zrób kopię plików i bazy, przetestuj aktualizacje na staging, potem wdrażaj partiami. Nie aktualizuję automatycznie po samej diagnozie.</li>
+</ul></section>
+<section><h2>Odsyłacze</h2><p>Obecność odsyłacza nie oznacza pobrania dokumentu.</p><ul>
+<li><a href="https://developer.wordpress.org/advanced-administration/wordpress/common-errors/" rel="noreferrer noopener">Common WordPress errors</a> <small>wordpress_docs.common_errors</small></li>
+<li><a href="https://support.plesk.com/hc/en-us/articles/12377590069271-WordPress-website-shows-503-Service-Temporarily-Unavailable-on-Plesk-for-CentOS-7-AH01075-Error-dispatching-request-to" rel="noreferrer noopener">WordPress 503 / AH01075 — Plesk KB</a> <small>kb.plesk_503_ah01075</small></li>
+<li><a href="https://docs.plesk.com/en-US/obsidian/administrator-guide/server-administration/monitoring-system-and-mail-server-logs.80012/" rel="noreferrer noopener">Monitoring System and Mail Server Logs</a> <small>plesk_docs.logs</small></li>
+<li><a href="https://docs.plesk.com/en-US/obsidian/administrator-guide/server-administration/web-application-firewall-modsecurity.73383/" rel="noreferrer noopener">Web Application Firewall (ModSecurity)</a> <small>plesk_docs.modsecurity</small></li>
+<li><a href="https://www.plesk.com/blog/various/debugging-in-wordpress-explained/" rel="noreferrer noopener">Debugging in WordPress explained</a> <small>plesk_docs.debugging</small></li>
+<li><a href="https://docs.plesk.com/en-US/obsidian/administrator-guide/website-management/wp-toolkit.73391/" rel="noreferrer noopener">WP Toolkit — Plesk Obsidian</a> <small>plesk_docs.wp_toolkit</small></li>
+</ul></section></body></html>

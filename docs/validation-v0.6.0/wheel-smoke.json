@@ -1,0 +1,14 @@
+{
+  "version": "0.6.0",
+  "import_path": "/tmp/fixplesk060-smoke.lynjyEmS/venv/lib/python3.13/site-packages/fixplesk/__init__.py",
+  "outside_source_tree": true,
+  "wheel_installed": true,
+  "dependencies": "pre-existing /opt/pyvenv site-packages via .pth; pip --no-index --no-deps",
+  "checks": [
+    "--version",
+    "llm-info",
+    "llm-preview",
+    "rules validate"
+  ],
+  "remote_api_called": false
+}

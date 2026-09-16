@@ -1,0 +1,9 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /mnt/data/security_work/fixplesk/dist/fixplesk-0.4.0-py3-none-any.whl
+Installing collected packages: fixplesk
+Successfully installed fixplesk-0.4.0
+fixplesk 0.4.0
+module: /mnt/data/security_work/wheel-smoke/fixplesk/__init__.py
+packaged catalogue: 23 runbooks, 20 tools, 36 sources
+demo findings: 5 coverage gaps: 6
+offline CLI smoke: PASSED; dependencies were already installed

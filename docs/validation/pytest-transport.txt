@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0
+rootdir: /mnt/data/work05/fixplesk
+configfile: pyproject.toml
+plugins: cov-7.0.0
+collected 31 items
+
+tests/test_new_contracts.py .......................                      [ 74%]
+tests/test_store_transport.py ........                                   [100%]
+
+- generated xml file: /mnt/data/work05/fixplesk/docs/validation/junit-transport.xml -
+============================= 31 passed in 10.27s ==============================

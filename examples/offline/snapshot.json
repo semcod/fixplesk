@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "domain": "site.example.test",
+  "tenant_id": "tenant-a",
+  "subscription_id": "sub-a",
+  "collected_at": "2026-09-15T18:47:10.405148Z",
+  "plesk": {},
+  "wordpress": {},
+  "logs": {
+    "synthetic_panel": [
+      "Unknown option: --httpdocs",
+      "DocumentRoot /var/www/vhosts/example.test/obsolete/httpdocs does not exist"
+    ]
+  },
+  "observations": {},
+  "events": [],
+  "provenance": {},
+  "warnings": [
+    "Dane SYNTHETYCZNE, nie odczyty rzeczywistego serwera."
+  ]
+}

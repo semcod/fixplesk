@@ -1,0 +1,211 @@
+[
+  {
+    "id": "wp-toolkit",
+    "name": "Plesk WP Toolkit",
+    "role": "Inventory WP i natywne informacje o lukach",
+    "status": "reuse_existing_tool",
+    "source_ids": [
+      "S30",
+      "S03"
+    ],
+    "limitations": "W tej wersji brak nowego live adaptera security do Toolkit; sprawdzić dostępne CLI/API."
+  },
+  {
+    "id": "wordfence-feed",
+    "name": "Wordfence Intelligence v3",
+    "role": "Baza luk WordPress",
+    "status": "catalog_only",
+    "source_ids": [
+      "S01"
+    ],
+    "limitations": "Brak synchronizatora; token, warunki, notices i pełny feed; nie wysyłać konfiguracji hosta."
+  },
+  {
+    "id": "patchstack",
+    "name": "Patchstack",
+    "role": "Threat intelligence / mitigations",
+    "status": "catalog_only",
+    "source_ids": [
+      "S04"
+    ],
+    "limitations": "Brak live adaptera; wirtualna poprawka nie usuwa kompromitacji."
+  },
+  {
+    "id": "wpscan",
+    "name": "WPScan API",
+    "role": "Dodatkowe źródło luk WP",
+    "status": "catalog_only",
+    "source_ids": [
+      "S02"
+    ],
+    "limitations": "Nie mirrorować API do offline cache bez odrębnie uzgodnionych warunków."
+  },
+  {
+    "id": "grype",
+    "name": "Grype + Syft",
+    "role": "SBOM i dopasowanie podatności",
+    "status": "offline_json_import",
+    "source_ids": [
+      "S06",
+      "S29"
+    ],
+    "limitations": "Importer nie uruchamia skanera i nie potwierdza pochodzenia pakietu; nie wdraża VEX."
+  },
+  {
+    "id": "trivy",
+    "name": "Trivy",
+    "role": "Skaner wersjonowanych pakietów",
+    "status": "offline_json_import",
+    "source_ids": [
+      "S05",
+      "S26"
+    ],
+    "limitations": "Tylko import formatu SchemaVersion 2; żadnego pobierania binarek ani uruchamiania. Sprawdzić supply chain."
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL Performance Schema / sys",
+    "role": "Metryki i diagnostyka SQL",
+    "status": "catalog_only",
+    "source_ids": [
+      "S09",
+      "S10",
+      "S28"
+    ],
+    "limitations": "Dobór tabel i praw zależy od wersji; brak live połączeń w secops."
+  },
+  {
+    "id": "mariadb",
+    "name": "MariaDB",
+    "role": "Natywna diagnostyka według silnika",
+    "status": "catalog_only",
+    "source_ids": [
+      "S11"
+    ],
+    "limitations": "InnoDB nie jest naprawiany przez REPAIR TABLE."
+  },
+  {
+    "id": "percona",
+    "name": "Percona Toolkit pt-query-digest",
+    "role": "Grupowanie profili SQL",
+    "status": "catalog_only",
+    "source_ids": [
+      "S12"
+    ],
+    "limitations": "Analizować kopię logu lokalnie; nie archiwizować pełnego SQL w publicznym raporcie."
+  },
+  {
+    "id": "postfix",
+    "name": "Postfix",
+    "role": "Metadane kolejki i logi sesji SMTP",
+    "status": "offline_queue_summary",
+    "source_ids": [
+      "S13",
+      "S14",
+      "S33"
+    ],
+    "limitations": "Parser postqueue JSON wymaga wcześniej zapisanego pliku; nie dowodzi spamu ani tożsamości uwierzytelnienia."
+  },
+  {
+    "id": "dovecot",
+    "name": "Dovecot",
+    "role": "Logowania i sesje skrzynki",
+    "status": "catalog_only",
+    "source_ids": [
+      "S15"
+    ],
+    "limitations": "Osobno SASL, IMAP, POP3 i webmail; nie włączać logowania haseł."
+  },
+  {
+    "id": "plesk-mail",
+    "name": "Plesk Outgoing Mail Control",
+    "role": "Natywna obserwacja i selektywne limity",
+    "status": "catalog_only",
+    "source_ids": [
+      "S14",
+      "S31"
+    ],
+    "limitations": "Nie obejmuje każdej ścieżki wysyłki; brak automatycznego kasowania lub restartu."
+  },
+  {
+    "id": "rspamd",
+    "name": "Rspamd",
+    "role": "Sygnały antyspamowe i reputacyjne",
+    "status": "catalog_only",
+    "source_ids": [
+      "S32"
+    ],
+    "limitations": "Sygnał scoringowy nie jest dowodem przejęcia konta; nie zmieniać integracji MTA w ciemno."
+  },
+  {
+    "id": "wazuh",
+    "name": "Wazuh",
+    "role": "FIM, inventory, logi i podatności",
+    "status": "catalog_only",
+    "source_ids": [
+      "S17",
+      "S18"
+    ],
+    "limitations": "Nie instalować całej platformy automatycznie. W tej wersji wymagane normalizowane dowody."
+  },
+  {
+    "id": "osquery",
+    "name": "osquery",
+    "role": "Procesy, logi audytowe i połączenia",
+    "status": "catalog_only",
+    "source_ids": [
+      "S16"
+    ],
+    "limitations": "Konflikty backendów audytu i brak wcześniejszej telemetrii to luki pokrycia."
+  },
+  {
+    "id": "falco",
+    "name": "Falco",
+    "role": "Zachowanie procesów w runtime",
+    "status": "catalog_only",
+    "source_ids": [
+      "S19"
+    ],
+    "limitations": "Odrębna instalacja sensorów; żaden alert samodzielnie nie powoduje kill."
+  },
+  {
+    "id": "yara-x",
+    "name": "YARA-X",
+    "role": "Reguły plików i artefaktów",
+    "status": "catalog_only",
+    "source_ids": [
+      "S20"
+    ],
+    "limitations": "Skan na kopii z limitem zasobów. Dopasowanie sygnatury wymaga weryfikacji."
+  },
+  {
+    "id": "clamav",
+    "name": "ClamAV",
+    "role": "Skan malware",
+    "status": "catalog_only",
+    "source_ids": [
+      "S21"
+    ],
+    "limitations": "Nie usuwać automatycznie; timeout, niedostępny plik i przekroczony limit nie są wynikiem clean."
+  },
+  {
+    "id": "psutil",
+    "name": "psutil",
+    "role": "Snapshot procesów i połączeń",
+    "status": "catalog_only",
+    "source_ids": [
+      "S22"
+    ],
+    "limitations": "PID wymaga czasu startu/boot ID; nazwa procesu nie ustala jego roli."
+  },
+  {
+    "id": "wp-checksums",
+    "name": "WP-CLI checksums",
+    "role": "Integralność znanych plików core",
+    "status": "catalog_only",
+    "source_ids": [
+      "S23"
+    ],
+    "limitations": "Brak checksums premium plugins nie oznacza malware; podejrzanego PHP nie uruchamiać jako root."
+  }
+]

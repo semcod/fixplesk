@@ -1,0 +1,245 @@
+[
+  {
+    "scenario": "post-failure-with-consent",
+    "result": {
+      "kind": "guard_permission_execution",
+      "digest": "2914eeb72c3425b52109ac648531cc6dff267f70ecc8343c62624deaccad3b9a",
+      "domain": "demo.test",
+      "tenant": "demo-tenant",
+      "status": "rolled_back",
+      "started_at": "2026-09-15T20:41:52.635941+00:00",
+      "before": {
+        "kind": "observations",
+        "domain": "demo.test",
+        "tenant": "demo-tenant",
+        "observed_at": "2026-09-15T20:41:52.641500+00:00",
+        "http": [
+          {
+            "path": "/",
+            "passed": true,
+            "status_code": 200,
+            "content_sha256": "synthetic-stable-content",
+            "body_truncated": false
+          }
+        ],
+        "services": [],
+        "checks_passed": true,
+        "coverage": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "synthetic": true
+      },
+      "after": {
+        "kind": "observations",
+        "domain": "demo.test",
+        "tenant": "demo-tenant",
+        "observed_at": "2026-09-15T20:41:52.645501+00:00",
+        "http": [
+          {
+            "path": "/",
+            "passed": false,
+            "status_code": 503,
+            "content_sha256": "synthetic-stable-content",
+            "body_truncated": false
+          }
+        ],
+        "services": [],
+        "checks_passed": false,
+        "coverage": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "synthetic": true
+      },
+      "comparison": {
+        "accepted": false,
+        "changes": [
+          {
+            "kind": "http",
+            "path": "/",
+            "field": "status_code",
+            "before": 200,
+            "after": 503
+          }
+        ],
+        "scope": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "content_drift_permitted": false,
+        "causation_proven": false,
+        "unobserved_services_healthy": "unknown"
+      },
+      "logs": [],
+      "rollback_observation": {
+        "kind": "observations",
+        "domain": "demo.test",
+        "tenant": "demo-tenant",
+        "observed_at": "2026-09-15T20:41:52.647709+00:00",
+        "http": [
+          {
+            "path": "/",
+            "passed": true,
+            "status_code": 200,
+            "content_sha256": "synthetic-stable-content",
+            "body_truncated": false
+          }
+        ],
+        "services": [],
+        "checks_passed": true,
+        "coverage": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "synthetic": true
+      },
+      "rollback_comparison": {
+        "accepted": true,
+        "changes": [],
+        "scope": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "content_drift_permitted": false,
+        "causation_proven": false,
+        "unobserved_services_healthy": "unknown"
+      },
+      "finished_at": "2026-09-15T20:41:52.649951+00:00"
+    },
+    "final_mode": "0o666"
+  },
+  {
+    "scenario": "post-failure-no-consent",
+    "result": {
+      "kind": "guard_permission_execution",
+      "digest": "049c0cf5c111f6ad9a7db485d891332ba5cbfce17cd4934c4dd9af4e7d1abcd7",
+      "domain": "demo.test",
+      "tenant": "demo-tenant",
+      "status": "needs_recovery",
+      "started_at": "2026-09-15T20:41:52.665461+00:00",
+      "before": {
+        "kind": "observations",
+        "domain": "demo.test",
+        "tenant": "demo-tenant",
+        "observed_at": "2026-09-15T20:41:52.670613+00:00",
+        "http": [
+          {
+            "path": "/",
+            "passed": true,
+            "status_code": 200,
+            "content_sha256": "synthetic-stable-content",
+            "body_truncated": false
+          }
+        ],
+        "services": [],
+        "checks_passed": true,
+        "coverage": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "synthetic": true
+      },
+      "after": {
+        "kind": "observations",
+        "domain": "demo.test",
+        "tenant": "demo-tenant",
+        "observed_at": "2026-09-15T20:41:52.675601+00:00",
+        "http": [
+          {
+            "path": "/",
+            "passed": false,
+            "status_code": 503,
+            "content_sha256": "synthetic-stable-content",
+            "body_truncated": false
+          }
+        ],
+        "services": [],
+        "checks_passed": false,
+        "coverage": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "synthetic": true
+      },
+      "comparison": {
+        "accepted": false,
+        "changes": [
+          {
+            "kind": "http",
+            "path": "/",
+            "field": "status_code",
+            "before": 200,
+            "after": 503
+          }
+        ],
+        "scope": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "content_drift_permitted": false,
+        "causation_proven": false,
+        "unobserved_services_healthy": "unknown"
+      },
+      "logs": [],
+      "reason": "Niepowodzenie kontroli. Stare prawa mog\u0105 przywr\u00f3ci\u0107 ekspozycj\u0119; rollback nie by\u0142 zatwierdzony.",
+      "finished_at": "2026-09-15T20:41:52.680050+00:00"
+    },
+    "final_mode": "0o640"
+  },
+  {
+    "scenario": "unknown-after-change",
+    "result": {
+      "kind": "guard_permission_execution",
+      "digest": "f9e85cc83ef21b6c2f6dcb2a9b0d573e62cd13f9cc948e37700515dbe44f6de7",
+      "domain": "demo.test",
+      "tenant": "demo-tenant",
+      "status": "needs_recovery",
+      "started_at": "2026-09-15T20:41:52.691407+00:00",
+      "before": {
+        "kind": "observations",
+        "domain": "demo.test",
+        "tenant": "demo-tenant",
+        "observed_at": "2026-09-15T20:41:52.695832+00:00",
+        "http": [
+          {
+            "path": "/",
+            "passed": true,
+            "status_code": 200,
+            "content_sha256": "synthetic-stable-content",
+            "body_truncated": false
+          }
+        ],
+        "services": [],
+        "checks_passed": true,
+        "coverage": {
+          "services": [],
+          "http_paths": [
+            "/"
+          ]
+        },
+        "synthetic": true
+      },
+      "error_type": "TimeoutError",
+      "reason": "Przerwanie/konflikt po zamiarze zapisu; nie ponawiam i nie cofam w ciemno.",
+      "finished_at": "2026-09-15T20:41:52.701583+00:00"
+    },
+    "final_mode": "0o640"
+  }
+]

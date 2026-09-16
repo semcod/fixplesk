@@ -1,0 +1,24 @@
+schema_version: 1
+rules:
+  - id: sprawdz_fpm
+    title: Sprawdzenie backendu FPM
+    severity: error
+    when:
+      all:
+        - error.pattern:
+            in: [AH01075, AH02454]
+        - config.php_handler: fpm
+    then:
+      steps:
+        - suggest:
+            text: "Sprawdź konfigurację i socket PHP-FPM dla {{domain.name}}. Nie restartuj automatycznie współdzielonej usługi."
+            docs: [plesk_docs.wp_toolkit, plesk_docs.logs]
+  - id: debug_wlaczone
+    title: Debug WordPress jest włączony
+    when:
+      wordpress.debug_mode: true
+    then:
+      steps:
+        - suggest:
+            text: "Sprawdź, czy logi i komunikaty debug są niedostępne publicznie."
+            docs: [plesk_docs.debugging]

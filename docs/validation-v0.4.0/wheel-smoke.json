@@ -1,0 +1,120 @@
+{
+  "installed_from": "dist/fixplesk-0.3.0-py3-none-any.whl",
+  "module_file": "/mnt/data/fixplesk-v03-wheel-smoke/fixplesk/__init__.py",
+  "cwd": "/tmp",
+  "checks": [
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_length": 15,
+      "stdout": "fixplesk 0.3.0"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "runbooks",
+        "validate"
+      ],
+      "returncode": 0,
+      "stdout_length": 74
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "rules",
+        "validate"
+      ],
+      "returncode": 0,
+      "stdout_length": 35
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "schema",
+        "docroot"
+      ],
+      "returncode": 0,
+      "stdout_length": 5992
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "triage",
+        "--snapshot",
+        "/mnt/data/work-v03/fixplesk/examples/offline/snapshot.json",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "stdout_length": 25092
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "docroot-plan",
+        "--input",
+        "/mnt/data/work-v03/fixplesk/examples/offline/docroot-input.json",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "stdout_length": 5606
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "workflow-order",
+        "--backend",
+        "networkx"
+      ],
+      "returncode": 0,
+      "stdout_length": 230
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "runbooks",
+        "search",
+        "PHP FPM socket",
+        "--backend",
+        "sklearn"
+      ],
+      "returncode": 0,
+      "stdout_length": 1263
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "fixplesk",
+        "metrics-check",
+        "--input",
+        "/mnt/data/work-v03/fixplesk/examples/offline/metrics.json"
+      ],
+      "returncode": 0,
+      "stdout_length": 485
+    }
+  ],
+  "example_script_installed_wheel": "passed",
+  "fresh_dependencies_installed": false,
+  "boundary": "Wheel installed with --no-deps into separate target; dependencies already available. Not a clean machine install."
+}

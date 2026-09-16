@@ -1,0 +1,117 @@
+{
+  "version": "0.5.0",
+  "module_path": "/mnt/data/work05/wheel-venv/lib/python3.13/site-packages/fixplesk/__init__.py",
+  "python": "3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0]",
+  "cwd": "/mnt/data/work05/wheel-smoke-cwd",
+  "installation": "wheel --no-index --no-deps in separate venv; preinstalled dependencies exposed through .pth from /opt/pyvenv; not a clean dependency install",
+  "first_smoke": "missing pydantic in bare venv; corrected dependency path without changing package",
+  "commands": [
+    {
+      "argv": [
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "fixplesk 0.5.0\n",
+      "stderr_prefix": ""
+    },
+    {
+      "argv": [
+        "guard",
+        "--help"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "usage: fixplesk guard [-h]\n                      {feeds,wp-match,files,breach,wp-data,session,permissions,schema} ...\n\npositional arguments:\n  {feeds,wp-match,f",
+      "stderr_prefix": ""
+    },
+    {
+      "argv": [
+        "guard",
+        "schema",
+        "--kind",
+        "script",
+        "--output",
+        "script.schema.json"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "",
+      "stderr_prefix": ""
+    },
+    {
+      "argv": [
+        "guard",
+        "feeds",
+        "list",
+        "--output",
+        "feeds.json"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "",
+      "stderr_prefix": ""
+    },
+    {
+      "argv": [
+        "guard",
+        "wp-data",
+        "--input",
+        "/mnt/data/work05/fixplesk/examples/guard/wp-export.json",
+        "--output",
+        "wp-audit.json"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "",
+      "stderr_prefix": ""
+    },
+    {
+      "argv": [
+        "guard",
+        "files",
+        "compare",
+        "--before",
+        "/mnt/data/work05/fixplesk/examples/guard/files-before.json",
+        "--after",
+        "/mnt/data/work05/fixplesk/examples/guard/files-after.json",
+        "--output",
+        "diff.json"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "",
+      "stderr_prefix": ""
+    },
+    {
+      "argv": [
+        "guard",
+        "permissions",
+        "run",
+        "--plan",
+        "/mnt/data/work05/fixplesk/examples/guard/permission-plan.json",
+        "--output",
+        "dryrun.json"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "",
+      "stderr_prefix": ""
+    },
+    {
+      "argv": [
+        "rules",
+        "validate"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "{\n  \"valid\": true,\n  \"count\": 32\n}\n",
+      "stderr_prefix": ""
+    },
+    {
+      "argv": [
+        "security",
+        "schema",
+        "--output",
+        "security.schema.json"
+      ],
+      "returncode": 0,
+      "stdout_prefix": "",
+      "stderr_prefix": ""
+    }
+  ],
+  "network_used": false,
+  "real_Plesk": false
+}

@@ -1,0 +1,543 @@
+schema_version: 1
+rules:
+- id: php_fpm_proxy
+  title: Błąd połączenia Apache → PHP-FPM
+  when:
+    error.pattern:
+      in:
+      - AH01075
+      - AH01079
+    config.php_handler: fpm
+  severity: error
+  description: Sygnatura proxy_fcgi wskazuje problem komunikacji z backendem. Sama
+    nie dowodzi awarii konkretnej usługi ani błędu PPPM-14763.
+  then:
+    steps:
+    - call_tool: checks.php_fpm_active
+    - call_tool: checks.php_fpm_socket
+    - suggest:
+        text: Porównaj logi i konfigurację socketu. Restart współdzielonego FPM rozważ
+          dopiero po sprawdzeniu zasięgu; nie jest uruchamiany przez tę regułę.
+        docs:
+        - kb.plesk_503_ah01075
+  docs_refs:
+  - kb.plesk_503_ah01075
+  - plesk_docs.logs
+- id: php_fpm_socket
+  title: Apache nie może połączyć się z socketem
+  when:
+    error.pattern: AH02454
+  severity: error
+  description: Sprawdź istnienie socketu, uprawnienia oraz zgodność ścieżki w konfiguracji
+    domeny.
+  then:
+    steps:
+    - call_tool: checks.php_fpm_socket
+    - call_tool: checks.document_root
+    - suggest:
+        text: Nie twórz ręcznie pliku udającego socket. Sprawdź pulę FPM i właściciela
+          katalogów.
+        docs:
+        - plesk_docs.logs
+  docs_refs:
+  - plesk_docs.logs
+- id: http_503
+  title: HTTP 503 — usługa niedostępna
+  when:
+    error.code: '503'
+  severity: error
+  description: Kod 503 jest objawem, nie jednoznaczną diagnozą. Możliwe są problemy
+    backendu, limity lub maintenance.
+  then:
+    steps:
+    - suggest:
+        text: Skoreluj czas żądania z Apache/nginx, FPM, WordPress i WAF. Nie zakładaj,
+          że AH01075 zawsze oznacza ten sam błąd produktu.
+        docs:
+        - kb.plesk_503_ah01075
+  docs_refs:
+  - kb.plesk_503_ah01075
+  - wordpress_docs.common_errors
+- id: waf_response_limit
+  title: 'ModSecurity: przekroczony limit odpowiedzi'
+  when:
+    error.pattern: WAF_RESPONSE_TOO_LARGE
+  severity: error
+  description: WAF zgłosił przekroczenie limitu response body. To nie dowodzi, że
+    całe WAF należy wyłączyć.
+  then:
+    steps:
+    - suggest:
+        text: Sprawdź SecResponseBodyLimit, rozmiar odpowiedzi i ścieżkę żądania.
+          Przetestuj najmniejszą zmianę dla jednej domeny; pozostaw WAF aktywny.
+        docs:
+        - plesk_docs.modsecurity
+  docs_refs:
+  - plesk_docs.modsecurity
+- id: waf_block
+  title: Żądanie zablokowane przez WAF
+  when:
+    error.pattern: WAF_BLOCK
+  severity: warning
+  description: Blokada może być poprawną ochroną albo false positive; potrzebny kontekst
+    żądania.
+  then:
+    steps:
+    - suggest:
+        text: Zweryfikuj ID reguły, URI i oczekiwane zachowanie. Wyjątek po ID dodawaj
+          ręcznie dla najmniejszego zakresu po analizie ryzyka.
+        docs:
+        - plesk_docs.modsecurity
+  docs_refs:
+  - plesk_docs.modsecurity
+- id: php_fatal
+  title: Błąd krytyczny PHP / WordPress
+  when:
+    error.pattern:
+      in:
+      - PHP_FATAL
+      - PHP_PARSE
+  severity: error
+  description: Stack trace może wskazywać plik lub wtyczkę, ale nie dowodzi winy całego
+    komponentu.
+  then:
+    steps:
+    - call_tool: wp_cli.plugin_list
+    - call_tool: wp_cli.theme_list
+    - suggest:
+        text: Sprawdź ostatnie wdrożenie, wersję PHP i stack trace. Konflikty wtyczek
+          testuj na staging po wykonaniu kopii.
+        docs:
+        - wordpress_docs.common_errors
+  docs_refs:
+  - wordpress_docs.common_errors
+- id: php_memory
+  title: Wyczerpany limit pamięci PHP
+  when:
+    error.pattern: PHP_MEMORY
+  severity: critical
+  description: Zużycie pamięci przekroczyło limit; nie wiadomo jeszcze, czy przyczyną
+    jest konfiguracja czy kod.
+  then:
+    steps:
+    - suggest:
+        text: Porównaj memory_limit, WP_MEMORY_LIMIT i zasoby konta. Sprawdź kosztowne
+          operacje/wtyczki; nie podnoś limitu bez oceny pamięci całej maszyny.
+        docs:
+        - wordpress_docs.common_errors
+  docs_refs:
+  - wordpress_docs.common_errors
+- id: php_timeout
+  title: Przekroczony czas wykonywania PHP
+  when:
+    error.pattern: PHP_TIMEOUT
+  severity: error
+  description: Wykryto długotrwałe wykonanie skryptu.
+  then:
+    steps:
+    - suggest:
+        text: Sprawdź slowlog FPM, zewnętrzne API, zapytania SQL i ostatnie zmiany.
+          Najpierw znajdź opóźnienie, potem dobieraj limity.
+        docs:
+        - plesk_docs.logs
+  docs_refs:
+  - plesk_docs.logs
+- id: fpm_capacity
+  title: Osiągnięto pm.max_children
+  when:
+    error.pattern: FPM_MAX_CHILDREN
+  severity: warning
+  description: Pula FPM osiągnęła limit procesów; możliwa kolejka żądań.
+  then:
+    steps:
+    - suggest:
+        text: Oceń zużycie RAM na proces, obciążenie, slowlog i limit konta. Nie zwiększaj
+          pm.max_children automatycznie.
+        docs:
+        - plesk_docs.logs
+  docs_refs:
+  - plesk_docs.logs
+- id: database_connection
+  title: Problem połączenia WordPress z bazą
+  when:
+    error.pattern: DB_CONNECTION
+  severity: critical
+  description: WordPress lub biblioteka bazy zgłasza brak połączenia.
+  then:
+    steps:
+    - call_tool: wp_cli.db_check
+    - suggest:
+        text: Sprawdź usługę bazy i ustawienia lokalnie. Nie przesyłaj DB_PASSWORD
+          ani całego wp-config.php do LLM.
+        docs:
+        - wordpress_docs.common_errors
+  docs_refs:
+  - wordpress_docs.common_errors
+  - wp_cli.db_check
+- id: database_auth
+  title: Baza odrzuca uwierzytelnienie
+  when:
+    error.pattern: DB_ACCESS_DENIED
+  severity: error
+  description: Serwer bazy odrzucił poświadczenia lub zakres dostępu użytkownika.
+  then:
+    steps:
+    - suggest:
+        text: Porównaj nazwę użytkownika, host i uprawnienia w Plesk. Nie resetuj
+          hasła przed sprawdzeniem pozostałych aplikacji używających tego konta.
+        docs:
+        - wordpress_docs.common_errors
+  docs_refs:
+  - wordpress_docs.common_errors
+- id: database_corruption
+  title: Podejrzenie uszkodzenia tabel
+  when:
+    error.pattern: DB_TABLE_CORRUPT
+  severity: critical
+  description: Wykryto komunikat o uszkodzeniu tabel. Metoda naprawy zależy od silnika
+    bazy/tabel.
+  then:
+    steps:
+    - call_tool: wp_cli.db_check
+    - suggest:
+        text: Zweryfikuj kopię i możliwość odtworzenia. wp db repair nie jest uniwersalnym
+          lekarstwem dla wszystkich silników tabel.
+        docs:
+        - wordpress_docs.troubleshooting
+  docs_refs:
+  - wordpress_docs.troubleshooting
+  - wp_cli.db_check
+- id: disk_full
+  title: Brak miejsca lub przekroczony limit dyskowy
+  when:
+    error.pattern: DISK_FULL
+  severity: critical
+  description: Zapis danych został ograniczony przez wolne miejsce lub quota.
+  then:
+    steps:
+    - suggest:
+        text: Sprawdź wolne miejsce, inode i limity subskrypcji. Nie usuwaj automatycznie
+          logów, kopii zapasowych ani plików bazy.
+        docs:
+        - plesk_docs.logs
+  docs_refs:
+  - plesk_docs.logs
+- id: file_permissions
+  title: Odmowa dostępu do zasobu
+  when:
+    error.pattern: PERMISSION_DENIED
+  severity: warning
+  description: Komunikat może dotyczyć uprawnień plikowych albo reguł dostępu serwera.
+  then:
+    steps:
+    - suggest:
+        text: Sprawdź właściciela, grupę i prawa dokładnego pliku/katalogu oraz reguły
+          dostępu. Nie stosuj chmod 777 ani rekursywnego chown bez analizy.
+        docs:
+        - wordpress_docs.troubleshooting
+  docs_refs:
+  - wordpress_docs.troubleshooting
+- id: upstream_failure
+  title: 'nginx: problem z upstream'
+  when:
+    error.pattern:
+      in:
+      - UPSTREAM_TIMEOUT
+      - UPSTREAM_REFUSED
+  severity: error
+  description: nginx zgłasza timeout lub odmowę połączenia z backendem.
+  then:
+    steps:
+    - suggest:
+        text: Sprawdź adres upstream, usługi, logi i limity. Rozróżnij backend Apache,
+          FPM oraz zewnętrzny upstream.
+        docs:
+        - plesk_docs.logs
+  docs_refs:
+  - plesk_docs.logs
+- id: maintenance_mode
+  title: Witryna zgłasza tryb maintenance
+  when:
+    error.pattern: WP_MAINTENANCE
+  severity: warning
+  description: Tryb maintenance może być zamierzony lub pozostać po przerwanej aktualizacji.
+  then:
+    steps:
+    - call_tool: wp_cli.maintenance_status
+    - suggest:
+        text: Upewnij się, że aktualizacja nie trwa. Dopiero potem rozważ maintenance_deactivate.
+        docs:
+        - wp_cli.maintenance
+  docs_refs:
+  - wp_cli.maintenance
+- id: toolkit_broken
+  title: WP Toolkit zgłasza uszkodzoną instancję
+  when:
+    error.pattern: WP_TOOLKIT_BROKEN
+  severity: error
+  description: Możliwa niezgodność plików, konfiguracji lub rejestru instancji.
+  then:
+    steps:
+    - suggest:
+        text: Sprawdź właściwy katalog oraz aktualne ID instalacji. Użyj procedury
+          KB; nie usuwaj automatycznie rekordów SQLite WP Toolkit.
+        docs:
+        - kb.toolkit_broken
+  docs_refs:
+  - kb.toolkit_broken
+- id: core_integrity
+  title: Niezgodność sum kontrolnych
+  when:
+    error.pattern: CHECKSUM_MISMATCH
+  severity: critical
+  description: Niezgodność wymaga sprawdzenia; może wynikać ze zmian plików, wersji
+    lub niepełnego pobrania.
+  then:
+    steps:
+    - call_tool: wp_cli.core_verify_checksums
+    - suggest:
+        text: Zachowaj dowody, zweryfikuj wersję i locale. Reinstalację core wykonuj
+          z kopią i bez zakładania, że usuwa całą infekcję.
+        docs:
+        - plesk_docs.wp_toolkit
+  docs_refs:
+  - plesk_docs.wp_toolkit
+- id: ssl_problem
+  title: Błąd TLS / certyfikatu
+  when:
+    error.pattern: SSL_HANDSHAKE
+  severity: error
+  description: Wykryto nieudany handshake albo błąd weryfikacji certyfikatu.
+  then:
+    steps:
+    - suggest:
+        text: Sprawdź nazwę hosta, ważność i łańcuch certyfikatu oraz SNI. Nie wyłączaj
+          weryfikacji TLS.
+        docs:
+        - plesk_docs.logs
+  docs_refs:
+  - plesk_docs.logs
+- id: redirect_loop
+  title: Pętla przekierowań
+  when:
+    error.pattern: REDIRECT_LOOP
+  severity: error
+  description: Wykryto komunikat o powtarzających się przekierowaniach.
+  then:
+    steps:
+    - call_tool: wp_cli.site_url
+    - suggest:
+        text: Porównaj siteurl/home, HTTPS, konfigurację proxy i przekierowania Plesk.
+          Search-replace najpierw uruchom w natywnym dry-run.
+        docs:
+        - wp_cli.search_replace
+  docs_refs:
+  - wp_cli.search_replace
+- id: white_screen
+  title: Zgłoszony biały ekran WordPress
+  when:
+    error.pattern: WHITE_SCREEN
+  severity: error
+  description: Opis objawu nie przesądza o HTTP status ani konkretnej wtyczce.
+  then:
+    steps:
+    - call_tool: wp_cli.core_version
+    - call_tool: wp_cli.plugin_list
+    - suggest:
+        text: Sprawdź HTTP, debug.log i stack trace. WP_DEBUG_DISPLAY powinien pozostać
+          wyłączony na produkcji.
+        docs:
+        - wordpress_docs.common_errors
+  docs_refs:
+  - wordpress_docs.common_errors
+- id: cron_failure
+  title: Błąd WP-Cron
+  when:
+    error.pattern: CRON_FAILURE
+  severity: warning
+  description: Nie udało się wykonać lub przeplanować zadania.
+  then:
+    steps:
+    - call_tool: wp_cli.cron_list
+    - suggest:
+        text: Sprawdź DISABLE_WP_CRON i zewnętrzny harmonogram. Uruchomienie wszystkich
+          zdarzeń może wysyłać wiadomości lub zmieniać dane.
+        docs:
+        - wp_cli.commands
+  docs_refs:
+  - wp_cli.commands
+- id: debug_in_production
+  title: Włączony tryb debug WordPress
+  when:
+    wordpress.debug_mode: true
+  severity: warning
+  description: Tryb debug jest przydatny w diagnostyce, lecz może ujawniać dane, zwłaszcza
+    z debug_display.
+  then:
+    steps:
+    - suggest:
+        text: Sprawdź WP_DEBUG_DISPLAY i dostęp publiczny do debug.log. Ustal czas
+          wyłączenia debug po zakończeniu diagnostyki.
+        docs:
+        - plesk_docs.debugging
+  docs_refs:
+  - plesk_docs.debugging
+- id: php_compatibility
+  title: PHP poniżej wymagań odczytanego core
+  when:
+    observations.php_below_core_requirement: true
+  severity: error
+  description: Porównanie używa odczytanego required_php_version, a nie zaszytej tabeli
+    kompatybilności.
+  then:
+    steps:
+    - suggest:
+        text: Na staging wybierz zatwierdzony handler PHP spełniający wymaganie. Sprawdź
+          także wymagania wtyczek i rozszerzenia PHP.
+        docs:
+        - wordpress_docs.common_errors
+  docs_refs:
+  - wordpress_docs.common_errors
+- id: plugin_updates_available
+  title: Dostępne aktualizacje wtyczek
+  when:
+    observations.plugins_with_updates:
+      ne: []
+  severity: info
+  description: WP-CLI zgłosiło aktualizacje. Samo to nie oznacza znanej podatności.
+  then:
+    steps:
+    - suggest:
+        text: Zrób kopię plików i bazy, przetestuj aktualizacje na staging, potem
+          wdrażaj partiami. Nie aktualizuję automatycznie po samej diagnozie.
+        docs:
+        - plesk_docs.wp_toolkit
+  docs_refs:
+  - plesk_docs.wp_toolkit
+- id: waf_disabled
+  title: WAF ma tryb off lub detection-only
+  when:
+    config.modsecurity_mode:
+      in:
+      - 'off'
+      - detection-only
+  severity: warning
+  description: W tym trybie WAF nie blokuje ruchu tak jak w trybie on.
+  then:
+    steps:
+    - suggest:
+        text: Zweryfikuj powód i termin zakończenia wyjątku. Powrót do on przetestuj
+          dla tej domeny.
+        docs:
+        - plesk_docs.modsecurity
+  docs_refs:
+  - plesk_docs.modsecurity
+- id: http_404
+  title: HTTP 404
+  when:
+    error.code: '404'
+  severity: info
+  description: Pojedynczy 404 może być normalnym ruchem i nie dowodzi uszkodzenia
+    permalinków.
+  then:
+    steps:
+    - suggest:
+        text: Najpierw potwierdź, że żądany adres powinien istnieć. Dopiero dla powtarzalnego
+          problemu z permalinkami rozważ miękki rewrite_flush.
+        docs:
+        - wordpress_docs.troubleshooting
+  docs_refs:
+  - wordpress_docs.troubleshooting
+- id: http_403
+  title: HTTP 403
+  when:
+    error.code: '403'
+  severity: warning
+  description: Odmowa dostępu może być zamierzona, wynikać z WAF lub praw plikowych.
+  then:
+    steps:
+    - suggest:
+        text: Skoreluj URI i czas z logiem WAF oraz regułami Apache/nginx. Nie wyłączaj
+          zabezpieczeń wyłącznie na podstawie statusu 403.
+        docs:
+        - plesk_docs.modsecurity
+  docs_refs:
+  - plesk_docs.modsecurity
+- id: plesk_cli_option
+  title: Odrzucona składnia CLI
+  when:
+    error.pattern:
+      in:
+      - PLESK_CLI_UNKNOWN_OPTION
+  severity: warning
+  description: Rozpoznany objaw wymaga rozróżnienia hipotez. Rozbudowana procedura
+    jest w sekcji offline raportu i poleceniu triage.
+  then:
+    steps:
+    - suggest:
+        text: Wykonaj plan odczytów wskazany przez triage. Brak danych to UNKNOWN,
+          nie zgoda na naprawę. Nie uruchomiono zmian.
+        docs:
+        - plesk_docs.site_cli
+        - plesk_docs.subdomain_cli
+  docs_refs:
+  - plesk_docs.site_cli
+  - plesk_docs.subdomain_cli
+- id: document_root_missing
+  title: Nieprawidłowy docroot lub brak ścieżki
+  when:
+    error.pattern:
+      in:
+      - DOCROOT_NOT_FOUND
+      - FS_PATH_MISSING
+      - WP_NOT_INSTALLED
+  severity: warning
+  description: Rozpoznany objaw wymaga rozróżnienia hipotez. Rozbudowana procedura
+    jest w sekcji offline raportu i poleceniu triage.
+  then:
+    steps:
+    - suggest:
+        text: Wykonaj plan odczytów wskazany przez triage. Brak danych to UNKNOWN,
+          nie zgoda na naprawę. Nie uruchomiono zmian.
+        docs:
+        - plesk_docs.site_cli
+        - wordpress_docs.hardening
+  docs_refs:
+  - plesk_docs.site_cli
+  - wordpress_docs.hardening
+- id: open_basedir
+  title: Ograniczenie ścieżki PHP
+  when:
+    error.pattern:
+      in:
+      - OPEN_BASEDIR
+  severity: warning
+  description: Rozpoznany objaw wymaga rozróżnienia hipotez. Rozbudowana procedura
+    jest w sekcji offline raportu i poleceniu triage.
+  then:
+    steps:
+    - suggest:
+        text: Wykonaj plan odczytów wskazany przez triage. Brak danych to UNKNOWN,
+          nie zgoda na naprawę. Nie uruchomiono zmian.
+        docs:
+        - wordpress_docs.hardening
+  docs_refs:
+  - wordpress_docs.hardening
+- id: dns_failure
+  title: Błąd rozwiązania nazwy
+  when:
+    error.pattern:
+      in:
+      - DNS_FAILURE
+  severity: warning
+  description: Rozpoznany objaw wymaga rozróżnienia hipotez. Rozbudowana procedura
+    jest w sekcji offline raportu i poleceniu triage.
+  then:
+    steps:
+    - suggest:
+        text: Wykonaj plan odczytów wskazany przez triage. Brak danych to UNKNOWN,
+          nie zgoda na naprawę. Nie uruchomiono zmian.
+        docs:
+        - plesk_docs.logs
+  docs_refs:
+  - plesk_docs.logs

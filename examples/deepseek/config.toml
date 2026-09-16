@@ -1,0 +1,44 @@
+# Pełna konfiguracja TYLKO dla dołączonego syntetycznego przykładu.
+# Przed użyciem na serwerze ustal i zatwierdź rzeczywiste inventory oraz ścieżki.
+schema_version = 1
+methods = ["files"]
+
+[principal]
+id = "deepseek-demo"
+role = "user"
+tenant_id = "demo"
+allowed_domains = ["example.com"]
+
+[[targets]]
+domain = "example.com"
+tenant_id = "demo"
+subscription_id = "demo-subscription"
+document_root = "/var/www/vhosts/example.com/httpdocs"
+allowed_roots = ["/var/www/vhosts/example.com/httpdocs"]
+allow_mutations = false
+
+[llm]
+backend = "deepseek"
+api_key_env = "DEEPSEEK_API_KEY"
+profile = "fast"
+privacy_mode = "strict"
+include_log_samples = false
+
+# To NIE jest wyłączenie minimalizacji danych.
+# Adapter nie poświadcza ani nie wymusza retencji dostawcy.
+# Używaj dopiero po ocenie jego polityki oraz uprawnień do wysyłki.
+require_zdr = false
+accept_provider_data_policy = true
+
+thinking = "enabled"
+reasoning_effort = "high"
+max_output_tokens = 16384
+max_input_chars = 40000
+max_response_bytes = 1048576
+# Timeout operacji transportowych HTTP; nie gwarancja całkowitego czasu joba.
+timeout = 180
+max_attempts = 1
+
+[llm.profiles]
+fast = ["deepseek-flash"]
+accurate = ["deepseek-v4-pro"]

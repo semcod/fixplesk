@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "domain": "site.example.test",
+  "tenant_id": "tenant-a",
+  "subscription_id": "sub-a",
+  "facts": [
+    {
+      "key": "identity.confirmed",
+      "value": true,
+      "source": "SYNTHETIC evidence",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    },
+    {
+      "key": "cli.www_root_supported",
+      "value": true,
+      "source": "SYNTHETIC evidence",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    },
+    {
+      "key": "paths.current_exists",
+      "value": false,
+      "source": "SYNTHETIC evidence",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    },
+    {
+      "key": "paths.candidate_unique",
+      "value": true,
+      "source": "SYNTHETIC evidence",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    },
+    {
+      "key": "paths.inside_subscription",
+      "value": true,
+      "source": "SYNTHETIC evidence",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    },
+    {
+      "key": "paths.wp_layout_confirmed",
+      "value": true,
+      "source": "SYNTHETIC evidence",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    },
+    {
+      "key": "paths.access_ok",
+      "value": true,
+      "source": "SYNTHETIC evidence",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    },
+    {
+      "key": "storage.mount_healthy",
+      "value": true,
+      "source": "SYNTHETIC evidence",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    },
+    {
+      "key": "cli.option_rejected",
+      "value": true,
+      "source": "SYNTHETIC stderr",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "ttl_seconds": 900,
+      "error": "none"
+    }
+  ]
+}

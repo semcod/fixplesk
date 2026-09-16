@@ -1,0 +1,78 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "domain": {
+      "title": "Domain",
+      "type": "string"
+    },
+    "tenant_id": {
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "restore_tested_at": {
+      "format": "date-time",
+      "title": "Restore Tested At",
+      "type": "string"
+    },
+    "artifact": {
+      "format": "path",
+      "title": "Artifact",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size_bytes": {
+      "exclusiveMinimum": 0,
+      "maximum": 2147483648,
+      "title": "Size Bytes",
+      "type": "integer"
+    },
+    "coverage": {
+      "items": {
+        "enum": [
+          "database",
+          "files",
+          "configuration",
+          "lab-state"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Coverage",
+      "type": "array"
+    },
+    "restore_instructions": {
+      "maxLength": 8000,
+      "minLength": 20,
+      "title": "Restore Instructions",
+      "type": "string"
+    }
+  },
+  "required": [
+    "domain",
+    "tenant_id",
+    "created_at",
+    "restore_tested_at",
+    "artifact",
+    "sha256",
+    "size_bytes",
+    "coverage",
+    "restore_instructions"
+  ],
+  "title": "BackupManifest",
+  "type": "object"
+}

@@ -1,0 +1,146 @@
+{
+  "mode": "dry_run",
+  "plan_digest": "09f9cede168d2d8ffac38159f72b95f4a629b23038a7d755259d0534e4bb7ac4",
+  "domain": "alpha.test",
+  "failure_policy": "rollback_verified",
+  "static_valid": true,
+  "blockers": [],
+  "validations": [
+    {
+      "check": "tenant_and_subscription",
+      "status": "passed",
+      "detail": "Powiązanie planu z tenantem i subskrypcją zaufanego inventory",
+      "scope": "static"
+    },
+    {
+      "check": "plan_age",
+      "status": "passed",
+      "detail": "Wiek planu względem limitu konfiguracji",
+      "scope": "static"
+    },
+    {
+      "check": "step_1_registry_scope",
+      "status": "passed",
+      "detail": "Narzędzie, argumenty, rola i cel zaakceptowane przez rejestr",
+      "scope": "static"
+    },
+    {
+      "check": "step_1_mutation_enabled",
+      "status": "passed",
+      "detail": "Cel musi mieć allow_mutations=true",
+      "scope": "static"
+    },
+    {
+      "check": "step_1_inventory_binding",
+      "status": "passed",
+      "detail": "Plan zmian musi być związany SHA-256 z aktualnym inventory, rolą i transportem",
+      "scope": "static"
+    },
+    {
+      "check": "step_1_postcondition",
+      "status": "passed",
+      "detail": "Zmiana wymaga mierzalnego postcondition albo wbudowanej weryfikacji flagi",
+      "scope": "static"
+    },
+    {
+      "check": "step_1_recovery_defined",
+      "status": "passed",
+      "detail": "Brak automatycznego rollbacku wymaga jawnej procedury manual_recovery w planie",
+      "scope": "static"
+    },
+    {
+      "check": "step_1_policy_supported",
+      "status": "passed",
+      "detail": "rollback_verified dopuszcza wyłącznie zaimplementowane kompensacje",
+      "scope": "static"
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "tool": "wp_cli.plugin_deactivate",
+      "command": [
+        "/usr/sbin/plesk",
+        "ext",
+        "wp-toolkit",
+        "--wp-cli",
+        "-instance-id",
+        "1",
+        "--",
+        "plugin",
+        "deactivate",
+        "bad-plugin",
+        "--skip-plugins",
+        "--skip-themes"
+      ],
+      "mutating": true,
+      "why": "SCENARIUSZ SYNTETYCZNY: kontrolowana wtyczka bad-plugin wywołuje HTTP 503. Izoluję tylko ją, zamiast wyłączać wszystkie wtyczki albo restartować współdzielony serwer. To hipoteza wymagająca osobnej walidacji na realnej instalacji.",
+      "evidence_ids": [
+        "SYNTHETIC_HTTP_503"
+      ],
+      "confidence": "evidence_linked_hypothesis",
+      "expected_effect": "deactivate: wskazana wtyczka",
+      "preconditions": [
+        {
+          "call_tool": "wp_cli.plugin_info",
+          "args": {
+            "plugin": "bad-plugin"
+          },
+          "expected_returncode": 0,
+          "stdout_equals": null,
+          "json_contains": {
+            "name": "bad-plugin",
+            "version": "1.0.0",
+            "status": "active"
+          }
+        }
+      ],
+      "postconditions": [
+        {
+          "call_tool": "checks.http_status",
+          "args": {
+            "expected": 200
+          },
+          "expected_returncode": 0,
+          "stdout_equals": null,
+          "json_contains": null
+        }
+      ],
+      "automatic_verification": "Bieżąca flaga i wersja po zapisie",
+      "live_checks_status": "not_run",
+      "rollback": {
+        "kind": "state_compensation",
+        "available": true,
+        "procedure": "Przed zapisem odczytaj stan i wersję, zapisz preimage w trwałym dzienniku. Po błędzie cofaj w odwrotnej kolejności, tylko gdy wersja i stan nadal pasują. Po cofnięciu ponownie odczytaj i porównaj preimage.",
+        "scope": "Flaga active/inactive wtyczki lub maintenance; bez cofania plików, DB i hooków.",
+        "preimage_captured": false
+      },
+      "risks": [
+        "Kod WordPress i hooki mogą mieć efekty poza obserwowaną flagą; to nie transakcja bazy danych.",
+        "Odczyt WP-CLI może uruchomić bootstrap i mu-plugins mimo --skip-plugins."
+      ],
+      "failure_behavior": "Zatrzymaj kolejne kroki. Nie ponawiaj zapisu. Przy znanym wyniku spróbuj zweryfikowanej kompensacji."
+    }
+  ],
+  "server_checks_performed": false,
+  "processes_started": 0,
+  "state_written": false,
+  "approval_required": "09f9cede168d2d8ffac38159f72b95f4a629b23038a7d755259d0534e4bb7ac4",
+  "not_validated": [
+    "Rzeczywista tożsamość WP Toolkit i stan multisite",
+    "Dostępność procesu/SSH/API i efektywne uprawnienia",
+    "Stan przed zmianą, zgodność wersji i warunki wstępne",
+    "Integralność i spójność kopii aplikacji",
+    "Rezultat zmiany i kondycja witryny po rollbacku"
+  ],
+  "failure_matrix": {
+    "precondition_failed": "Brak bieżącego zapisu; przerwij dalsze kroki.",
+    "known_failure": "Przerwij; stop albo kompensacja zgodnie z zatwierdzoną polityką.",
+    "timeout_or_connection_loss": "needs_recovery; wynik zapisu nieznany, bez retry i bez rollbacku mogącego ścigać wciąż działające polecenie.",
+    "rollback_conflict_or_error": "rollback_failed; nie nadpisuj obcego stanu, zatrzymaj również starsze kompensacje.",
+    "sigint_sigterm": "Przerwij i utrwal interrupted; nie rozpoczynaj kolejnych zapisów.",
+    "sigkill_or_power_loss": "Pozostaje running/started w SQLite; kolejny plan tej domeny zostanie zablokowany do ręcznego uzgodnienia.",
+    "llm_failure": "Nie wykonuj propozycji. Diagnoza reguł i wyjaśnienie planu nie wymagają LLM."
+  },
+  "notice": "PASSED oznacza tylko wymienioną kontrolę statyczną, nie test zdrowia serwera. Polityka i procedura rollbacku są objęte SHA-256 planu."
+}

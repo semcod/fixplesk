@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "HTTPCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "default": "/",
+          "title": "Path",
+          "type": "string"
+        },
+        "expected_status": {
+          "default": 200,
+          "maximum": 599,
+          "minimum": 100,
+          "title": "Expected Status",
+          "type": "integer"
+        },
+        "required_text": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Text"
+        }
+      },
+      "title": "HTTPCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "http_checks": {
+      "items": {
+        "$ref": "#/$defs/HTTPCheck"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Http Checks",
+      "type": "array"
+    },
+    "services": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Services",
+      "type": "array"
+    },
+    "max_response_bytes": {
+      "default": 128000,
+      "maximum": 1000000,
+      "minimum": 1024,
+      "title": "Max Response Bytes",
+      "type": "integer"
+    },
+    "allow_content_drift": {
+      "default": false,
+      "title": "Allow Content Drift",
+      "type": "boolean"
+    },
+    "collect_log_deltas": {
+      "default": true,
+      "title": "Collect Log Deltas",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "http_checks"
+  ],
+  "title": "ObservationPolicy",
+  "type": "object"
+}

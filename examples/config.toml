@@ -1,0 +1,79 @@
+# PRZYKŁAD, nie dane istniejącego serwera. Skopiuj do chronionego katalogu, chmod 600.
+schema_version = 1
+methods = ["files"]
+# state_dir = "/var/lib/fixplesk"  # utwórz 0700, właściciel: operator procesu
+
+[principal]
+id = "operator"
+role = "admin"
+tenant_id = "admin"
+
+[[targets]]
+domain = "example.com"
+tenant_id = "42"
+subscription_id = "17"
+domain_id = 17
+plesk_client_id = 42
+document_root = "/var/www/vhosts/example.com/httpdocs"
+unix_user = "example_user"
+instance_id = 7
+wp_backend = "wp_toolkit"
+allowed_roots = ["/var/www/vhosts/example.com", "/var/www/vhosts/system/example.com/logs"]
+log_files = ["/var/www/vhosts/system/example.com/logs/error_log", "/var/www/vhosts/example.com/httpdocs/wp-content/debug.log"]
+php_version = "8.2"
+php_handler = "plesk-php82-fpm"
+php_fpm_socket = "/var/www/vhosts/system/example.com/php-fpm.sock"
+php_fpm_service = "plesk-php82-fpm.service"
+allowed_php_handlers = ["plesk-php82-fpm"]
+allow_mutations = false
+allow_multisite_changes = false
+dedicated_object_cache = false
+agent_url = "https://example.com"
+probe_url = "https://example.com"
+agent_user_env = "FIXPLESK_WP_USER"
+agent_password_env = "FIXPLESK_WP_APPLICATION_PASSWORD"
+
+[plesk]
+base_url = "https://panel.example.com:8443"
+api_key_env = "PLESK_API_KEY"
+xml_login_env = "PLESK_LOGIN"
+xml_password_env = "PLESK_PASSWORD"
+# ca_bundle = "/etc/ssl/certs/company-ca.pem"
+
+[commands]
+plesk = "/usr/sbin/plesk"
+wp = "/usr/local/bin/wp"
+systemctl = "/usr/bin/systemctl"
+journalctl = "/usr/bin/journalctl"
+runuser = "/usr/sbin/runuser"
+sudo = "/usr/bin/sudo"
+ssh = "/usr/bin/ssh"
+apache_service = "apache2.service" # np. httpd.service na innej dystrybucji
+nginx_service = "nginx.service"
+timeout = 60
+max_output_bytes = 2000000
+
+# Gdy włączasz SSH, usuń files z methods. Ścieżki poleceń dotyczą zdalnego hosta.
+# [ssh]
+# host = "panel.example.com"
+# user = "operator"
+# port = 22
+# identity_file = "/home/operator/.ssh/id_ed25519"
+# known_hosts = "/home/operator/.ssh/known_hosts"
+
+[llm]
+backend = "litellm"
+api_key_env = "OPENROUTER_API_KEY"
+profile = "fast"
+max_input_chars = 40000
+max_output_tokens = 2048
+max_attempts = 2
+timeout = 60
+privacy_mode = "strict"
+require_zdr = true
+include_log_samples = false
+language = "pl"
+
+[llm.profiles]
+fast = []
+accurate = []

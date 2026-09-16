@@ -1,0 +1,1 @@
+{"queue_name": "deferred", "queue_id": "DEMO001", "arrival_time": 1789501663, "message_size": 123, "sender": "sender@example.invalid", "recipients": [{"address": "recipient@example.invalid"}]}

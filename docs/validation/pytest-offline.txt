@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0
+rootdir: /mnt/data/work05/fixplesk
+configfile: pyproject.toml
+plugins: cov-7.0.0
+collected 294 items
+
+tests/offline/test_backends.py ................................s........ [ 13%]
+........................                                                 [ 22%]
+tests/offline/test_cli_offline.py ...................                    [ 28%]
+tests/offline/test_docroot.py .......................................... [ 42%]
+................                                                         [ 48%]
+tests/offline/test_docroot_twin.py ..............                        [ 53%]
+tests/offline/test_evidence.py ...............................           [ 63%]
+tests/secops/test_security_engine.py ................................... [ 75%]
+...................................................................      [ 98%]
+tests/e2e/test_real_wordpress.py sssss                                   [100%]
+
+- generated xml file: /mnt/data/work05/fixplesk/docs/validation/junit-offline.xml -
+=========================== short test summary info ============================
+SKIPPED [1] tests/offline/test_backends.py:33: Optional Z3 solver not installed in this environment
+SKIPPED [1] tests/e2e/test_real_wordpress.py:62: Real WordPress Docker profile not running
+SKIPPED [1] tests/e2e/test_real_wordpress.py:67: Real WordPress Docker profile not running
+SKIPPED [1] tests/e2e/test_real_wordpress.py:76: Real WordPress Docker profile not running
+SKIPPED [1] tests/e2e/test_real_wordpress.py:85: Real WordPress Docker profile not running
+SKIPPED [1] tests/e2e/test_real_wordpress.py:94: Real WordPress Docker profile not running
+======================== 288 passed, 6 skipped in 8.75s ========================

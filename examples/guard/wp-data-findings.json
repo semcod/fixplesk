@@ -1,0 +1,32 @@
+{
+  "kind": "wp_data_audit",
+  "domain": "demo.test",
+  "tenant": "demo-tenant",
+  "observed_at": "2026-09-15T20:41:52.703512+00:00",
+  "analyzed_at": "2026-09-15T20:41:52.719672+00:00",
+  "evidence_fresh": true,
+  "findings": [
+    {
+      "row_ref": "option-demo",
+      "area": "option",
+      "field": "default_role",
+      "signals": [
+        "privileged_default_registration_role"
+      ],
+      "strength": "heuristic_or_policy",
+      "value_bytes": 13,
+      "raw_value_stored": false
+    },
+    {
+      "account_ref": "DEMO-ADMIN",
+      "signals": [
+        "unapproved_administrator"
+      ],
+      "strength": "operator_assertion"
+    }
+  ],
+  "live_database_read": false,
+  "password_hashes_read": false,
+  "serialized_values_executed": false,
+  "notice": "Analiza wybranych jawnie eksportowanych p\u00f3l; skrypt/iframe mo\u017ce by\u0107 legalny. Brak automatycznego kasowania opcji, u\u017cytkownik\u00f3w lub post\u00f3w."
+}

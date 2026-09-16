@@ -1,0 +1,147 @@
+{
+  "$defs": {
+    "ActionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "dry_run",
+            "succeeded",
+            "failed",
+            "skipped",
+            "unknown",
+            "compensated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "command": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "returncode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Returncode"
+        }
+      },
+      "required": [
+        "index",
+        "tool",
+        "status"
+      ],
+      "title": "ActionResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plan_digest": {
+      "title": "Plan Digest",
+      "type": "string"
+    },
+    "domain": {
+      "title": "Domain",
+      "type": "string"
+    },
+    "dry_run": {
+      "title": "Dry Run",
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "dry_run",
+        "succeeded",
+        "failed",
+        "compensated",
+        "needs_recovery",
+        "rollback_failed",
+        "interrupted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "explanation": {
+      "additionalProperties": true,
+      "title": "Explanation",
+      "type": "object"
+    },
+    "validations": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Validations",
+      "type": "array"
+    },
+    "rollback_actions": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Rollback Actions",
+      "type": "array"
+    },
+    "stop_reason": {
+      "default": "",
+      "title": "Stop Reason",
+      "type": "string"
+    },
+    "recovery_hint": {
+      "default": "",
+      "title": "Recovery Hint",
+      "type": "string"
+    },
+    "rollback_scope": {
+      "default": "Tylko zaobserwowane flagi aktywacji wtyczki/maintenance; nie pliki, baza ani efekty hooków.",
+      "title": "Rollback Scope",
+      "type": "string"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/ActionResult"
+      },
+      "title": "Actions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan_digest",
+    "domain",
+    "dry_run",
+    "status"
+  ],
+  "title": "ExecutionReport",
+  "type": "object"
+}

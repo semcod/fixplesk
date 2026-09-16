@@ -1,0 +1,27 @@
+{
+  "kind": "file_diff",
+  "domain": "demo.test",
+  "tenant": "demo-tenant",
+  "before_digest": "5fa937f8135ce5dffcd2f193784feb389f75aed7f7ce8adb841fdb7526b2834d",
+  "after_digest": "bbd24d79fc4ed839571a431d73beeccf88fff2ad6d6f8fa9956c3e49c4ef8bb8",
+  "root_replaced": false,
+  "newly_observed": [],
+  "no_longer_observed": [],
+  "changes": [
+    {
+      "path": "index.php",
+      "changes": {
+        "mode": {
+          "before": 438,
+          "after": 416
+        },
+        "ctime_ns": {
+          "before": 1789504910463630928,
+          "after": 1789504912611781386
+        }
+      }
+    }
+  ],
+  "complete_comparison": false,
+  "notice": "Zmiana nie okre\u015bla sprawcy ani przyczyny. Niezaobserwowany plik przy luce pokrycia nie oznacza usuni\u0119tego."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "domain": "site.example.test",
+  "tenant_id": "tenant-a",
+  "subscription_id": "sub-a",
+  "kind": "subdomain",
+  "parent_domain": "example.test",
+  "subdomain_name": "site",
+  "identity_confirmed": true,
+  "identity_source": "SYNTHETIC INVENTORY — not a server read",
+  "observed_at": "2026-09-15T18:47:10.405148Z",
+  "subscription_root": "/var/www/vhosts/example.test",
+  "current_document_root": "/var/www/vhosts/example.test/obsolete/httpdocs",
+  "current_value_confirmed": true,
+  "mount_healthy": true,
+  "candidates": [
+    {
+      "path": "/var/www/vhosts/example.test/site/httpdocs",
+      "realpath": "/var/www/vhosts/example.test/site/httpdocs",
+      "is_directory": true,
+      "readable_by_site_user": true,
+      "owner_matches": true,
+      "matches_instance": true,
+      "entries": [
+        "index.php",
+        "wp-admin",
+        "wp-includes/version.php",
+        "wp-load.php",
+        "wp-settings.php"
+      ],
+      "config_location": "parent",
+      "observed_at": "2026-09-15T18:47:10.405148Z",
+      "source": "SYNTHETIC metadata"
+    }
+  ],
+  "capabilities": [
+    {
+      "utility": "subdomain",
+      "stdout": "SYNTHETIC abbreviated help, not output collected from Plesk\n  --update <name>\n  -domain <parent>\n  -www-root <path>\n",
+      "returncode": 0,
+      "captured_at": "2026-09-15T18:47:10.405148Z",
+      "source": "SYNTHETIC help definition"
+    }
+  ],
+  "max_age_seconds": 900
+}

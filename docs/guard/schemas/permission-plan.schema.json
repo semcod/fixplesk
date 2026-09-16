@@ -1,0 +1,234 @@
+{
+  "$defs": {
+    "HTTPCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "default": "/",
+          "title": "Path",
+          "type": "string"
+        },
+        "expected_status": {
+          "default": 200,
+          "maximum": 599,
+          "minimum": 100,
+          "title": "Expected Status",
+          "type": "integer"
+        },
+        "required_text": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Text"
+        }
+      },
+      "title": "HTTPCheck",
+      "type": "object"
+    },
+    "ObservationPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "http_checks": {
+          "items": {
+            "$ref": "#/$defs/HTTPCheck"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Http Checks",
+          "type": "array"
+        },
+        "services": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Services",
+          "type": "array"
+        },
+        "max_response_bytes": {
+          "default": 128000,
+          "maximum": 1000000,
+          "minimum": 1024,
+          "title": "Max Response Bytes",
+          "type": "integer"
+        },
+        "allow_content_drift": {
+          "default": false,
+          "title": "Allow Content Drift",
+          "type": "boolean"
+        },
+        "collect_log_deltas": {
+          "default": true,
+          "title": "Collect Log Deltas",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "http_checks"
+      ],
+      "title": "ObservationPolicy",
+      "type": "object"
+    },
+    "Preimage": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "title": "Device",
+          "type": "integer"
+        },
+        "inode": {
+          "title": "Inode",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Uid",
+          "type": "integer"
+        },
+        "gid": {
+          "title": "Gid",
+          "type": "integer"
+        },
+        "mode": {
+          "title": "Mode",
+          "type": "integer"
+        },
+        "size": {
+          "title": "Size",
+          "type": "integer"
+        },
+        "mtime_ns": {
+          "title": "Mtime Ns",
+          "type": "integer"
+        },
+        "ctime_ns": {
+          "title": "Ctime Ns",
+          "type": "integer"
+        },
+        "nlink": {
+          "title": "Nlink",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device",
+        "inode",
+        "uid",
+        "gid",
+        "mode",
+        "size",
+        "mtime_ns",
+        "ctime_ns",
+        "nlink",
+        "sha256"
+      ],
+      "title": "Preimage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "kind": {
+      "const": "guard_permission_plan",
+      "default": "guard_permission_plan",
+      "title": "Kind",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "domain": {
+      "title": "Domain",
+      "type": "string"
+    },
+    "tenant_id": {
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "inventory_digest": {
+      "title": "Inventory Digest",
+      "type": "string"
+    },
+    "path": {
+      "title": "Path",
+      "type": "string"
+    },
+    "before": {
+      "$ref": "#/$defs/Preimage"
+    },
+    "root_device": {
+      "title": "Root Device",
+      "type": "integer"
+    },
+    "root_inode": {
+      "title": "Root Inode",
+      "type": "integer"
+    },
+    "new_mode": {
+      "maximum": 511,
+      "minimum": 0,
+      "title": "New Mode",
+      "type": "integer"
+    },
+    "observation_policy": {
+      "$ref": "#/$defs/ObservationPolicy"
+    },
+    "why": {
+      "maxLength": 512,
+      "minLength": 8,
+      "title": "Why",
+      "type": "string"
+    },
+    "allow_restore_previous_mode": {
+      "default": false,
+      "title": "Allow Restore Previous Mode",
+      "type": "boolean"
+    },
+    "rollback_notice": {
+      "const": "Restoring old mode can reopen exposure; restoring file permissions does not restore application state.",
+      "default": "Restoring old mode can reopen exposure; restoring file permissions does not restore application state.",
+      "title": "Rollback Notice",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "created_at",
+    "domain",
+    "tenant_id",
+    "inventory_digest",
+    "path",
+    "before",
+    "root_device",
+    "root_inode",
+    "new_mode",
+    "observation_policy",
+    "why"
+  ],
+  "title": "PermissionPlan",
+  "type": "object"
+}

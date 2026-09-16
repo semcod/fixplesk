@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "case_ref": "case-demo",
+  "host_ref": "host-demo",
+  "tenant_ref": "tenant-demo",
+  "synthetic": true,
+  "assets": [
+    {
+      "id": "mailbox-demo",
+      "kind": "mailbox",
+      "host_ref": "host-demo",
+      "tenant_ref": "tenant-demo",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "identity_verified": true,
+      "runtime_family": null,
+      "runtime_version": null
+    },
+    {
+      "id": "database-demo",
+      "kind": "database",
+      "host_ref": "host-demo",
+      "tenant_ref": "tenant-demo",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "identity_verified": true,
+      "runtime_family": null,
+      "runtime_version": null
+    },
+    {
+      "id": "process-demo",
+      "kind": "process",
+      "host_ref": "host-demo",
+      "tenant_ref": "tenant-demo",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "identity_verified": true,
+      "runtime_family": null,
+      "runtime_version": null
+    },
+    {
+      "id": "site-demo",
+      "kind": "website",
+      "host_ref": "host-demo",
+      "tenant_ref": "tenant-demo",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "identity_verified": true,
+      "runtime_family": null,
+      "runtime_version": null
+    }
+  ],
+  "components": [
+    {
+      "id": "plugin-demo",
+      "asset_ref": "site-demo",
+      "name": "synthetic-plugin",
+      "version": "1.2.0",
+      "ecosystem": "wordpress-plugin",
+      "vendor": null,
+      "os_release": null,
+      "architecture": null,
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "identity_verified": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "evidence-1",
+      "asset_ref": "mailbox-demo",
+      "fact": "mail.smtp_authenticated_origin",
+      "outcome": "present",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "source_ref": "synthetic-fixture",
+      "correlation_ref": "smtp-session-demo"
+    },
+    {
+      "id": "evidence-2",
+      "asset_ref": "mailbox-demo",
+      "fact": "mail.outbound_anomaly",
+      "outcome": "present",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "source_ref": "synthetic-fixture",
+      "correlation_ref": "smtp-session-demo"
+    },
+    {
+      "id": "evidence-3",
+      "asset_ref": "mailbox-demo",
+      "fact": "mail.auth_success_unrecognized",
+      "outcome": "present",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "source_ref": "synthetic-fixture",
+      "correlation_ref": "smtp-session-demo"
+    },
+    {
+      "id": "evidence-4",
+      "asset_ref": "database-demo",
+      "fact": "db.lock_waits",
+      "outcome": "present",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "source_ref": "synthetic-fixture",
+      "correlation_ref": null
+    },
+    {
+      "id": "evidence-5",
+      "asset_ref": "process-demo",
+      "fact": "process.web_spawned_shell",
+      "outcome": "present",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "source_ref": "synthetic-fixture",
+      "correlation_ref": "process-boot-start-demo"
+    },
+    {
+      "id": "evidence-6",
+      "asset_ref": "process-demo",
+      "fact": "process.unapproved_outbound",
+      "outcome": "present",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "source_ref": "synthetic-fixture",
+      "correlation_ref": "process-boot-start-demo"
+    },
+    {
+      "id": "evidence-7",
+      "asset_ref": "site-demo",
+      "fact": "wp.integrity_mismatch",
+      "outcome": "present",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "source_ref": "synthetic-fixture",
+      "correlation_ref": null
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "vulnerability-demo",
+      "component_ref": "plugin-demo",
+      "advisory_id": "DEMO-ADVISORY-NOT-A-CVE",
+      "assessed_version": "1.2.0",
+      "assessment": "affected",
+      "source_ref": "synthetic-vendor",
+      "authority": "vendor",
+      "observed_at": "2026-09-15T19:47:13.413987Z",
+      "feed_updated_at": "2026-09-15T19:47:13.413987Z",
+      "fixed_versions": [
+        "1.2.1"
+      ],
+      "severity": "high",
+      "kev": false,
+      "epss": null,
+      "epss_at": null
+    }
+  ],
+  "coverage": [
+    {
+      "area": "database",
+      "status": "partial",
+      "observed_at": "2026-09-15T19:47:13.413987Z"
+    },
+    {
+      "area": "mail",
+      "status": "partial",
+      "observed_at": "2026-09-15T19:47:13.413987Z"
+    },
+    {
+      "area": "process",
+      "status": "partial",
+      "observed_at": "2026-09-15T19:47:13.413987Z"
+    },
+    {
+      "area": "wordpress",
+      "status": "partial",
+      "observed_at": "2026-09-15T19:47:13.413987Z"
+    },
+    {
+      "area": "vulnerability",
+      "status": "partial",
+      "observed_at": "2026-09-15T19:47:13.413987Z"
+    }
+  ]
+}

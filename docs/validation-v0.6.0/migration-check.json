@@ -1,0 +1,27 @@
+{
+  "previous_version": "0.5.0",
+  "version": "0.6.0",
+  "protected_original_files": 115,
+  "missing_original_modules_tests_integrations": [],
+  "modified_existing_files": [
+    "CHANGELOG.md",
+    "README.md",
+    "dist/SHA256SUMS.txt",
+    "dist/fixplesk-agent-0.3.0.zip",
+    "dist/fixplesk-plesk-extension-0.3.0.zip",
+    "docs/PRIVACY.md",
+    "docs/TESTING.md",
+    "docs/schemas/config.schema.json",
+    "pyproject.toml",
+    "scripts/build_release.py",
+    "src/fixplesk/__init__.py",
+    "src/fixplesk/cli.py",
+    "src/fixplesk/config.py",
+    "src/fixplesk/llm.py",
+    "tests/test_cli_reports.py",
+    "tests/test_new_contracts.py"
+  ],
+  "new_core_module": "src/fixplesk/deepseek.py",
+  "new_tests": "tests/test_deepseek.py",
+  "previous_distributions": "history/0.5.0/dist/"
+}

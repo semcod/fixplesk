@@ -1,0 +1,12 @@
+include README.md LICENSE CHANGELOG.md .dockerignore
+recursive-include docs *.md *.json *.xml *.txt *.yml
+recursive-include examples *.json *.ndjson *.toml *.yml *.log *.md *.html *.dot *.csv *.txt *.py
+recursive-include integrations *.php *.phtml *.xml *.md *.txt *.service *.timer LICENSE
+recursive-include scripts *.py *.sh *.mjs
+recursive-include tests *.py
+recursive-include lab *.py *.sh *.php
+recursive-include docker *.yml Dockerfile.*
+recursive-include .github/workflows *.yml
+prune **/__pycache__
+global-exclude *.pyc
+recursive-include history *.md *.txt

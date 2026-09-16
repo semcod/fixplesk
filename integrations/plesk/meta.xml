@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module>
+  <id>fixplesk</id>
+  <name>fixplesk Diagnostics</name>
+  <description>Read-only, permission-scoped viewer for reports produced by the fixplesk Python CLI.</description>
+  <description xml:lang="pl-PL">Czytnik raportów diagnostycznych fixplesk z kontrolą dostępu do domen.</description>
+  <category>help</category>
+  <category>monitoring</category>
+  <version>0.3.0</version>
+  <release>1</release>
+  <vendor>fixplesk project</vendor>
+  <plesk_min_version>18.0</plesk_min_version>
+</module>

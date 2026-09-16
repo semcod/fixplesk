@@ -1,0 +1,250 @@
+{
+  "$defs": {
+    "CheckDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 1600,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "collect": {
+          "maxLength": 2400,
+          "minLength": 1,
+          "title": "Collect",
+          "type": "string"
+        },
+        "expected": {
+          "maxLength": 1600,
+          "minLength": 1,
+          "title": "Expected",
+          "type": "string"
+        },
+        "cost": {
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "warning": {
+          "default": "",
+          "title": "Warning",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "collect",
+        "expected"
+      ],
+      "title": "CheckDefinition",
+      "type": "object"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "requires": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "maxProperties": 25,
+          "minProperties": 1,
+          "title": "Requires",
+          "type": "object"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "repair": {
+          "title": "Repair",
+          "type": "string"
+        },
+        "rollback": {
+          "title": "Rollback",
+          "type": "string"
+        },
+        "stop": {
+          "title": "Stop",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "requires",
+        "why",
+        "repair",
+        "rollback",
+        "stop"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "ProcedureStep": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "validates": {
+          "title": "Validates",
+          "type": "string"
+        },
+        "on_failure": {
+          "title": "On Failure",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "action",
+        "validates",
+        "on_failure"
+      ],
+      "title": "ProcedureStep",
+      "type": "object"
+    },
+    "Runbook": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "patterns": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Patterns",
+          "type": "array"
+        },
+        "priority": {
+          "default": 50,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/ProcedureStep"
+          },
+          "maxItems": 12,
+          "minItems": 3,
+          "title": "Steps",
+          "type": "array"
+        },
+        "hypotheses": {
+          "items": {
+            "$ref": "#/$defs/Hypothesis"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "never": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Never",
+          "type": "array"
+        },
+        "docs_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Docs Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "patterns",
+        "summary",
+        "steps",
+        "hypotheses",
+        "never",
+        "docs_refs"
+      ],
+      "title": "Runbook",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "reviewed_on": {
+      "title": "Reviewed On",
+      "type": "string"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/CheckDefinition"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Checks",
+      "type": "array"
+    },
+    "runbooks": {
+      "items": {
+        "$ref": "#/$defs/Runbook"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Runbooks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "reviewed_on",
+    "checks",
+    "runbooks"
+  ],
+  "title": "RunbookCatalogue",
+  "type": "object"
+}

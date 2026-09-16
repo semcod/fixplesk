@@ -1,0 +1,27 @@
+<?php $e = function ($value) { return htmlspecialchars(is_scalar($value) ? (string) $value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }; ?>
+<h2>fixplesk — diagnostyka</h2>
+<p><?php echo $e($this->notice); ?></p>
+<form method="get">
+    <label for="fixplesk-domain">Domena:</label>
+    <select name="domain_id" id="fixplesk-domain">
+        <option value="">Wszystkie dostępne</option>
+        <?php foreach ($this->domains as $id => $name): ?>
+        <option value="<?php echo $e($id); ?>"><?php echo $e($name); ?></option>
+        <?php endforeach; ?>
+    </select>
+    <button type="submit">Pokaż raport</button>
+</form>
+<?php if (!$this->reports): ?>
+<p>Brak zgodnych raportów. Operator musi uruchomić <code>fixplesk export-plesk</code> i skonfigurować odczyt katalogu reports.</p>
+<?php endif; ?>
+<?php foreach ($this->reports as $report): ?>
+<section>
+    <h3><?php echo $e($report['domain']); ?></h3>
+    <p>Zebrano: <?php echo $e($report['collected_at'] ?? 'brak daty'); ?></p>
+    <?php foreach ($report['findings'] as $finding): ?>
+    <?php if (!is_array($finding)) { continue; } ?>
+    <h4>[<?php echo $e($finding['severity'] ?? 'unknown'); ?>] <?php echo $e($finding['title'] ?? ''); ?></h4>
+    <p><?php echo $e($finding['description'] ?? ''); ?></p>
+    <?php endforeach; ?>
+</section>
+<?php endforeach; ?>

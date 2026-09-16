@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "domain": "example.com",
+  "tenant_id": "demo",
+  "subscription_id": "demo-subscription",
+  "collected_at": "2026-09-15T10:00:00Z",
+  "plesk": {
+    "php_version": "8.2",
+    "php_handler": "fpm",
+    "modsecurity_mode": "on",
+    "modsecurity_ruleset": "OWASP",
+    "php_handler_id": "plesk-php82-fpm"
+  },
+  "wordpress": {
+    "core_version": "6.6.1",
+    "required_php_version": "7.2.24",
+    "debug_mode": true,
+    "multisite": false,
+    "plugins": [
+      {
+        "name": "example-plugin",
+        "version": "1.0.0",
+        "status": "active",
+        "update": "available"
+      }
+    ]
+  },
+  "logs": {
+    "apache_errors": [
+      "[proxy_fcgi:error] AH01075: Error dispatching request to : (polling)",
+      "[proxy:error] AH02454: FCGI: attempt to connect to Unix domain socket failed",
+      "ModSecurity: Output filter: Response body too large (over limit of 1048576, total not specified)",
+      "PHP Fatal error: Allowed memory size of 134217728 bytes exhausted in /var/www/vhosts/example.com/httpdocs/wp-content/plugins/example-plugin/main.php on line 42"
+    ],
+    "access_log": [
+      "192.0.2.5 - - [15/Sep/2026:12:00:00 +0200] \"GET / HTTP/1.1\" 503 420"
+    ]
+  },
+  "observations": {
+    "synthetic": true,
+    "successful_sources": [
+      "bundled-demo"
+    ],
+    "php_below_core_requirement": false,
+    "plugins_with_updates": [
+      "example-plugin"
+    ]
+  },
+  "events": [
+    {
+      "id": "5fc46a0e9ec0d2ca52f2",
+      "pattern": "AH01075",
+      "source": "apache_errors",
+      "severity": "error",
+      "code": null,
+      "message": "[proxy_fcgi:error] AH01075: Error dispatching request to : (polling)",
+      "count": 1,
+      "rule_id": null,
+      "plugin": null,
+      "timestamp": null
+    },
+    {
+      "id": "0f21463d54268499cd93",
+      "pattern": "AH02454",
+      "source": "apache_errors",
+      "severity": "error",
+      "code": null,
+      "message": "[proxy:error] AH02454: FCGI: attempt to connect to Unix domain socket failed",
+      "count": 1,
+      "rule_id": null,
+      "plugin": null,
+      "timestamp": null
+    },
+    {
+      "id": "37f1d7c83dd4309fa2d8",
+      "pattern": "WAF_RESPONSE_TOO_LARGE",
+      "source": "apache_errors",
+      "severity": "error",
+      "code": null,
+      "message": "ModSecurity: Output filter: Response body too large (over limit of 1048576, total not specified)",
+      "count": 1,
+      "rule_id": null,
+      "plugin": null,
+      "timestamp": null
+    },
+    {
+      "id": "9c09eaa18f250bf0731e",
+      "pattern": "PHP_FATAL",
+      "source": "apache_errors",
+      "severity": "error",
+      "code": null,
+      "message": "PHP Fatal error: Allowed memory size of 134217728 bytes exhausted in /var/www/vhosts/example.com/httpdocs/wp-content/plugins/example-plugin/main.php on line 42",
+      "count": 1,
+      "rule_id": null,
+      "plugin": "example-plugin",
+      "timestamp": null
+    },
+    {
+      "id": "cc6442e0419641c7481b",
+      "pattern": "PHP_MEMORY",
+      "source": "apache_errors",
+      "severity": "critical",
+      "code": null,
+      "message": "PHP Fatal error: Allowed memory size of 134217728 bytes exhausted in /var/www/vhosts/example.com/httpdocs/wp-content/plugins/example-plugin/main.php on line 42",
+      "count": 1,
+      "rule_id": null,
+      "plugin": "example-plugin",
+      "timestamp": null
+    },
+    {
+      "id": "6f4c3f952d2e381cf7ea",
+      "pattern": "HTTP_503",
+      "source": "access_log",
+      "severity": "error",
+      "code": "503",
+      "message": "192.0.2.5 - - [15/Sep/2026:12:00:00 +0200] \"GET / HTTP/1.1\" 503 420",
+      "count": 1,
+      "rule_id": null,
+      "plugin": null,
+      "timestamp": null
+    }
+  ],
+  "provenance": {
+    "all": "synthetic fixture, no server queried"
+  },
+  "warnings": [
+    "Dane syntetyczne do demonstracji; wersje nie są rekomendacją ani odczytem aktualnego serwera."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "domain": "demo.test",
+  "tenant": "demo-tenant",
+  "observed_at": "2026-09-15T20:41:52.703512Z",
+  "allowed_url_hosts": [],
+  "rows": [
+    {
+      "id": "option-demo",
+      "area": "option",
+      "field": "default_role",
+      "value": "administrator"
+    }
+  ],
+  "users": [
+    {
+      "account_ref": "DEMO-ADMIN",
+      "roles": [
+        "administrator"
+      ],
+      "approved": false
+    }
+  ]
+}

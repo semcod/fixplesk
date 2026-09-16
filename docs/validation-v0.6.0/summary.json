@@ -1,0 +1,21 @@
+{
+  "version": "0.6.0",
+  "date": "2026-09-16",
+  "python": "3.13.5",
+  "platform": "linux",
+  "tests": 756,
+  "passed": 750,
+  "skipped": 6,
+  "failures": 0,
+  "errors": 0,
+  "new_deepseek_tests": 92,
+  "coverage_statements_percent": 87.84029038112523,
+  "deepseek_module_statements_percent": 100.0,
+  "live_deepseek_api_tested": false,
+  "real_credentials_used": false,
+  "docker_executed": false,
+  "tested_transport": "httpx.MockTransport with actual bounded HTTP adapter",
+  "warnings": [
+    "Two DeprecationWarning messages in inherited SIGKILL tests using fork in a multithreaded test process."
+  ]
+}

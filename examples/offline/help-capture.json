@@ -1,0 +1,7 @@
+{
+  "utility": "subdomain",
+  "stdout": "SYNTHETIC abbreviated help, not output collected from Plesk\n  --update <name>\n  -domain <parent>\n  -www-root <path>\n",
+  "returncode": 0,
+  "captured_at": "2026-09-15T18:47:10.405148Z",
+  "source": "SYNTHETIC help definition"
+}

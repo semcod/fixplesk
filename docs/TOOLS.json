@@ -1,0 +1,2366 @@
+[
+  {
+    "name": "checks.document_root",
+    "description": "Czy skonfigurowany document_root istnieje",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "checks.http_status",
+    "description": "Sonda HEAD na jawnym probe_url",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "expected": {
+          "default": 200,
+          "maximum": 599,
+          "minimum": 100,
+          "title": "Expected",
+          "type": "integer"
+        }
+      },
+      "title": "HTTPArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "checks.php_fpm_active",
+    "description": "Czy jednostka PHP-FPM jest aktywna",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "checks.php_fpm_socket",
+    "description": "Czy skonfigurowana ścieżka jest socketem",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.extension_list",
+    "description": "Lista rozszerzeń Plesk",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.modsecurity_mode",
+    "description": "Jawna zmiana trybu WAF; off/detection-only osłabia ochronę",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "mode": {
+          "enum": [
+            "on",
+            "detection-only",
+            "off"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "WAFArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.modsecurity_status",
+    "description": "Odczyt trybu WAF domeny",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.modsecurity_switch_rule",
+    "description": "Wyłączenie WAF po ID: procedura ręczna w panelu. Nie potwierdzono uniwersalnego publicznego CLI; nie zmieniam plików vhost.",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": false,
+    "unavailable_reason": "Wyłączenie WAF po ID: procedura ręczna w panelu. Nie potwierdzono uniwersalnego publicznego CLI; nie zmieniam plików vhost.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "mode": {
+          "enum": [
+            "on",
+            "detection-only",
+            "off"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "rule_id": {
+          "exclusiveMinimum": 0,
+          "maximum": 999999999,
+          "title": "Rule Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mode",
+        "rule_id"
+      ],
+      "title": "WAFRuleArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.php_handler_list",
+    "description": "Zainstalowane handlery PHP",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.php_settings",
+    "description": "Odczyt konfiguracji PHP domeny",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.php_switch",
+    "description": "Zmiana handlera z zatwierdzonej listy",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "handler_id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$",
+          "title": "Handler Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "handler_id"
+      ],
+      "title": "PHPArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.repair_web",
+    "description": "Plesk repair web dla jednej domeny",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.restart_apache",
+    "description": "Restart współdzielonej usługi apache",
+    "mutating": true,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": true,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.restart_nginx",
+    "description": "Restart współdzielonej usługi nginx",
+    "mutating": true,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": true,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.restart_php_fpm",
+    "description": "Restart skonfigurowanej jednostki PHP-FPM (może dotyczyć wielu witryn)",
+    "mutating": true,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": true,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "plesk.web_settings",
+    "description": "Odczyt konfiguracji web domeny",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.cache_flush",
+    "description": "Wyczyszczenie cache obiektowego WP",
+    "mutating": true,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.cli_info",
+    "description": "Środowisko WP-CLI",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.core_check_update",
+    "description": "Dostępne aktualizacje core",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.core_is_installed",
+    "description": "Czy baza WordPress jest zainstalowana",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.core_reinstall",
+    "description": "Ponowne pobranie jawnie wskazanej wersji core bez wp-content",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "version": {
+          "pattern": "^\\d+\\.\\d+(?:\\.\\d+)?(?:-[a-zA-Z0-9.]+)?$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "VersionArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.core_update",
+    "description": "Aktualizacja core",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.core_verify_checksums",
+    "description": "Weryfikacja sum core",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.core_version",
+    "description": "Wersja WordPress",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.cron_list",
+    "description": "Zdarzenia WP-Cron",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.db_check",
+    "description": "Sprawdzenie tabel bazy (bez naprawy)",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.db_repair",
+    "description": "Naprawa tabel bazy; nie jest gwarantowana dla każdego silnika tabel",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.maintenance_activate",
+    "description": "Włączenie maintenance",
+    "mutating": true,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.maintenance_deactivate",
+    "description": "Wyłączenie maintenance",
+    "mutating": true,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.maintenance_is_active",
+    "description": "Kod 0: maintenance aktywny; kod 1 wymaga wykluczenia błędu bootstrap",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.maintenance_status",
+    "description": "Stan trybu maintenance",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.plugin_activate",
+    "description": "activate: wskazana wtyczka",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "plugin": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$",
+          "title": "Plugin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plugin"
+      ],
+      "title": "PluginArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.plugin_autoupdates_enable",
+    "description": "Autoaktualizacje wszystkich wtyczek",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.plugin_deactivate",
+    "description": "deactivate: wskazana wtyczka",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "plugin": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$",
+          "title": "Plugin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plugin"
+      ],
+      "title": "PluginArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.plugin_info",
+    "description": "Odczyt stanu i wersji wskazanej wtyczki",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "plugin": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$",
+          "title": "Plugin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plugin"
+      ],
+      "title": "PluginArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.plugin_list",
+    "description": "Lista wtyczek",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.plugin_update",
+    "description": "update: wskazana wtyczka",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "plugin": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$",
+          "title": "Plugin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plugin"
+      ],
+      "title": "PluginArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.plugin_update_all",
+    "description": "Aktualizacja wszystkich wtyczek",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.plugin_verify_checksums",
+    "description": "Weryfikacja sum wtyczek z repozytorium",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.rewrite_flush",
+    "description": "Miękkie odświeżenie reguł permalinków (bez --hard)",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.search_replace",
+    "description": "Search-replace; domyślnie natywne --dry-run, bez GUID",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "old": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Old",
+          "type": "string"
+        },
+        "new": {
+          "maxLength": 2000,
+          "title": "New",
+          "type": "string"
+        },
+        "dry_run": {
+          "default": true,
+          "title": "Dry Run",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "old",
+        "new"
+      ],
+      "title": "SearchReplaceArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.site_url",
+    "description": "Adres witryny",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.theme_activate",
+    "description": "Włączenie wybranego motywu",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "theme": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$",
+          "title": "Theme",
+          "type": "string"
+        }
+      },
+      "required": [
+        "theme"
+      ],
+      "title": "ThemeArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.theme_autoupdates_enable",
+    "description": "Autoaktualizacje wszystkich motywów",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.theme_list",
+    "description": "Lista motywów",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_cli.theme_update_all",
+    "description": "Aktualizacja wszystkich motywów",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": false,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_toolkit.clear_cache",
+    "description": "Cache wybranej instalacji przez WP Toolkit",
+    "mutating": true,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_toolkit.clone",
+    "description": "Klon do zatwierdzonej domeny staging, bez nadpisywania",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": true,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "target_domain": {
+          "title": "Target Domain",
+          "type": "string"
+        },
+        "target_path": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Target Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_domain",
+        "target_path"
+      ],
+      "title": "CloneArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_toolkit.info",
+    "description": "Metadane instancji WP Toolkit",
+    "mutating": false,
+    "backup_required": false,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_toolkit.install",
+    "description": "Instalacja WordPress w katalogu domyślnym domeny",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": true,
+    "unavailable_reason": "",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "InstallArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_toolkit.repair_instance",
+    "description": "Brak potwierdzonego uniwersalnego --repair WP Toolkit. Użyj checksums/db check i procedury KB; nie edytuję SQLite Toolkitu.",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": false,
+    "unavailable_reason": "Brak potwierdzonego uniwersalnego --repair WP Toolkit. Użyj checksums/db check i procedury KB; nie edytuję SQLite Toolkitu.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  },
+  {
+    "name": "wp_toolkit.security_scan",
+    "description": "Security hardening/scan i Smart Updates zależą od wersji/licencji WP Toolkit; użyj panelu i testów staging.",
+    "mutating": true,
+    "backup_required": true,
+    "admin_only": true,
+    "server_wide": false,
+    "wordpress_code": false,
+    "available": false,
+    "unavailable_reason": "Security hardening/scan i Smart Updates zależą od wersji/licencji WP Toolkit; użyj panelu i testów staging.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        }
+      },
+      "title": "BoundArgs",
+      "type": "object"
+    }
+  }
+]

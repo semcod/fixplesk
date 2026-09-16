@@ -1,0 +1,10 @@
+ARG PYTHON_IMAGE=python:3.12-slim
+FROM ${PYTHON_IMAGE}
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 COVERAGE_FILE=/tmp/.coverage
+RUN apt-get update && apt-get install -y --no-install-recommends php-cli passwd \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --uid 1201 --create-home alice && useradd --uid 1202 --create-home bob
+WORKDIR /app
+COPY . /app
+RUN python -m pip install --no-cache-dir '.[dev]'
+CMD ["python", "-m", "pytest", "tests", "--ignore=tests/e2e", "-q", "-p", "no:cacheprovider", "--junitxml=/reports/twin-suite.xml", "--cov=fixplesk", "--cov-report=json:/reports/twin-coverage.json"]

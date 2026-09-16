@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "actual_actions": [
+    "local file scan",
+    "generated read-only Python",
+    "restrictive fchmod",
+    "selected rollback"
+  ],
+  "mocked": [
+    "HTTP/service baseline and postconditions",
+    "all vulnerability and breach data"
+  ],
+  "no_live_server_or_provider_calls": true,
+  "script_status": "completed",
+  "permission_status": "succeeded_within_observed_scope",
+  "file_findings": 8,
+  "scan_coverage": "partial",
+  "failure_statuses": [
+    {
+      "scenario": "post-failure-with-consent",
+      "status": "rolled_back"
+    },
+    {
+      "scenario": "post-failure-no-consent",
+      "status": "needs_recovery"
+    },
+    {
+      "scenario": "unknown-after-change",
+      "status": "needs_recovery"
+    }
+  ],
+  "session_archive": "/mnt/data/work05/demo05-complete/reviewable-session.zip",
+  "time": "2026-09-15T20:41:52.723585+00:00"
+}

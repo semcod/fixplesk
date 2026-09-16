@@ -1,0 +1,301 @@
+schema_version: 1
+sources:
+- id: plesk_docs.wp_toolkit
+  title: WP Toolkit — Plesk Obsidian
+  url: https://docs.plesk.com/en-US/obsidian/administrator-guide/website-management/wp-toolkit.73391/
+  tags:
+  - wordpress
+  - toolkit
+  - staging
+  - checksums
+  primary: true
+  verification: checked_2026-09-15
+- id: plesk_docs.modsecurity
+  title: Web Application Firewall (ModSecurity)
+  url: https://docs.plesk.com/en-US/obsidian/administrator-guide/server-administration/web-application-firewall-modsecurity.73383/
+  tags:
+  - waf
+  - security
+  - '403'
+  - response
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: plesk_docs.logs
+  title: Monitoring System and Mail Server Logs
+  url: https://docs.plesk.com/en-US/obsidian/administrator-guide/server-administration/monitoring-system-and-mail-server-logs.80012/
+  tags:
+  - logs
+  - fpm
+  - apache
+  - nginx
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: plesk_docs.extensions
+  title: Plesk Extensions Basics
+  url: https://docs.plesk.com/en-US/obsidian/extensions-guide/plesk-extensions-basics.76054/
+  tags:
+  - extensions
+  - sdk
+  primary: true
+  verification: checked_2026-09-15
+- id: plesk_docs.rest
+  title: Plesk REST API
+  url: https://docs.plesk.com/en-US/obsidian/api-rpc/about-rest-api.79359/
+  tags:
+  - api
+  - rest
+  - admin
+  primary: true
+  verification: checked_2026-09-15
+- id: plesk_docs.xml
+  title: Plesk XML API
+  url: https://docs.plesk.com/en-US/obsidian/api-rpc/about-xml-api.28709/
+  tags:
+  - api
+  - xml
+  - customer
+  primary: true
+  verification: checked_2026-09-15
+- id: plesk_docs.toolkit_cli
+  title: WP Toolkit CLI
+  url: https://docs.plesk.com/en-US/obsidian/cli-linux/78685/
+  tags:
+  - cli
+  - toolkit
+  - clone
+  primary: true
+  verification: checked_2026-09-15
+- id: plesk_docs.subscription_cli
+  title: Subscription CLI
+  url: https://docs.plesk.com/en-US/obsidian/cli-linux/using-command-line-utilities/subscription-subscriptions.37768/
+  tags:
+  - cli
+  - php
+  - waf
+  primary: true
+  verification: checked_2026-09-15
+- id: kb.plesk_503_ah01075
+  title: WordPress 503 / AH01075 — Plesk KB
+  url: https://support.plesk.com/hc/en-us/articles/12377590069271-WordPress-website-shows-503-Service-Temporarily-Unavailable-on-Plesk-for-CentOS-7-AH01075-Error-dispatching-request-to
+  tags:
+  - '503'
+  - AH01075
+  - php-fpm
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: kb.toolkit_broken
+  title: WP Toolkit — broken instances
+  url: https://support.plesk.com/hc/en-us/articles/12377061031063-WordPress-instances-marked-as-broken-in-Plesk-WP-Toolkit-has-found-WordPress-files-at-the-following-path
+  tags:
+  - broken
+  - toolkit
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: kb.waf_cli
+  title: ModSecurity via Plesk CLI
+  url: https://support.plesk.com/hc/en-us/articles/12377452876439-How-to-manage-Web-Application-Firewall-ModSecurity-on-Plesk-server-via-CLI
+  tags:
+  - waf
+  - cli
+  primary: true
+  verification: checked_2026-09-15
+- id: wordpress_docs.common_errors
+  title: Common WordPress errors
+  url: https://developer.wordpress.org/advanced-administration/wordpress/common-errors/
+  tags:
+  - wordpress
+  - fatal
+  - memory
+  - database
+  - white screen
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: wordpress_docs.troubleshooting
+  title: WordPress FAQ Troubleshooting
+  url: https://wordpress.org/documentation/article/faq-troubleshooting/
+  tags:
+  - '404'
+  - database
+  - permissions
+  - permalinks
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: wordpress_docs.rest_auth
+  title: WordPress REST authentication
+  url: https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/
+  tags:
+  - rest
+  - agent
+  - authentication
+  primary: true
+  verification: checked_2026-09-15
+- id: wp_cli.commands
+  title: WP-CLI commands
+  url: https://developer.wordpress.org/cli/commands/
+  tags:
+  - wordpress
+  - cli
+  - cron
+  - update
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: wp_cli.search_replace
+  title: wp search-replace
+  url: https://developer.wordpress.org/cli/commands/search-replace/
+  tags:
+  - search-replace
+  - dry-run
+  - database
+  primary: true
+  verification: checked_2026-09-15
+- id: wp_cli.db_check
+  title: wp db check
+  url: https://developer.wordpress.org/cli/commands/db/check/
+  tags:
+  - database
+  - check
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: wp_cli.maintenance
+  title: wp maintenance-mode
+  url: https://developer.wordpress.org/cli/commands/maintenance-mode/
+  tags:
+  - maintenance
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: plesk_docs.debugging
+  title: Debugging in WordPress explained
+  url: https://www.plesk.com/blog/various/debugging-in-wordpress-explained/
+  tags:
+  - debug
+  - wordpress
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: plesk_docs.log_browser
+  title: Plesk Log Browser Tips and Tricks
+  url: https://www.plesk.com/blog/product-technology/plesk-log-browser-tips-and-tricks/
+  tags:
+  - logs
+  - journal
+  primary: true
+  verification: provided_reference_not_live_checked
+- id: llm.litellm_openrouter
+  title: LiteLLM OpenRouter provider
+  url: https://docs.litellm.ai/docs/providers/openrouter
+  tags:
+  - llm
+  - openrouter
+  primary: true
+  verification: checked_2026-09-15
+- id: llm.openrouter
+  title: OpenRouter API Reference
+  url: https://openrouter.ai/docs/api_reference/overview
+  tags:
+  - llm
+  - openrouter
+  - json
+  primary: true
+  verification: checked_2026-09-15
+- id: community.wpbeginner
+  title: Common WordPress errors — WPBeginner
+  url: https://www.wpbeginner.com/common-wordpress-errors-and-how-to-fix-them/
+  tags:
+  - wordpress
+  - errors
+  primary: false
+  verification: provided_reference_not_live_checked
+- id: community.white_screen
+  title: White screen troubleshooting — SwiftlyWP
+  url: https://swiftlywp.com/wordpress-white-screen-of-death-fix/
+  tags:
+  - white screen
+  primary: false
+  verification: provided_reference_not_live_checked
+- id: community.wplift
+  title: WP Toolkit overview — WPLift
+  url: https://wplift.com/plesk-wordpress-toolkit/
+  tags:
+  - toolkit
+  - staging
+  primary: false
+  verification: provided_reference_not_live_checked
+- id: plesk_docs.site_cli
+  title: 'Site CLI: -www-root'
+  url: https://docs.plesk.com/en-US/obsidian/cli-linux/using-command-line-utilities/site-sites.67067/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: plesk_docs.subdomain_cli
+  title: 'Subdomain CLI: parent i root'
+  url: https://docs.plesk.com/en-US/obsidian/cli-linux/using-command-line-utilities/subdomain-subdomains.38941/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: plesk_docs.repair_web
+  title: Regeneracja konfiguracji per-domain
+  url: https://docs.plesk.com/en-US/obsidian/administrator-guide/plesk-administration/plesk-repair-utility/plesk-repair-utility-web.74654/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: plesk_docs.repair_fs
+  title: Diagnostyka praw i systemu plików
+  url: https://docs.plesk.com/en-US/obsidian/administrator-guide/plesk-administration/plesk-repair-utility/plesk-repair-utility-file-system.75675/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: wordpress_docs.hardening
+  title: Hardening i wp-config nad root
+  url: https://developer.wordpress.org/advanced-administration/security/hardening/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: wordpress_docs.wp_config
+  title: Konfiguracja home/siteurl i cron
+  url: https://developer.wordpress.org/advanced-administration/wordpress/wp-config/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: wordpress_docs.own_directory
+  title: WordPress core w osobnym katalogu
+  url: https://developer.wordpress.org/advanced-administration/server/wordpress-in-directory/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: wp_cli.core_checksums
+  title: WP-CLI checksum i pobieranie manifestu
+  url: https://developer.wordpress.org/cli/commands/core/verify-checksums/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: wp_cli.rewrite_flush
+  title: WP-CLI rewrite flush
+  url: https://developer.wordpress.org/cli/commands/rewrite/flush/
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15
+- id: php_docs.fpm
+  title: 'PHP-FPM: procesy, listen, slowlog'
+  url: https://www.php.net/manual/en/install.fpm.configuration.php
+  tags:
+  - offline
+  - runbooks
+  primary: true
+  verification: checked_2026-09-15

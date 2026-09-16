@@ -1,0 +1,51 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "versions": {
+    "pydantic": "2.13.4",
+    "httpx": "0.28.1",
+    "PyYAML": "6.0.3",
+    "networkx": "3.6.1",
+    "scikit-learn": "1.8.0",
+    "pytest": "9.0.2",
+    "pytest-cov": "7.0.0",
+    "setuptools": "82.0.1"
+  },
+  "python_files_parsed": 69,
+  "php_lint": [
+    {
+      "file": "integrations/wordpress/fixplesk-agent/fixplesk-agent.php",
+      "output": "No syntax errors detected in /mnt/data/work-v03/fixplesk/integrations/wordpress/fixplesk-agent/fixplesk-agent.php"
+    },
+    {
+      "file": "integrations/plesk/htdocs/index.php",
+      "output": "No syntax errors detected in /mnt/data/work-v03/fixplesk/integrations/plesk/htdocs/index.php"
+    },
+    {
+      "file": "integrations/plesk/plib/controllers/IndexController.php",
+      "output": "No syntax errors detected in /mnt/data/work-v03/fixplesk/integrations/plesk/plib/controllers/IndexController.php"
+    },
+    {
+      "file": "integrations/plesk/plib/views/scripts/index/index.phtml",
+      "output": "No syntax errors detected in /mnt/data/work-v03/fixplesk/integrations/plesk/plib/views/scripts/index/index.phtml"
+    }
+  ],
+  "shell_syntax": [
+    "scripts/test_wordpress_docker.sh",
+    "scripts/verify_uri_twin.sh",
+    "scripts/test_offline_docker.sh",
+    "scripts/test_twin_docker.sh",
+    "lab/wordpress/bootstrap.sh"
+  ],
+  "yaml_parsed": [
+    "docker/compose.wordpress.yml",
+    "docker/compose.twin.yml",
+    "docker/compose.offline.yml",
+    ".github/workflows/offline.yml",
+    ".github/workflows/tests.yml",
+    ".github/workflows/docker.yml"
+  ],
+  "offline_compose_policy_static": "passed",
+  "docker_available": false,
+  "z3_available": false,
+  "disclaimer": "YAML parsing and policy assertions are not a Docker build or container test."
+}

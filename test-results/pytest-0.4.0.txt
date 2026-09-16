@@ -1,0 +1,64 @@
+sssss................................s.................................. [ 13%]
+........................................................................ [ 26%]
+........................................................................ [ 39%]
+........................................................................ [ 52%]
+........................................................................ [ 65%]
+........................................................................ [ 79%]
+........................................................................ [ 92%]
+..........................................                               [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                  Stmts   Miss  Cover
+---------------------------------------------------------
+src/fixplesk/__init__.py                  3      0   100%
+src/fixplesk/__main__.py                  2      2     0%
+src/fixplesk/backup.py                   59      5    92%
+src/fixplesk/cli.py                     475     80    83%
+src/fixplesk/collector.py               128     46    64%
+src/fixplesk/config.py                  213     15    93%
+src/fixplesk/diagnostics.py              16      0   100%
+src/fixplesk/docroot.py                 178      5    97%
+src/fixplesk/dsl.py                     216     17    92%
+src/fixplesk/errors.py                   16      0   100%
+src/fixplesk/executor.py                282     36    87%
+src/fixplesk/explain.py                  75      7    91%
+src/fixplesk/graph.py                    46      0   100%
+src/fixplesk/llm.py                      95     11    88%
+src/fixplesk/local_analysis.py          110     22    80%
+src/fixplesk/models.py                  160      2    99%
+src/fixplesk/normalizer.py               64      3    95%
+src/fixplesk/offline.py                 169      4    98%
+src/fixplesk/operations.py               44      9    80%
+src/fixplesk/plugins.py                  15      1    93%
+src/fixplesk/privacy.py                 164     23    86%
+src/fixplesk/providers/__init__.py        0      0   100%
+src/fixplesk/providers/files.py          92      8    91%
+src/fixplesk/providers/plesk.py         177     56    68%
+src/fixplesk/providers/wordpress.py     101     16    84%
+src/fixplesk/recovery.py                 54      4    93%
+src/fixplesk/reports.py                  66      8    88%
+src/fixplesk/secops/__init__.py           3      0   100%
+src/fixplesk/secops/cli.py               71      5    93%
+src/fixplesk/secops/demo.py              18      0   100%
+src/fixplesk/secops/engine.py           172      7    96%
+src/fixplesk/secops/importers.py        129      9    93%
+src/fixplesk/secops/models.py           130      4    97%
+src/fixplesk/security.py                132     11    92%
+src/fixplesk/sources.py                 136     42    69%
+src/fixplesk/store.py                   130      7    95%
+src/fixplesk/tools.py                   177     21    88%
+src/fixplesk/transport.py               157     19    88%
+src/fixplesk/twin.py                     46      3    93%
+src/fixplesk/workflow.py                 23      1    96%
+---------------------------------------------------------
+TOTAL                                  4344    509    88%
+Coverage JSON written to file /mnt/data/security_work/coverage-0.4.0.json
+=========================== short test summary info ============================
+SKIPPED [1] tests/e2e/test_real_wordpress.py:62: Real WordPress Docker profile not running
+SKIPPED [1] tests/e2e/test_real_wordpress.py:67: Real WordPress Docker profile not running
+SKIPPED [1] tests/e2e/test_real_wordpress.py:76: Real WordPress Docker profile not running
+SKIPPED [1] tests/e2e/test_real_wordpress.py:85: Real WordPress Docker profile not running
+SKIPPED [1] tests/e2e/test_real_wordpress.py:94: Real WordPress Docker profile not running
+SKIPPED [1] tests/offline/test_backends.py:33: Optional Z3 solver not installed in this environment
+540 passed, 6 skipped in 12.54s

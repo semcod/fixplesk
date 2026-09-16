@@ -1,0 +1,1409 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-09-15",
+  "implementation": "offline_triage_and_selected_importers_only",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Wordfence Intelligence API v3",
+      "url": "https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/",
+      "checked_on": "2026-09-15",
+      "note": "Bearer token; pełny feed; należy zachować referencje i notices. Nie jest to Wordfence CLI."
+    },
+    {
+      "id": "S02",
+      "title": "WPScan API",
+      "url": "https://wpscan.com/api/",
+      "checked_on": "2026-09-15",
+      "note": "Standardowa strona API zabrania cache i trwałego przechowywania; eksporty Enterprise wymagają własnych warunków. Nie dostarczamy kopii danych."
+    },
+    {
+      "id": "S03",
+      "title": "Plesk change log",
+      "url": "https://docs.plesk.com/release-notes/obsidian/change-log/",
+      "checked_on": "2026-09-15",
+      "note": "Plesk build/update i rozszerzenia oceniać oddzielnie; brak wpisu nie jest dowodem braku luki."
+    },
+    {
+      "id": "S04",
+      "title": "Patchstack Threat Intelligence API",
+      "url": "https://docs.patchstack.com/api-solutions/threat-intelligence-api/overview/",
+      "checked_on": "2026-09-15",
+      "note": "Źródło luk WordPress; osobno API, warunki dostępu, mitigations i wersja z poprawką."
+    },
+    {
+      "id": "S05",
+      "title": "Trivy vulnerability sources",
+      "url": "https://trivy.dev/docs/latest/guide/scanner/vulnerability/",
+      "checked_on": "2026-09-15",
+      "note": "Advisory producenta dystrybucji ogranicza fałszywe alarmy wynikające z backportów."
+    },
+    {
+      "id": "S06",
+      "title": "Grype",
+      "url": "https://github.com/anchore/grype",
+      "checked_on": "2026-09-15",
+      "note": "Skaner SBOM, systemów plików i obrazów; nie dowód aktywnego włamania."
+    },
+    {
+      "id": "S07",
+      "title": "CISA KEV data",
+      "url": "https://github.com/cisagov/kev-data",
+      "checked_on": "2026-09-15",
+      "note": "Lista potwierdzonego wykorzystania luk w świecie; nie świadczy o incydencie na danym hoście."
+    },
+    {
+      "id": "S08",
+      "title": "FIRST EPSS FAQ",
+      "url": "https://www.first.org/epss/faq",
+      "checked_on": "2026-09-15",
+      "note": "Predykcja eksploatacji w kolejnych 30 dniach, nie prawdopodobieństwo przejęcia konkretnego hosta."
+    },
+    {
+      "id": "S09",
+      "title": "MySQL 8.4 data_lock_waits",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-lock-waits-table.html",
+      "checked_on": "2026-09-15",
+      "note": "Relacje oczekujących i blokujących transakcji; wymaga dopasowania do wersji i praw odczytu."
+    },
+    {
+      "id": "S10",
+      "title": "MySQL mysqlcheck",
+      "url": "https://dev.mysql.com/doc/en/mysqlcheck.html",
+      "checked_on": "2026-09-15",
+      "note": "CHECK/REPAIR/OPTIMIZE/ANALYZE nie są bezkosztowym odczytem; InnoDB bez REPAIR TABLE."
+    },
+    {
+      "id": "S11",
+      "title": "MariaDB REPAIR TABLE",
+      "url": "https://mariadb.com/docs/server/reference/sql-statements/table-statements/repair-table",
+      "checked_on": "2026-09-15",
+      "note": "Obsługiwane silniki nie obejmują InnoDB; zachować kopię przed naprawą."
+    },
+    {
+      "id": "S12",
+      "title": "Percona pt-query-digest",
+      "url": "https://docs.percona.com/percona-toolkit/pt-query-digest.html",
+      "checked_on": "2026-09-15",
+      "note": "Analiza i grupowanie zapytań; surowe logi SQL pozostają danymi wrażliwymi."
+    },
+    {
+      "id": "S13",
+      "title": "Plesk spam source identification",
+      "url": "https://support.plesk.com/hc/en-us/articles/12377887555479-How-to-identify-spam-source-on-Plesk-for-Linux-Server",
+      "checked_on": "2026-09-15",
+      "note": "Rozróżnia źródło SMTP i skrypty. Opis KB nie upoważnia do restartu usług współdzielonych."
+    },
+    {
+      "id": "S14",
+      "title": "Plesk Protection from Outbound Spam",
+      "url": "https://docs.plesk.com/en-US/obsidian/administrator-guide/mail/protection-from-outbound-spam.71349/",
+      "checked_on": "2026-09-15",
+      "note": "Własne mechanizmy limitów z udokumentowanymi ograniczeniami; nie obejmują każdej drogi wysyłki."
+    },
+    {
+      "id": "S15",
+      "title": "Dovecot 2.3 logging",
+      "url": "https://doc.dovecot.org/2.3/admin_manual/logging/",
+      "checked_on": "2026-09-15",
+      "note": "Dokumentacja jest wersjonowana. Nie przenosić ustawień ani składni bez sprawdzenia wersji Dovecot."
+    },
+    {
+      "id": "S16",
+      "title": "osquery process auditing",
+      "url": "https://osquery.readthedocs.io/en/stable/deployment/process-auditing/",
+      "checked_on": "2026-09-15",
+      "note": "Telemetria procesów wymaga wcześniejszego włączenia i zgodnego backendu; snapshot pomija krótkie procesy."
+    },
+    {
+      "id": "S17",
+      "title": "Wazuh vulnerability detection",
+      "url": "https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html",
+      "checked_on": "2026-09-15",
+      "note": "Ponowne wykorzystanie istniejącego inventory i oceny podatności; osobna infrastruktura Wazuh."
+    },
+    {
+      "id": "S18",
+      "title": "Wazuh file integrity monitoring",
+      "url": "https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html",
+      "checked_on": "2026-09-15",
+      "note": "Zmiana pliku jest sygnałem, nie automatycznym rozpoznaniem malware."
+    },
+    {
+      "id": "S19",
+      "title": "Falco",
+      "url": "https://falco.org/docs/",
+      "checked_on": "2026-09-15",
+      "note": "Detekcja zachowania runtime; wymaga dopasowanego sterownika i obserwowalności hosta."
+    },
+    {
+      "id": "S20",
+      "title": "YARA-X",
+      "url": "https://github.com/VirusTotal/yara-x",
+      "checked_on": "2026-09-15",
+      "note": "Silnik reguł, także binding Python; wynik zależy od jakości i wersji reguł. Brak automatycznego uploadu do VirusTotal."
+    },
+    {
+      "id": "S21",
+      "title": "ClamAV scanning",
+      "url": "https://docs.clamav.net/manual/Usage/Scanning.html",
+      "checked_on": "2026-09-15",
+      "note": "Skanowanie ograniczonego zakresu; nie używać automatycznego usuwania plików."
+    },
+    {
+      "id": "S22",
+      "title": "psutil",
+      "url": "https://psutil.io/",
+      "checked_on": "2026-09-15",
+      "note": "Odczyt procesów/połączeń i metryk; nie zastępuje historii zdarzeń EDR."
+    },
+    {
+      "id": "S23",
+      "title": "WP-CLI core verify-checksums",
+      "url": "https://developer.wordpress.org/cli/commands/core/verify-checksums/",
+      "checked_on": "2026-09-15",
+      "note": "Weryfikacja względem właściwej wersji i locale; nie certyfikuje całego WordPressa."
+    },
+    {
+      "id": "S24",
+      "title": "NVD vulnerability API",
+      "url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "checked_on": "2026-09-15",
+      "note": "Ogólne metadane CVE/CPE; nie zastępować nimi advisory pakietu dystrybucji. W tym odczycie strona nie zwróciła treści szczegółowej."
+    },
+    {
+      "id": "S25",
+      "title": "OSV documentation",
+      "url": "https://google.github.io/osv.dev/",
+      "checked_on": "2026-09-15",
+      "note": "Źródła luk i identyfikacja ekosystemu; nie pełna baza dowolnych płatnych wtyczek WP ani całego Pleska."
+    },
+    {
+      "id": "S26",
+      "title": "Aqua Trivy incident",
+      "url": "https://www.aquasec.com/blog/trivy-supply-chain-attack-what-you-need-to-know/",
+      "checked_on": "2026-09-15",
+      "note": "Wydanie 0.69.4 i powiązane Actions opisano w incydencie 19 marca 2026. Przed uruchomieniem weryfikować pochodzenie narzędzia."
+    },
+    {
+      "id": "S27",
+      "title": "Wordfence CLI lifecycle",
+      "url": "https://github.com/wordfence/wordfence-cli",
+      "checked_on": "2026-09-15",
+      "note": "Repozytorium ogłasza koniec Free 14 października 2026 i brak nowych licencji. Nie rekomendujemy jako obowiązkowego nowego backendu."
+    },
+    {
+      "id": "S28",
+      "title": "MySQL 8.4 EXPLAIN",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/explain.html",
+      "checked_on": "2026-09-15",
+      "note": "EXPLAIN ANALYZE wykonuje zapytanie; nie jest statycznym dry-run."
+    },
+    {
+      "id": "S29",
+      "title": "Grype result interpretation",
+      "url": "https://oss.anchore.com/docs/guides/vulnerability/interpreting-results/",
+      "checked_on": "2026-09-15",
+      "note": "Zachować matchDetails, źródło i kontekst dopasowania w prywatnym surowym artefakcie."
+    },
+    {
+      "id": "S30",
+      "title": "Plesk WP Toolkit",
+      "url": "https://docs.plesk.com/en-US/obsidian/administrator-guide/website-management/wp-toolkit.73391/",
+      "checked_on": "2026-09-15",
+      "note": "Wykrywa znane luki z baz Patchstack i Wordfence; publicznego GUI nie utożsamiać z dowolnym API."
+    },
+    {
+      "id": "S31",
+      "title": "Plesk outgoing reports",
+      "url": "https://docs.plesk.com/en-US/obsidian/administrator-guide/mail/protection-from-outbound-spam/statistics-and-reports.73371/",
+      "checked_on": "2026-09-15",
+      "note": "Statystyka panelu nie zastępuje precyzyjnej osi czasu logów MTA."
+    },
+    {
+      "id": "S32",
+      "title": "Rspamd",
+      "url": "https://docs.rspamd.com/",
+      "checked_on": "2026-09-15",
+      "note": "Antyspam i polityki poczty. Integracja z istniejącym MTA wymaga osobnego projektu i zgody."
+    },
+    {
+      "id": "S33",
+      "title": "Postfix postqueue manual source",
+      "url": "https://raw.githubusercontent.com/vdukhovni/postfix/master/postfix/man/man1/postqueue.1",
+      "checked_on": "2026-09-15",
+      "note": "Dokumentacja formatu JSON kolejki; snapshot to nie historia dostaw. Sprawdzić lokalną wersję postqueue."
+    },
+    {
+      "id": "S34",
+      "title": "Debian Security Tracker",
+      "url": "https://security-team.debian.org/security_tracker.html",
+      "checked_on": "2026-09-15",
+      "note": "Status dotyczy pakietów Debiana; pakiety dodatkowe i zmodyfikowane wymagają odrębnej oceny."
+    },
+    {
+      "id": "S35",
+      "title": "Ubuntu OVAL",
+      "url": "https://documentation.ubuntu.com/security/security-updates/oval/",
+      "checked_on": "2026-09-15",
+      "note": "Dane maszynowe per wydanie Ubuntu. Nie mylić wersji upstream z wersją pakietu Ubuntu."
+    },
+    {
+      "id": "S36",
+      "title": "Red Hat Security Data",
+      "url": "https://access.redhat.com/security/data",
+      "checked_on": "2026-09-15",
+      "note": "Dane bezpieczeństwa producenta: CSAF/VEX i statusy produktów. Nie przenosić bezwarunkowo na dowolny fork dystrybucji."
+    }
+  ],
+  "tools": [
+    {
+      "id": "wp-toolkit",
+      "name": "Plesk WP Toolkit",
+      "role": "Inventory WP i natywne informacje o lukach",
+      "status": "reuse_existing_tool",
+      "source_ids": [
+        "S30",
+        "S03"
+      ],
+      "limitations": "W tej wersji brak nowego live adaptera security do Toolkit; sprawdzić dostępne CLI/API."
+    },
+    {
+      "id": "wordfence-feed",
+      "name": "Wordfence Intelligence v3",
+      "role": "Baza luk WordPress",
+      "status": "catalog_only",
+      "source_ids": [
+        "S01"
+      ],
+      "limitations": "Brak synchronizatora; token, warunki, notices i pełny feed; nie wysyłać konfiguracji hosta."
+    },
+    {
+      "id": "patchstack",
+      "name": "Patchstack",
+      "role": "Threat intelligence / mitigations",
+      "status": "catalog_only",
+      "source_ids": [
+        "S04"
+      ],
+      "limitations": "Brak live adaptera; wirtualna poprawka nie usuwa kompromitacji."
+    },
+    {
+      "id": "wpscan",
+      "name": "WPScan API",
+      "role": "Dodatkowe źródło luk WP",
+      "status": "catalog_only",
+      "source_ids": [
+        "S02"
+      ],
+      "limitations": "Nie mirrorować API do offline cache bez odrębnie uzgodnionych warunków."
+    },
+    {
+      "id": "grype",
+      "name": "Grype + Syft",
+      "role": "SBOM i dopasowanie podatności",
+      "status": "offline_json_import",
+      "source_ids": [
+        "S06",
+        "S29"
+      ],
+      "limitations": "Importer nie uruchamia skanera i nie potwierdza pochodzenia pakietu; nie wdraża VEX."
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "role": "Skaner wersjonowanych pakietów",
+      "status": "offline_json_import",
+      "source_ids": [
+        "S05",
+        "S26"
+      ],
+      "limitations": "Tylko import formatu SchemaVersion 2; żadnego pobierania binarek ani uruchamiania. Sprawdzić supply chain."
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL Performance Schema / sys",
+      "role": "Metryki i diagnostyka SQL",
+      "status": "catalog_only",
+      "source_ids": [
+        "S09",
+        "S10",
+        "S28"
+      ],
+      "limitations": "Dobór tabel i praw zależy od wersji; brak live połączeń w secops."
+    },
+    {
+      "id": "mariadb",
+      "name": "MariaDB",
+      "role": "Natywna diagnostyka według silnika",
+      "status": "catalog_only",
+      "source_ids": [
+        "S11"
+      ],
+      "limitations": "InnoDB nie jest naprawiany przez REPAIR TABLE."
+    },
+    {
+      "id": "percona",
+      "name": "Percona Toolkit pt-query-digest",
+      "role": "Grupowanie profili SQL",
+      "status": "catalog_only",
+      "source_ids": [
+        "S12"
+      ],
+      "limitations": "Analizować kopię logu lokalnie; nie archiwizować pełnego SQL w publicznym raporcie."
+    },
+    {
+      "id": "postfix",
+      "name": "Postfix",
+      "role": "Metadane kolejki i logi sesji SMTP",
+      "status": "offline_queue_summary",
+      "source_ids": [
+        "S13",
+        "S14",
+        "S33"
+      ],
+      "limitations": "Parser postqueue JSON wymaga wcześniej zapisanego pliku; nie dowodzi spamu ani tożsamości uwierzytelnienia."
+    },
+    {
+      "id": "dovecot",
+      "name": "Dovecot",
+      "role": "Logowania i sesje skrzynki",
+      "status": "catalog_only",
+      "source_ids": [
+        "S15"
+      ],
+      "limitations": "Osobno SASL, IMAP, POP3 i webmail; nie włączać logowania haseł."
+    },
+    {
+      "id": "plesk-mail",
+      "name": "Plesk Outgoing Mail Control",
+      "role": "Natywna obserwacja i selektywne limity",
+      "status": "catalog_only",
+      "source_ids": [
+        "S14",
+        "S31"
+      ],
+      "limitations": "Nie obejmuje każdej ścieżki wysyłki; brak automatycznego kasowania lub restartu."
+    },
+    {
+      "id": "rspamd",
+      "name": "Rspamd",
+      "role": "Sygnały antyspamowe i reputacyjne",
+      "status": "catalog_only",
+      "source_ids": [
+        "S32"
+      ],
+      "limitations": "Sygnał scoringowy nie jest dowodem przejęcia konta; nie zmieniać integracji MTA w ciemno."
+    },
+    {
+      "id": "wazuh",
+      "name": "Wazuh",
+      "role": "FIM, inventory, logi i podatności",
+      "status": "catalog_only",
+      "source_ids": [
+        "S17",
+        "S18"
+      ],
+      "limitations": "Nie instalować całej platformy automatycznie. W tej wersji wymagane normalizowane dowody."
+    },
+    {
+      "id": "osquery",
+      "name": "osquery",
+      "role": "Procesy, logi audytowe i połączenia",
+      "status": "catalog_only",
+      "source_ids": [
+        "S16"
+      ],
+      "limitations": "Konflikty backendów audytu i brak wcześniejszej telemetrii to luki pokrycia."
+    },
+    {
+      "id": "falco",
+      "name": "Falco",
+      "role": "Zachowanie procesów w runtime",
+      "status": "catalog_only",
+      "source_ids": [
+        "S19"
+      ],
+      "limitations": "Odrębna instalacja sensorów; żaden alert samodzielnie nie powoduje kill."
+    },
+    {
+      "id": "yara-x",
+      "name": "YARA-X",
+      "role": "Reguły plików i artefaktów",
+      "status": "catalog_only",
+      "source_ids": [
+        "S20"
+      ],
+      "limitations": "Skan na kopii z limitem zasobów. Dopasowanie sygnatury wymaga weryfikacji."
+    },
+    {
+      "id": "clamav",
+      "name": "ClamAV",
+      "role": "Skan malware",
+      "status": "catalog_only",
+      "source_ids": [
+        "S21"
+      ],
+      "limitations": "Nie usuwać automatycznie; timeout, niedostępny plik i przekroczony limit nie są wynikiem clean."
+    },
+    {
+      "id": "psutil",
+      "name": "psutil",
+      "role": "Snapshot procesów i połączeń",
+      "status": "catalog_only",
+      "source_ids": [
+        "S22"
+      ],
+      "limitations": "PID wymaga czasu startu/boot ID; nazwa procesu nie ustala jego roli."
+    },
+    {
+      "id": "wp-checksums",
+      "name": "WP-CLI checksums",
+      "role": "Integralność znanych plików core",
+      "status": "catalog_only",
+      "source_ids": [
+        "S23"
+      ],
+      "limitations": "Brak checksums premium plugins nie oznacza malware; podejrzanego PHP nie uruchamiać jako root."
+    }
+  ],
+  "runbooks": [
+    {
+      "id": "DB-CONNECT",
+      "area": "database",
+      "title": "WordPress nie łączy się z bazą",
+      "asset_kinds": [
+        "database"
+      ],
+      "required": [
+        "db.connection_failed"
+      ],
+      "same_correlation": false,
+      "severity": "high",
+      "interpretation": "Objaw połączenia nie rozstrzyga o uszkodzeniu tabel ani włamaniu.",
+      "checks": [
+        "Ustal serwer MySQL/MariaDB, wersję, port lub socket, schemat i konto aplikacji bez ujawniania sekretu.",
+        "Rozróżnij auth denied, connection refused, DNS/TLS, wyczerpanie połączeń i awarię storage."
+      ],
+      "steps": [
+        "Zachowaj kod błędu oraz czas żądania; skoreluj z konkretną instancją bazy.",
+        "Napraw wyłącznie potwierdzony endpoint lub uprawnienie; rotację sekretu przeprowadź przez bezpieczny kanał."
+      ],
+      "validation": [
+        "Powtórz tę samą operację witryny i sprawdź połączenie właściwego konta, nie tylko konta administratora."
+      ],
+      "rollback": [
+        "Zapisz poprzednie niesekretne parametry połączenia. Ujawnionego hasła nie przywracaj."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "mariadb"
+      ],
+      "source_ids": [
+        "S09",
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "id": "DB-LOCK",
+      "area": "database",
+      "title": "Blokady i wolne zapytania",
+      "asset_kinds": [
+        "database"
+      ],
+      "required": [
+        "db.lock_waits"
+      ],
+      "same_correlation": false,
+      "severity": "high",
+      "interpretation": "Lock wait jest objawem; należy zidentyfikować blokującą transakcję i operację aplikacji.",
+      "checks": [
+        "Sprawdź silnik oraz dostępność data_lock_waits/odpowiedniego widoku MariaDB w tej wersji.",
+        "Zachowaj relację waiting → blocking, czas transakcji i fingerprint zapytania; treść SQL pozostaw prywatnie."
+      ],
+      "steps": [
+        "Przeanalizuj lokalnie ograniczoną kopię slow log przez pt-query-digest.",
+        "Sprawdź źródło zapytania, indeks i granice transakcji na stagingu; anulowanie zapytania wymaga osobnej decyzji."
+      ],
+      "validation": [
+        "Powtórz identyczny scenariusz; porównaj liczbę oczekiwań, czasy i poprawność danych."
+      ],
+      "rollback": [
+        "Cofnięcie wdrożenia jest osobne od rollbacku transakcji. DDL może nie być odwracalne przez ROLLBACK."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "mariadb",
+        "percona"
+      ],
+      "source_ids": [
+        "S09",
+        "S12",
+        "S28"
+      ]
+    },
+    {
+      "id": "DB-CAPACITY",
+      "area": "database",
+      "title": "Limit połączeń do bazy",
+      "asset_kinds": [
+        "database"
+      ],
+      "required": [
+        "db.connections_exhausted"
+      ],
+      "same_correlation": false,
+      "severity": "high",
+      "interpretation": "Zwiększenie limitu może ukryć wyciek połączeń i przeciążyć pamięć.",
+      "checks": [
+        "Sprawdź trend połączeń, RAM, czas sesji i udział konkretnego konta aplikacji."
+      ],
+      "steps": [
+        "Zidentyfikuj pętlę żądań, pool lub zadanie cron; ogranicz źródło dopiero po potwierdzeniu.",
+        "Zmianę limitu zatwierdzaj z oceną wpływu na wspólny serwer."
+      ],
+      "validation": [
+        "Sprawdź liczbę połączeń w kilku oknach i odtwórz zgłaszany błąd."
+      ],
+      "rollback": [
+        "Przywróć poprzedni limit tylko gdy zasoby i obciążenie na to pozwalają."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "percona"
+      ],
+      "source_ids": [
+        "S09",
+        "S12"
+      ]
+    },
+    {
+      "id": "DB-STORAGE",
+      "area": "database",
+      "title": "Błędy I/O lub brak miejsca bazy",
+      "asset_kinds": [
+        "database"
+      ],
+      "required": [
+        "db.storage_errors"
+      ],
+      "same_correlation": false,
+      "severity": "critical",
+      "interpretation": "Operacje tabelowe nie naprawiają uszkodzonego storage.",
+      "checks": [
+        "Potwierdź docelowy filesystem, wolne bloki i inode, read-only mount oraz błędy urządzenia."
+      ],
+      "steps": [
+        "Zachowaj dowody i uzgodnij bezpieczne ograniczenie zapisów; nie kasuj ibdata/redo/binlogów.",
+        "Napraw storage albo odtwórz bazę na zweryfikowanej infrastrukturze."
+      ],
+      "validation": [
+        "Sprawdź spójność odtworzonej bazy i aplikację przed powrotem ruchu."
+      ],
+      "rollback": [
+        "Odtwarzanie wymaga znanej kopii i testu restore; sama obecność pliku nie potwierdza spójności."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "mariadb"
+      ],
+      "source_ids": [
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "id": "DB-INNODB",
+      "area": "database",
+      "title": "Podejrzenie uszkodzenia InnoDB",
+      "asset_kinds": [
+        "database"
+      ],
+      "required": [
+        "db.innodb_corruption"
+      ],
+      "same_correlation": false,
+      "severity": "critical",
+      "interpretation": "REPAIR TABLE nie naprawia InnoDB. Tryb odzyskiwania nie jest zwykłą naprawą produkcji.",
+      "checks": [
+        "Zachowaj error log, wersję, informacje o storage i istniejące kopie; sprawdź zakres uszkodzenia."
+      ],
+      "steps": [
+        "Przeprowadź odzyskiwanie na odizolowanej kopii według dokumentacji dokładnej wersji.",
+        "Zaplanuj eksport i odtworzenie albo sprawdzony backup; nie uruchamiaj mysqlcheck --auto-repair dla całego serwera."
+      ],
+      "validation": [
+        "Przetestuj spójność logiczną i scenariusz aplikacji po odtworzeniu."
+      ],
+      "rollback": [
+        "Nie nadpisuj oryginalnych plików. Plan odtworzenia i RPO/RTO wymagają akceptacji operatora."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "mariadb"
+      ],
+      "source_ids": [
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "id": "DB-MYISAM",
+      "area": "database",
+      "title": "Podejrzenie uszkodzenia MyISAM",
+      "asset_kinds": [
+        "database"
+      ],
+      "required": [
+        "db.myisam_corruption"
+      ],
+      "same_correlation": false,
+      "severity": "high",
+      "interpretation": "Naprawa jest operacją zmieniającą dane i może utracić rekordy.",
+      "checks": [
+        "Potwierdź silnik wskazanej tabeli, kopię, wersję klienta i serwera oraz okno serwisowe."
+      ],
+      "steps": [
+        "Przetestuj udokumentowaną naprawę wyłącznie wskazanej tabeli na kopii.",
+        "Oceń blokady i utratę danych przed osobnym zatwierdzeniem naprawy produkcji."
+      ],
+      "validation": [
+        "Porównaj integralność oraz krytyczne rekordy i powtórz test aplikacji."
+      ],
+      "rollback": [
+        "Przywróć zweryfikowaną kopię z uzgodnieniem późniejszych zapisów; nie uruchamiaj automatycznej naprawy wszystkich tabel."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "mariadb"
+      ],
+      "source_ids": [
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "id": "DB-PRIVILEGE",
+      "area": "database",
+      "title": "Niezatwierdzona zmiana uprawnień bazy",
+      "asset_kinds": [
+        "database"
+      ],
+      "required": [
+        "db.unapproved_privilege_change"
+      ],
+      "same_correlation": false,
+      "severity": "critical",
+      "interpretation": "Nieautoryzowana zmiana wymaga ustalenia źródła i zakresu poświadczeń.",
+      "checks": [
+        "Porównaj granty, role i historię zmian ze znanym stanem; wyklucz planowaną migrację."
+      ],
+      "steps": [
+        "Zabezpiecz metadane i logi przed usuwaniem kont.",
+        "Ogranicz uprawnienia oraz wymień narażone sekrety przez oddzielnie zatwierdzony plan."
+      ],
+      "validation": [
+        "Potwierdź minimalne uprawnienia aplikacji i brak dalszych nieautoryzowanych zmian."
+      ],
+      "rollback": [
+        "Nie przywracaj przejętych sekretów ani nielegalnych grantów; do przywrócenia uprawnień użyj zatwierdzonego baseline."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "mariadb",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S09",
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "id": "DB-PERSISTENCE",
+      "area": "database",
+      "title": "Niezatwierdzony trigger, event lub mechanizm trwałości",
+      "asset_kinds": [
+        "database"
+      ],
+      "required": [
+        "db.unapproved_persistence"
+      ],
+      "same_correlation": false,
+      "severity": "critical",
+      "interpretation": "Obiekt bazy może utrwalać niepożądane działanie, ale wymaga porównania z wersją aplikacji.",
+      "checks": [
+        "Zachowaj definicję obiektu prywatnie i sprawdź konto twórcy, czas oraz historia wdrożeń."
+      ],
+      "steps": [
+        "Nie wykonuj ani nie usuwaj nieznanej definicji automatycznie.",
+        "Na kopii usuń wyłącznie zweryfikowany mechanizm i oceń zależności; potem zatwierdź plan izolacji."
+      ],
+      "validation": [
+        "Sprawdź, czy mechanizm nie odtwarza się i czy działają operacje aplikacji."
+      ],
+      "rollback": [
+        "Cofnięcie nie powinno reaktywować złośliwego obiektu; odtwarzaj tylko zatwierdzony stan."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "mariadb",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "id": "MAIL-BRUTE",
+      "area": "mail",
+      "title": "Nieudane logowania do poczty",
+      "asset_kinds": [
+        "mailbox"
+      ],
+      "required": [
+        "mail.auth_failures"
+      ],
+      "same_correlation": false,
+      "severity": "medium",
+      "interpretation": "Nieudane próby nie dowodzą odgadnięcia hasła ani spamu z tego konta.",
+      "checks": [
+        "Ustal protokół, konto, klienta, źródło i przedział czasu. Wyklucz klienta z nieaktualnym hasłem."
+      ],
+      "steps": [
+        "Sprawdź skuteczne logowania oddzielnie od błędów; nie blokuj całych ASN ani współdzielonego IP bez oceny.",
+        "Dopasuj istniejące mechanizmy limitów/blokad do rzeczywistej usługi po osobnej akceptacji."
+      ],
+      "validation": [
+        "Potwierdź logowanie legalnego klienta i spadek nieudanych prób."
+      ],
+      "rollback": [
+        "Błędną blokadę zdejmij selektywnie; rotacji ujawnionego hasła nie cofaj."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "dovecot",
+        "plesk-mail",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S13",
+        "S15",
+        "S17"
+      ]
+    },
+    {
+      "id": "MAIL-ACCOUNT",
+      "area": "mail",
+      "title": "Podejrzenie nadużycia uwierzytelnionego konta SMTP",
+      "asset_kinds": [
+        "mailbox"
+      ],
+      "required": [
+        "mail.smtp_authenticated_origin",
+        "mail.outbound_anomaly",
+        "mail.auth_success_unrecognized"
+      ],
+      "same_correlation": true,
+      "severity": "critical",
+      "interpretation": "Skorelowane nadużycie konta jest hipotezą; nie wynika tylko z pola From ani geolokalizacji IP.",
+      "checks": [
+        "Powiąż autorytatywne logi uwierzytelnienia, sesję SMTP i przyjęte wiadomości z tym samym kontem.",
+        "Zlicz unikalne przyjęte wiadomości i ich statusy, nie linie logu ani ponowienia; sprawdź legalną wysyłkę."
+      ],
+      "steps": [
+        "Zachowaj logi i metadane wybranych wiadomości; nie czytaj masowo treści skrzynek.",
+        "Po zatwierdzeniu ogranicz wysyłkę tego konta, wymień sekret i unieważnij właściwe sesje oraz poświadczenia aplikacyjne.",
+        "Sprawdź reguły przekierowań, webmail, urządzenia klienta i granice SASL; nie zakładaj, że reset hasła zamyka każdą sesję."
+      ],
+      "validation": [
+        "Test kontrolnej wiadomości wyłącznie do własnego sinka; sprawdź brak dalszej niezatwierdzonej wysyłki w kilku oknach."
+      ],
+      "rollback": [
+        "Przywróć legalną wysyłkę stopniowo; nie przywracaj starego hasła ani nie zwalniaj całej kolejki."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "postfix",
+        "dovecot",
+        "plesk-mail"
+      ],
+      "source_ids": [
+        "S13",
+        "S14",
+        "S15",
+        "S31"
+      ]
+    },
+    {
+      "id": "MAIL-SCRIPT",
+      "area": "mail",
+      "title": "Podejrzenie wysyłki z aplikacji lub skryptu",
+      "asset_kinds": [
+        "website"
+      ],
+      "required": [
+        "mail.script_origin",
+        "mail.outbound_anomaly"
+      ],
+      "same_correlation": true,
+      "severity": "high",
+      "interpretation": "UID i ścieżka procesu są mocniejszą wskazówką niż deklarowany nagłówek nadawcy; wymagają walidacji.",
+      "checks": [
+        "Powiąż proces, konto systemowe, vhost i przyjętą wiadomość; sprawdź sendmail oraz zewnętrzne SMTP/API."
+      ],
+      "steps": [
+        "Zachowaj kopię podejrzanego pliku i informacje o procesie; porównaj integralność aplikacji.",
+        "Ogranicz wyłącznie zidentyfikowaną drogę wysyłki po zatwierdzeniu; usuń przyczynę na kopii."
+      ],
+      "validation": [
+        "Sprawdź legalne formularze i brak niepożądanej wysyłki, także poza lokalnym MTA."
+      ],
+      "rollback": [
+        "Nie odtwarzaj podejrzanego skryptu jako rollbacku; przywróć czysty artefakt i zatwierdzoną funkcję."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "postfix",
+        "plesk-mail",
+        "osquery",
+        "yara-x"
+      ],
+      "source_ids": [
+        "S13",
+        "S14",
+        "S16",
+        "S20"
+      ]
+    },
+    {
+      "id": "MAIL-FORWARD",
+      "area": "mail",
+      "title": "Niezatwierdzone przekierowanie poczty",
+      "asset_kinds": [
+        "mailbox"
+      ],
+      "required": [
+        "mail.forwarding_unapproved"
+      ],
+      "same_correlation": false,
+      "severity": "high",
+      "interpretation": "Nowa reguła forward/Sieve może ujawniać pocztę; trzeba ustalić zgodę i źródło zmiany.",
+      "checks": [
+        "Porównaj forwardy panelu, Sieve i ustawienia webmaila z baseline i historią logowań."
+      ],
+      "steps": [
+        "Zachowaj metadane reguły przed jej wyłączeniem.",
+        "Po potwierdzeniu wyłącz wskazaną regułę, unieważnij dostęp i sprawdź inne zmiany tego konta."
+      ],
+      "validation": [
+        "Dostarcz kontrolną wiadomość do własnej skrzynki i sprawdź wszystkie trasy dostarczenia."
+      ],
+      "rollback": [
+        "Przywracaj wyłącznie zatwierdzone reguły biznesowe; nie przywracaj wycieku danych."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "dovecot",
+        "plesk-mail",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S15",
+        "S18",
+        "S31"
+      ]
+    },
+    {
+      "id": "MAIL-BACKLOG",
+      "area": "mail",
+      "title": "Zalegająca kolejka dostarczania",
+      "asset_kinds": [
+        "mailbox",
+        "host"
+      ],
+      "required": [
+        "mail.delivery_backlog"
+      ],
+      "same_correlation": false,
+      "severity": "medium",
+      "interpretation": "Kolejka może rosnąć wskutek DNS, TLS, dysku, limitów lub problemów odbiorcy; to nie dowód spamu.",
+      "checks": [
+        "Sprawdź wiek wiadomości, przyczyny defer i trend; powiąż queue ID z hostem i czasem przyjęcia."
+      ],
+      "steps": [
+        "Rozwiąż potwierdzony problem trasy dostarczania; nie wykonuj flush/delete całej kolejki.",
+        "Ewentualne hold/release ogranicz do jawnie wybranych wiadomości po ponownym sprawdzeniu ich tożsamości."
+      ],
+      "validation": [
+        "Potwierdź dostarczenie kontrolnej wiadomości i spadek backlogu bez skoku nadużyć."
+      ],
+      "rollback": [
+        "Nie przywracaj usuniętych wiadomości z niezweryfikowanego źródła; hold ma oddzielny plan release."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "postfix",
+        "plesk-mail",
+        "rspamd"
+      ],
+      "source_ids": [
+        "S13",
+        "S14",
+        "S32"
+      ]
+    },
+    {
+      "id": "MAIL-SPOOF",
+      "area": "mail",
+      "title": "Podejrzenie podszycia pod nadawcę poza serwerem",
+      "asset_kinds": [
+        "mailbox"
+      ],
+      "required": [
+        "mail.sender_spoofing_only"
+      ],
+      "same_correlation": false,
+      "severity": "medium",
+      "interpretation": "Pole From lub odbity mail nie identyfikuje konta, które wysłało wiadomość.",
+      "checks": [
+        "Sprawdź pełne, zaufane nagłówki i autorytatywne logi własnego MTA; brak pokrycia logów oznacza niewiedzę."
+      ],
+      "steps": [
+        "Porównaj własną autoryzowaną infrastrukturę nadawczą z SPF/DKIM/DMARC; nie blokuj skrzynki na podstawie samego From."
+      ],
+      "validation": [
+        "Sprawdź legalne trasy i raporty uwierzytelnienia domeny."
+      ],
+      "rollback": [
+        "Zmiany DNS cofaj według poprzedniej zatwierdzonej konfiguracji z uwzględnieniem cache i TTL."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "postfix",
+        "rspamd"
+      ],
+      "source_ids": [
+        "S13",
+        "S32"
+      ]
+    },
+    {
+      "id": "PROC-CHAIN",
+      "area": "process",
+      "title": "Podejrzany łańcuch procesu WWW i połączenia wychodzącego",
+      "asset_kinds": [
+        "process"
+      ],
+      "required": [
+        "process.web_spawned_shell",
+        "process.unapproved_outbound"
+      ],
+      "same_correlation": true,
+      "severity": "critical",
+      "interpretation": "Shell uruchomiony przez WWW i niezatwierdzone połączenie wymagają wyjaśnienia; nie stanowią samodzielnej atrybucji ataku.",
+      "checks": [
+        "Potwierdź boot ID, PID z czasem startu, rodzica, UID, cgroup i tożsamość pliku; wyklucz zadanie wdrożeniowe."
+      ],
+      "steps": [
+        "Zabezpiecz metadane i dostępne logi przed zatrzymaniem; odizoluj zakres tylko po zatwierdzeniu.",
+        "Sprawdź reguły trwałości i źródło uruchomienia na kopii; nie uruchamiaj podejrzanego pliku."
+      ],
+      "validation": [
+        "Obserwuj brak ponownego procesu i połączeń oraz prawidłowe działanie witryny."
+      ],
+      "rollback": [
+        "Nie wznawiaj złośliwego procesu; przywróć usługę z zaufanego artefaktu. Przy utracie zaufania do hosta eskaluj."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "osquery",
+        "falco",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S16",
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "id": "PROC-CPU",
+      "area": "process",
+      "title": "Nietypowe zużycie CPU procesu",
+      "asset_kinds": [
+        "process"
+      ],
+      "required": [
+        "process.cpu_anomaly"
+      ],
+      "same_correlation": false,
+      "severity": "medium",
+      "interpretation": "Wysokie CPU może oznaczać legalną pracę, pętlę aplikacji albo koparkę. Sama nazwa nie rozstrzyga.",
+      "checks": [
+        "Zestaw trend CPU z UID, początkiem procesu, rodzicem, wykonywalnym plikiem i harmonogramem."
+      ],
+      "steps": [
+        "Porównaj z baseline; dołącz połączenia i pochodzenie pliku, zamiast wykonywać kill po nazwie."
+      ],
+      "validation": [
+        "Powtórz pomiar w ograniczonym oknie i zweryfikuj scenariusz aplikacji."
+      ],
+      "rollback": [
+        "Jeżeli osobno zatwierdzono limity zasobów, przywróć poprzednie wartości po sprawdzeniu przyczyny."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "psutil",
+        "osquery",
+        "falco"
+      ],
+      "source_ids": [
+        "S22",
+        "S16",
+        "S19"
+      ]
+    },
+    {
+      "id": "PROC-PERSISTENCE",
+      "area": "process",
+      "title": "Niezatwierdzona trwałość w cron/systemd/SSH",
+      "asset_kinds": [
+        "process",
+        "host"
+      ],
+      "required": [
+        "process.persistence_unapproved"
+      ],
+      "same_correlation": false,
+      "severity": "critical",
+      "interpretation": "Różnica konfiguracji wymaga porównania z kontrolą zmian i właścicielem zasobu.",
+      "checks": [
+        "Zapisz właściciela, hash, metadane i powiązane procesy; sprawdź systemd, cron i uprawnione klucze w zatwierdzonym zakresie."
+      ],
+      "steps": [
+        "Zachowaj dowody; wyłącz tylko zweryfikowany mechanizm trwałości po zgodzie operatora."
+      ],
+      "validation": [
+        "Obserwuj brak odtworzenia mechanizmu i skutki dla legalnych zadań."
+      ],
+      "rollback": [
+        "Nie reaktywuj mechanizmu napastnika; przywracaj zaufany baseline."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "wazuh",
+        "osquery"
+      ],
+      "source_ids": [
+        "S16",
+        "S18"
+      ]
+    },
+    {
+      "id": "PROC-LISTENER",
+      "area": "process",
+      "title": "Niezatwierdzony port nasłuchujący",
+      "asset_kinds": [
+        "process"
+      ],
+      "required": [
+        "process.unexpected_listener"
+      ],
+      "same_correlation": false,
+      "severity": "high",
+      "interpretation": "Nowy port może być legalną zmianą; należy powiązać go z procesem i wdrożeniem.",
+      "checks": [
+        "Sprawdź namespace sieci, UID, czas startu, binarkę i zmiany wdrożeń."
+      ],
+      "steps": [
+        "Zachowaj metadane; osobno zatwierdź ograniczenie dostępu lub izolację procesu."
+      ],
+      "validation": [
+        "Przetestuj legalne usługi i brak niezatwierdzonego nasłuchu."
+      ],
+      "rollback": [
+        "Nie odtwarzaj podejrzanego listenera; napraw legalną usługę z zaufanego pakietu."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "osquery",
+        "psutil",
+        "falco"
+      ],
+      "source_ids": [
+        "S16",
+        "S19",
+        "S22"
+      ]
+    },
+    {
+      "id": "WP-INTEGRITY",
+      "area": "wordpress",
+      "title": "Różnice integralności WordPressa",
+      "asset_kinds": [
+        "website"
+      ],
+      "required": [
+        "wp.integrity_mismatch"
+      ],
+      "same_correlation": false,
+      "severity": "high",
+      "interpretation": "Niezgodność checksums nie jest jednoznaczna z malware; brak wzorca nie oznacza zmiany.",
+      "checks": [
+        "Ustal dokładną wersję i locale, pochodzenie instalacji oraz historię zmian.",
+        "Nie bootstrapuj podejrzanego PHP jako root; analizuj kopię i znane wzorce."
+      ],
+      "steps": [
+        "Zachowaj zmienione pliki i metadane; porównaj z zaufanym wydaniem.",
+        "Po potwierdzeniu odtwórz wskazane czyste pliki i usuń wektor wejścia, nie tylko symptom."
+      ],
+      "validation": [
+        "Powtórz porównanie i test aplikacji; sprawdź, czy pliki nie zmieniają się ponownie."
+      ],
+      "rollback": [
+        "Nie przywracaj podejrzanych plików. Zachowaj je jako dowody poza docroot."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "wp-checksums",
+        "yara-x",
+        "clamav"
+      ],
+      "source_ids": [
+        "S23",
+        "S20",
+        "S21"
+      ]
+    },
+    {
+      "id": "WP-ADMIN",
+      "area": "wordpress",
+      "title": "Niezatwierdzone konto administratora WordPress",
+      "asset_kinds": [
+        "website"
+      ],
+      "required": [
+        "wp.unapproved_admin"
+      ],
+      "same_correlation": false,
+      "severity": "critical",
+      "interpretation": "Konto wymaga powiązania z audytem, multisite i legalnymi procesami administracyjnymi.",
+      "checks": [
+        "Sprawdź rolę/site/network admin, czas, sesje i historię zatwierdzeń; nie eksportuj hashy haseł."
+      ],
+      "steps": [
+        "Zachowaj metadane i unieważnij potwierdzony nieautoryzowany dostęp po zatwierdzeniu.",
+        "Sprawdź poświadczenia aplikacyjne i mechanizmy ponownego tworzenia kont."
+      ],
+      "validation": [
+        "Potwierdź poprawne uprawnienia legalnych administratorów i brak odtworzenia konta."
+      ],
+      "rollback": [
+        "Przywróć tylko uzasadnione role; nie reaktywuj przejętej sesji ani sekretu."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "wp-toolkit",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S30",
+        "S18"
+      ]
+    },
+    {
+      "id": "WP-MALWARE",
+      "area": "wordpress",
+      "title": "Dopasowanie sygnatury malware",
+      "asset_kinds": [
+        "website"
+      ],
+      "required": [
+        "wp.malware_signature"
+      ],
+      "same_correlation": false,
+      "severity": "critical",
+      "interpretation": "Skaner zgłasza dopasowanie; decyzja o usunięciu wymaga sprawdzenia reguły i kontekstu.",
+      "checks": [
+        "Sprawdź wersję skanera i bazy, hash reguły, identyfikator pliku oraz false positives."
+      ],
+      "steps": [
+        "Skanuj kopię z ograniczeniami zasobów; nie wysyłaj prywatnych plików do usług reputacyjnych.",
+        "Po potwierdzeniu odizoluj i odtwórz zaufany artefakt; ustal wektor wejścia i zakres sekretów."
+      ],
+      "validation": [
+        "Przeprowadź ponowny skan i obserwację odtworzenia złośliwych zmian."
+      ],
+      "rollback": [
+        "Kwarantanna nie jest backupem; nie przywracaj malware w celu cofnięcia zmian."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "yara-x",
+        "clamav",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S20",
+        "S21",
+        "S18"
+      ]
+    },
+    {
+      "id": "HOST-TRUST",
+      "area": "host",
+      "title": "Utrata zaufania do systemu lub konta root",
+      "asset_kinds": [
+        "host"
+      ],
+      "required": [
+        "host.trust_lost"
+      ],
+      "same_correlation": false,
+      "severity": "critical",
+      "interpretation": "Wyniki narzędzi z przejętego hosta mogą być sfałszowane; lokalne clean nie potwierdza bezpieczeństwa.",
+      "checks": [
+        "Porównaj z telemetrią spoza hosta i zaufanym środowiskiem; określ zakres narażonych sekretów."
+      ],
+      "steps": [
+        "Odizoluj zatwierdzony zakres i zabezpiecz dowody.",
+        "Odtwórz host z zaufanego obrazu, wymień narażone sekrety i odtwórz sprawdzone dane, zamiast kasować pojedynczy proces."
+      ],
+      "validation": [
+        "Zweryfikuj konfigurację i aplikacje w nowym środowisku oraz brak ponownej kompromitacji."
+      ],
+      "rollback": [
+        "Nie uruchamiaj starego przejętego hosta jako zwykłego rollbacku; zachowaj go odizolowanego do analizy."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "wazuh",
+        "osquery",
+        "falco",
+        "clamav"
+      ],
+      "source_ids": [
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S21"
+      ]
+    },
+    {
+      "id": "WAF-BLOCK",
+      "area": "host",
+      "title": "Zablokowana próba w WAF",
+      "asset_kinds": [
+        "website"
+      ],
+      "required": [
+        "security.waf_blocked"
+      ],
+      "same_correlation": false,
+      "severity": "medium",
+      "interpretation": "Zablokowana próba nie potwierdza skutecznego ataku; może też być false positive.",
+      "checks": [
+        "Powiąż rule ID, request ID, odpowiedź HTTP i zdarzenia aplikacji z tym samym żądaniem."
+      ],
+      "steps": [
+        "Nie wyłączaj WAF globalnie; sprawdź poprawność reguły i legalny scenariusz."
+      ],
+      "validation": [
+        "Powtórz bezpieczny legalny scenariusz bez payloadów eksploatacyjnych."
+      ],
+      "rollback": [
+        "Ewentualny wyjątek ma ograniczony zakres i czas; po diagnozie przywróć właściwą ochronę."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "wp-toolkit",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S30",
+        "S18"
+      ]
+    }
+  ]
+}

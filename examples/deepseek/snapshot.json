@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "domain": "example.com",
+  "tenant_id": "demo",
+  "subscription_id": "demo-subscription",
+  "plesk": {
+    "php_version": "8.3.0",
+    "php_handler": "fpm"
+  },
+  "wordpress": {
+    "core_version": "6.8.3"
+  },
+  "logs": {},
+  "observations": {
+    "example": "Synthetic; no claim about current WordPress release"
+  },
+  "warnings": [
+    "Dane syntetyczne. Nie wykonano odczytu serwera."
+  ]
+}

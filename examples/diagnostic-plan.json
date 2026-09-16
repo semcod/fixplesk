@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "domain": "example.com",
+  "tenant_id": "demo",
+  "subscription_id": "demo-subscription",
+  "created_at": "2026-09-15T15:17:51.074936Z",
+  "origin": "rules",
+  "inventory_digest": null,
+  "failure_policy": "stop",
+  "findings": [
+    {
+      "rule_id": "php_memory",
+      "title": "Wyczerpany limit pamięci PHP",
+      "severity": "critical",
+      "description": "Zużycie pamięci przekroczyło limit; nie wiadomo jeszcze, czy przyczyną jest konfiguracja czy kod.",
+      "event_ids": [
+        "cc6442e0419641c7481b"
+      ],
+      "docs_refs": [
+        "wordpress_docs.common_errors"
+      ],
+      "steps": [
+        {
+          "call_tool": null,
+          "args": {},
+          "verify": null,
+          "suggest": {
+            "text": "Porównaj memory_limit, WP_MEMORY_LIMIT i zasoby konta. Sprawdź kosztowne operacje/wtyczki; nie podnoś limitu bez oceny pamięci całej maszyny.",
+            "docs": [
+              "wordpress_docs.common_errors"
+            ]
+          },
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        }
+      ]
+    },
+    {
+      "rule_id": "http_503",
+      "title": "HTTP 503 — usługa niedostępna",
+      "severity": "error",
+      "description": "Kod 503 jest objawem, nie jednoznaczną diagnozą. Możliwe są problemy backendu, limity lub maintenance.",
+      "event_ids": [
+        "6f4c3f952d2e381cf7ea"
+      ],
+      "docs_refs": [
+        "kb.plesk_503_ah01075",
+        "wordpress_docs.common_errors"
+      ],
+      "steps": [
+        {
+          "call_tool": null,
+          "args": {},
+          "verify": null,
+          "suggest": {
+            "text": "Skoreluj czas żądania z Apache/nginx, FPM, WordPress i WAF. Nie zakładaj, że AH01075 zawsze oznacza ten sam błąd produktu.",
+            "docs": [
+              "kb.plesk_503_ah01075"
+            ]
+          },
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        }
+      ]
+    },
+    {
+      "rule_id": "php_fatal",
+      "title": "Błąd krytyczny PHP / WordPress",
+      "severity": "error",
+      "description": "Stack trace może wskazywać plik lub wtyczkę, ale nie dowodzi winy całego komponentu.",
+      "event_ids": [
+        "9c09eaa18f250bf0731e"
+      ],
+      "docs_refs": [
+        "wordpress_docs.common_errors"
+      ],
+      "steps": [
+        {
+          "call_tool": "wp_cli.plugin_list",
+          "args": {},
+          "verify": null,
+          "suggest": null,
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        },
+        {
+          "call_tool": "wp_cli.theme_list",
+          "args": {},
+          "verify": null,
+          "suggest": null,
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        },
+        {
+          "call_tool": null,
+          "args": {},
+          "verify": null,
+          "suggest": {
+            "text": "Sprawdź ostatnie wdrożenie, wersję PHP i stack trace. Konflikty wtyczek testuj na staging po wykonaniu kopii.",
+            "docs": [
+              "wordpress_docs.common_errors"
+            ]
+          },
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        }
+      ]
+    },
+    {
+      "rule_id": "php_fpm_proxy",
+      "title": "Błąd połączenia Apache → PHP-FPM",
+      "severity": "error",
+      "description": "Sygnatura proxy_fcgi wskazuje problem komunikacji z backendem. Sama nie dowodzi awarii konkretnej usługi ani błędu PPPM-14763.",
+      "event_ids": [
+        "5fc46a0e9ec0d2ca52f2"
+      ],
+      "docs_refs": [
+        "kb.plesk_503_ah01075",
+        "plesk_docs.logs"
+      ],
+      "steps": [
+        {
+          "call_tool": "checks.php_fpm_active",
+          "args": {},
+          "verify": null,
+          "suggest": null,
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        },
+        {
+          "call_tool": "checks.php_fpm_socket",
+          "args": {},
+          "verify": null,
+          "suggest": null,
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        },
+        {
+          "call_tool": null,
+          "args": {},
+          "verify": null,
+          "suggest": {
+            "text": "Porównaj logi i konfigurację socketu. Restart współdzielonego FPM rozważ dopiero po sprawdzeniu zasięgu; nie jest uruchamiany przez tę regułę.",
+            "docs": [
+              "kb.plesk_503_ah01075"
+            ]
+          },
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        }
+      ]
+    },
+    {
+      "rule_id": "php_fpm_socket",
+      "title": "Apache nie może połączyć się z socketem",
+      "severity": "error",
+      "description": "Sprawdź istnienie socketu, uprawnienia oraz zgodność ścieżki w konfiguracji domeny.",
+      "event_ids": [
+        "0f21463d54268499cd93"
+      ],
+      "docs_refs": [
+        "plesk_docs.logs"
+      ],
+      "steps": [
+        {
+          "call_tool": "checks.php_fpm_socket",
+          "args": {},
+          "verify": null,
+          "suggest": null,
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        },
+        {
+          "call_tool": "checks.document_root",
+          "args": {},
+          "verify": null,
+          "suggest": null,
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        },
+        {
+          "call_tool": null,
+          "args": {},
+          "verify": null,
+          "suggest": {
+            "text": "Nie twórz ręcznie pliku udającego socket. Sprawdź pulę FPM i właściciela katalogów.",
+            "docs": [
+              "plesk_docs.logs"
+            ]
+          },
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        }
+      ]
+    },
+    {
+      "rule_id": "waf_response_limit",
+      "title": "ModSecurity: przekroczony limit odpowiedzi",
+      "severity": "error",
+      "description": "WAF zgłosił przekroczenie limitu response body. To nie dowodzi, że całe WAF należy wyłączyć.",
+      "event_ids": [
+        "37f1d7c83dd4309fa2d8"
+      ],
+      "docs_refs": [
+        "plesk_docs.modsecurity"
+      ],
+      "steps": [
+        {
+          "call_tool": null,
+          "args": {},
+          "verify": null,
+          "suggest": {
+            "text": "Sprawdź SecResponseBodyLimit, rozmiar odpowiedzi i ścieżkę żądania. Przetestuj najmniejszą zmianę dla jednej domeny; pozostaw WAF aktywny.",
+            "docs": [
+              "plesk_docs.modsecurity"
+            ]
+          },
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        }
+      ]
+    },
+    {
+      "rule_id": "debug_in_production",
+      "title": "Włączony tryb debug WordPress",
+      "severity": "warning",
+      "description": "Tryb debug jest przydatny w diagnostyce, lecz może ujawniać dane, zwłaszcza z debug_display.",
+      "event_ids": [],
+      "docs_refs": [
+        "plesk_docs.debugging"
+      ],
+      "steps": [
+        {
+          "call_tool": null,
+          "args": {},
+          "verify": null,
+          "suggest": {
+            "text": "Sprawdź WP_DEBUG_DISPLAY i dostęp publiczny do debug.log. Ustal czas wyłączenia debug po zakończeniu diagnostyki.",
+            "docs": [
+              "plesk_docs.debugging"
+            ]
+          },
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        }
+      ]
+    },
+    {
+      "rule_id": "plugin_updates_available",
+      "title": "Dostępne aktualizacje wtyczek",
+      "severity": "info",
+      "description": "WP-CLI zgłosiło aktualizacje. Samo to nie oznacza znanej podatności.",
+      "event_ids": [],
+      "docs_refs": [
+        "plesk_docs.wp_toolkit"
+      ],
+      "steps": [
+        {
+          "call_tool": null,
+          "args": {},
+          "verify": null,
+          "suggest": {
+            "text": "Zrób kopię plików i bazy, przetestuj aktualizacje na staging, potem wdrażaj partiami. Nie aktualizuję automatycznie po samej diagnozie.",
+            "docs": [
+              "plesk_docs.wp_toolkit"
+            ]
+          },
+          "rationale": "",
+          "preconditions": [],
+          "postconditions": [],
+          "manual_recovery": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Porównaj memory_limit, WP_MEMORY_LIMIT i zasoby konta. Sprawdź kosztowne operacje/wtyczki; nie podnoś limitu bez oceny pamięci całej maszyny.",
+        "docs": [
+          "wordpress_docs.common_errors"
+        ]
+      },
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Skoreluj czas żądania z Apache/nginx, FPM, WordPress i WAF. Nie zakładaj, że AH01075 zawsze oznacza ten sam błąd produktu.",
+        "docs": [
+          "kb.plesk_503_ah01075"
+        ]
+      },
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": "wp_cli.plugin_list",
+      "args": {},
+      "verify": null,
+      "suggest": null,
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": "wp_cli.theme_list",
+      "args": {},
+      "verify": null,
+      "suggest": null,
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Sprawdź ostatnie wdrożenie, wersję PHP i stack trace. Konflikty wtyczek testuj na staging po wykonaniu kopii.",
+        "docs": [
+          "wordpress_docs.common_errors"
+        ]
+      },
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": "checks.php_fpm_active",
+      "args": {},
+      "verify": null,
+      "suggest": null,
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": "checks.php_fpm_socket",
+      "args": {},
+      "verify": null,
+      "suggest": null,
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Porównaj logi i konfigurację socketu. Restart współdzielonego FPM rozważ dopiero po sprawdzeniu zasięgu; nie jest uruchamiany przez tę regułę.",
+        "docs": [
+          "kb.plesk_503_ah01075"
+        ]
+      },
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": "checks.php_fpm_socket",
+      "args": {},
+      "verify": null,
+      "suggest": null,
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": "checks.document_root",
+      "args": {},
+      "verify": null,
+      "suggest": null,
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Nie twórz ręcznie pliku udającego socket. Sprawdź pulę FPM i właściciela katalogów.",
+        "docs": [
+          "plesk_docs.logs"
+        ]
+      },
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Sprawdź SecResponseBodyLimit, rozmiar odpowiedzi i ścieżkę żądania. Przetestuj najmniejszą zmianę dla jednej domeny; pozostaw WAF aktywny.",
+        "docs": [
+          "plesk_docs.modsecurity"
+        ]
+      },
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Sprawdź WP_DEBUG_DISPLAY i dostęp publiczny do debug.log. Ustal czas wyłączenia debug po zakończeniu diagnostyki.",
+        "docs": [
+          "plesk_docs.debugging"
+        ]
+      },
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    },
+    {
+      "call_tool": null,
+      "args": {},
+      "verify": null,
+      "suggest": {
+        "text": "Zrób kopię plików i bazy, przetestuj aktualizacje na staging, potem wdrażaj partiami. Nie aktualizuję automatycznie po samej diagnozie.",
+        "docs": [
+          "plesk_docs.wp_toolkit"
+        ]
+      },
+      "rationale": "",
+      "preconditions": [],
+      "postconditions": [],
+      "manual_recovery": ""
+    }
+  ],
+  "warnings": [
+    "Dane syntetyczne do demonstracji; wersje nie są rekomendacją ani odczytem aktualnego serwera."
+  ]
+}

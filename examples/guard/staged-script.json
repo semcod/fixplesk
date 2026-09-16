@@ -1,0 +1,20 @@
+{
+  "id": "read-dd287e89458b18a946e0",
+  "spec": {
+    "schema_version": 1,
+    "origin": "llm",
+    "operation": "file.sha256",
+    "path": "index.php",
+    "purpose": "Synthetic proposal: read full checksum only",
+    "max_bytes": 8000000,
+    "timeout_seconds": 20
+  },
+  "sha256": "dd287e89458b18a946e0be2c6fb6594c7f7394b523c842992717f2da2400f574",
+  "script": "scripts/read-dd287e89458b18a946e0.py",
+  "rollback": "rollbacks/read-dd287e89458b18a946e0.py",
+  "rollback_sha256": "4f5fd94d506d644c096e8f79a1cfc66d3f360b30a2a52e7526de59bd14f6eeaf",
+  "mutation": false,
+  "network": false,
+  "review_status": "requires_digest_approval",
+  "origin_attested": false
+}

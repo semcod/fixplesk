@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "mode": "offline_docroot_proposal",
+  "domain": "site.example.test",
+  "tenant_id": "tenant-a",
+  "subscription_id": "sub-a",
+  "status": "proposal_only",
+  "evaluated_at": "2026-09-15T18:47:10.405148+00:00",
+  "input_sha256": "0e9b25372d42f727e3a7e56fa62db1c1ae122791722500baddffd445f26b02ae",
+  "checks": [
+    {
+      "id": "identity_confirmed",
+      "status": "passed_supplied_evidence",
+      "detail": "Spójne zadeklarowane dane; test live niewykonany."
+    },
+    {
+      "id": "identity_fresh",
+      "status": "passed_supplied_evidence",
+      "detail": "Spójne zadeklarowane dane; test live niewykonany."
+    },
+    {
+      "id": "current_value_confirmed",
+      "status": "passed_supplied_evidence",
+      "detail": "Spójne zadeklarowane dane; test live niewykonany."
+    },
+    {
+      "id": "mount_healthy",
+      "status": "passed_supplied_evidence",
+      "detail": "Spójne zadeklarowane dane; test live niewykonany."
+    },
+    {
+      "id": "object_type_supported",
+      "status": "passed_supplied_evidence",
+      "detail": "Spójne zadeklarowane dane; test live niewykonany."
+    },
+    {
+      "id": "previous_root_in_scope",
+      "status": "passed_supplied_evidence",
+      "detail": "Spójne zadeklarowane dane; test live niewykonany."
+    },
+    {
+      "id": "capability_verified",
+      "status": "passed_supplied_evidence",
+      "detail": "Spójne zadeklarowane dane; test live niewykonany."
+    },
+    {
+      "id": "unique_candidate",
+      "status": "passed_supplied_evidence",
+      "detail": "Spójne zadeklarowane dane; test live niewykonany."
+    }
+  ],
+  "blockers": [],
+  "candidate_analysis": [
+    {
+      "path": "/var/www/vhosts/example.test/site/httpdocs",
+      "relative_root": "site/httpdocs",
+      "eligible": true,
+      "reasons": [],
+      "missing_markers": [],
+      "config_location": "parent",
+      "source": "SYNTHETIC metadata",
+      "live_verified_by_fixplesk": false
+    }
+  ],
+  "capability": {
+    "utility": "subdomain",
+    "returncode": 0,
+    "documented_tokens": [
+      "--update",
+      "-domain",
+      "-www-root"
+    ],
+    "www_root_supported": true,
+    "update_supported": true,
+    "update_token": "--update",
+    "docroot_recipe_supported": true,
+    "help_sha256": "4dc2eb6229d1a4f37e5609bec6b6dfe0cc1b3be89bc91cf4a1adee48897d59d2",
+    "source": "SYNTHETIC help definition",
+    "captured_at": "2026-09-15T18:47:10.405148+00:00",
+    "notice": "Analiza zapisanej pomocy, nie potwierdzenie wersji ani uprawnień serwera. Nie zgaduje aliasów opcji."
+  },
+  "constraint_audit": {
+    "backend": "builtin",
+    "all_satisfied": true,
+    "unsatisfied": [],
+    "unknown": [],
+    "authorizes_execution": false,
+    "notice": "Sprawdzono tylko zadeklarowane ograniczenia. Nie dowodzi to prawdziwości faktów ani poprawności naprawy."
+  },
+  "command_proposal": [
+    "plesk",
+    "bin",
+    "subdomain",
+    "--update",
+    "site",
+    "-domain",
+    "example.test",
+    "-www-root",
+    "site/httpdocs"
+  ],
+  "command_display": "plesk bin subdomain --update site -domain example.test -www-root site/httpdocs",
+  "rollback": {
+    "kind": "manual_parameter_compensation",
+    "automatic": false,
+    "inverse_command_proposal": [
+      "plesk",
+      "bin",
+      "subdomain",
+      "--update",
+      "site",
+      "-domain",
+      "example.test",
+      "-www-root",
+      "obsolete/httpdocs"
+    ],
+    "precondition": "Proces zakończony; pozytywna tożsamość i właściciel bez zmian; świeży odczyt docroot nadal równy planowanej wartości, bez obcej zmiany.",
+    "verify": "Odczytaj odtworzony parametr i osobno oceń zdrowie HTTPS/WordPress. Poprzedni stan mógł być uszkodzony; odtworzenie parametru nie oznacza zdrowia.",
+    "scope": "Wyłącznie parametr docroot; bez przenoszenia/usuwania plików i bez restore DB. Nie usuwa ewentualnych katalogów utworzonych przez Plesk."
+  },
+  "why": "Minimalna zmiana mapowania jednej witryny do jednoznacznie wskazanej instalacji. Nie wymaga zgadywania wersji PHP, zmiany plików ani restartowania wspólnego FPM.",
+  "not_validated": [
+    "Autentyczność deklaracji wejściowych i uprawnienia serwera",
+    "Stan realpath i plików w chwili przyszłego wykonania (TOCTOU)",
+    "Właściwy executable/transport, blokada, backup i zatwierdzenie operatora",
+    "Składnia wygenerowanego vhosta oraz wynik testu HTTPS i aplikacji"
+  ],
+  "next_steps": [
+    "Zachowaj przed zmianą poprzedni docroot, własne dyrektywy, metadane i odpowiednią kopię.",
+    "Ponów odczyty live w zatwierdzonym zakresie; w razie zmiany danych wygeneruj nowy plan.",
+    "Operator ocenia i ręcznie wykonuje tylko przedstawioną komendę, nie całe znalezione instrukcje.",
+    "Odczytaj docroot i aktywny vhost; sprawdź HTTPS, właściwą witrynę, wp-admin i nowe logi.",
+    "Nie restartuj PHP-FPM tylko dlatego, że zmieniono docroot. Przy rozbieżnym vhoście rozważ osobny plan diagnostyczny/regeneracji konkretnej domeny."
+  ],
+  "on_failure": {
+    "precondition": "STOP przed zapisem.",
+    "known_bad_result": "Po zakończeniu procesu i odczycie porównawczym rozważ ręczną kompensację parametru.",
+    "timeout_or_disconnect": "needs_recovery; wynik nieznany, brak ponowienia i brak cofania w ciemno.",
+    "rollback_conflict": "STOP, nie nadpisuj nowszego stanu. Zachowaj oba odczyty."
+  },
+  "llm_used": false,
+  "network_calls": 0,
+  "processes_started": 0,
+  "changes_authorized": false,
+  "notice": "To nie jest wykonywalny Plan fixplesk. Propozycja i odwrotna komenda są tekstem do przeglądu, nie instrukcją automatycznego apply. Dowody wejściowe nie zastępują autoryzacji ani odczytów live."
+}

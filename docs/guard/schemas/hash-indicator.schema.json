@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sha256": {
+      "pattern": "^[a-fA-F0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "malicious",
+        "suspicious",
+        "benign"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "source_ref": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Source Ref",
+      "type": "string"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sha256",
+    "verdict",
+    "source_ref",
+    "observed_at"
+  ],
+  "title": "HashIndicator",
+  "type": "object"
+}

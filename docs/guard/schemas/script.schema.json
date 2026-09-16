@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "origin": {
+      "default": "operator",
+      "enum": [
+        "operator",
+        "llm"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "file.stat",
+        "file.sha256"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "path": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Path",
+      "type": "string"
+    },
+    "purpose": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "max_bytes": {
+      "default": 8000000,
+      "maximum": 64000000,
+      "minimum": 1,
+      "title": "Max Bytes",
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "default": 20,
+      "maximum": 60,
+      "minimum": 1,
+      "title": "Timeout Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "operation",
+    "path",
+    "purpose"
+  ],
+  "title": "ScriptSpec",
+  "type": "object"
+}

@@ -1,0 +1,72 @@
+{
+  "kind": "security_advisory_only",
+  "case_ref": "case-demo",
+  "executable": false,
+  "authorized": false,
+  "selected": [
+    {
+      "id": "MAIL-ACCOUNT.e1031bb2c646",
+      "runbook_id": "MAIL-ACCOUNT",
+      "asset_ref": "mailbox-demo",
+      "area": "mail",
+      "title": "Podejrzenie nadużycia uwierzytelnionego konta SMTP",
+      "severity": "critical",
+      "status": "supported_hypothesis",
+      "interpretation": "Skorelowane nadużycie konta jest hipotezą; nie wynika tylko z pola From ani geolokalizacji IP.",
+      "evidence_ids": [
+        "evidence-1",
+        "evidence-2",
+        "evidence-3"
+      ],
+      "missing_facts": [],
+      "blocked_facts": [],
+      "correlation_satisfied": true,
+      "reason": "Warunki procedury spełnione w dostarczonym materiale; przyczyna wymaga kontroli.",
+      "executable": false,
+      "checks": [
+        "Powiąż autorytatywne logi uwierzytelnienia, sesję SMTP i przyjęte wiadomości z tym samym kontem.",
+        "Zlicz unikalne przyjęte wiadomości i ich statusy, nie linie logu ani ponowienia; sprawdź legalną wysyłkę."
+      ],
+      "steps": [
+        "Zachowaj logi i metadane wybranych wiadomości; nie czytaj masowo treści skrzynek.",
+        "Po zatwierdzeniu ogranicz wysyłkę tego konta, wymień sekret i unieważnij właściwe sesje oraz poświadczenia aplikacyjne.",
+        "Sprawdź reguły przekierowań, webmail, urządzenia klienta i granice SASL; nie zakładaj, że reset hasła zamyka każdą sesję."
+      ],
+      "validation": [
+        "Test kontrolnej wiadomości wyłącznie do własnego sinka; sprawdź brak dalszej niezatwierdzonej wysyłki w kilku oknach."
+      ],
+      "rollback": [
+        "Przywróć legalną wysyłkę stopniowo; nie przywracaj starego hasła ani nie zwalniaj całej kolejki."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "postfix",
+        "dovecot",
+        "plesk-mail"
+      ],
+      "source_ids": [
+        "S13",
+        "S14",
+        "S15",
+        "S31"
+      ]
+    }
+  ],
+  "not_selected": [
+    "DB-LOCK.dabd2bc88e5e",
+    "PROC-CHAIN.5e740899577b",
+    "VULN.1f5f909013b0",
+    "WP-INTEGRITY.42208de7f0ac"
+  ],
+  "before_any_change": [
+    "Potwierdź tożsamość celu i świeżość dowodów niezależnie od pliku wejściowego.",
+    "Zachowaj dowody przed zmianą i zaakceptuj zakres, wpływ oraz procedurę odzyskiwania.",
+    "Dla hipotez niepotwierdzonych wykonaj tylko dodatkowe zatwierdzone odczyty."
+  ],
+  "on_unknown_write_result": "needs_recovery: nie ponawiaj i nie cofaj w ciemno; uzgodnij stan i dziennik.",
+  "security_rollback_boundary": "Nie przywracaj przejętych haseł, podejrzanych plików ani niezweryfikowanej kolejki.",
+  "notice": "To nie jest model Plan i nie może zostać przekazany do fixplesk apply."
+}

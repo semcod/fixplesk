@@ -1,0 +1,652 @@
+{
+  "$defs": {
+    "CommandsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "plesk": {
+          "default": "/usr/sbin/plesk",
+          "title": "Plesk",
+          "type": "string"
+        },
+        "wp": {
+          "default": "/usr/local/bin/wp",
+          "title": "Wp",
+          "type": "string"
+        },
+        "systemctl": {
+          "default": "/usr/bin/systemctl",
+          "title": "Systemctl",
+          "type": "string"
+        },
+        "journalctl": {
+          "default": "/usr/bin/journalctl",
+          "title": "Journalctl",
+          "type": "string"
+        },
+        "runuser": {
+          "default": "/usr/sbin/runuser",
+          "title": "Runuser",
+          "type": "string"
+        },
+        "sudo": {
+          "default": "/usr/bin/sudo",
+          "title": "Sudo",
+          "type": "string"
+        },
+        "ssh": {
+          "default": "/usr/bin/ssh",
+          "title": "Ssh",
+          "type": "string"
+        },
+        "apache_service": {
+          "default": "apache2.service",
+          "title": "Apache Service",
+          "type": "string"
+        },
+        "nginx_service": {
+          "default": "nginx.service",
+          "title": "Nginx Service",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 60,
+          "maximum": 1800,
+          "minimum": 1,
+          "title": "Timeout",
+          "type": "integer"
+        },
+        "max_output_bytes": {
+          "default": 2000000,
+          "maximum": 16000000,
+          "minimum": 1024,
+          "title": "Max Output Bytes",
+          "type": "integer"
+        }
+      },
+      "title": "CommandsConfig",
+      "type": "object"
+    },
+    "LLMConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "default": "litellm",
+          "enum": [
+            "litellm",
+            "openrouter",
+            "deepseek"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "api_key_env": {
+          "default": "OPENROUTER_API_KEY",
+          "pattern": "^[A-Z_][A-Z0-9_]{0,127}$",
+          "title": "Api Key Env",
+          "type": "string"
+        },
+        "profile": {
+          "default": "fast",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Profile",
+          "type": "string"
+        },
+        "profiles": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Profiles",
+          "type": "object"
+        },
+        "max_input_chars": {
+          "default": 40000,
+          "maximum": 200000,
+          "minimum": 2000,
+          "title": "Max Input Chars",
+          "type": "integer"
+        },
+        "max_output_tokens": {
+          "default": 2048,
+          "maximum": 65536,
+          "minimum": 128,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        },
+        "max_attempts": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "timeout": {
+          "default": 60,
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Timeout",
+          "type": "integer"
+        },
+        "include_log_samples": {
+          "default": false,
+          "title": "Include Log Samples",
+          "type": "boolean"
+        },
+        "language": {
+          "default": "pl",
+          "enum": [
+            "pl",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "privacy_mode": {
+          "default": "strict",
+          "enum": [
+            "strict",
+            "redacted"
+          ],
+          "title": "Privacy Mode",
+          "type": "string"
+        },
+        "require_zdr": {
+          "default": true,
+          "title": "Require Zdr",
+          "type": "boolean"
+        },
+        "accept_provider_data_policy": {
+          "default": false,
+          "title": "Accept Provider Data Policy",
+          "type": "boolean"
+        },
+        "thinking": {
+          "default": "enabled",
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "title": "Thinking",
+          "type": "string"
+        },
+        "reasoning_effort": {
+          "default": "high",
+          "enum": [
+            "low",
+            "high",
+            "max"
+          ],
+          "title": "Reasoning Effort",
+          "type": "string"
+        },
+        "max_response_bytes": {
+          "default": 1048576,
+          "maximum": 4194304,
+          "minimum": 4096,
+          "title": "Max Response Bytes",
+          "type": "integer"
+        }
+      },
+      "title": "LLMConfig",
+      "type": "object"
+    },
+    "PleskConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "base_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Url"
+        },
+        "api_key_env": {
+          "default": "PLESK_API_KEY",
+          "title": "Api Key Env",
+          "type": "string"
+        },
+        "xml_login_env": {
+          "default": "PLESK_LOGIN",
+          "title": "Xml Login Env",
+          "type": "string"
+        },
+        "xml_password_env": {
+          "default": "PLESK_PASSWORD",
+          "title": "Xml Password Env",
+          "type": "string"
+        },
+        "ca_bundle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ca Bundle"
+        }
+      },
+      "title": "PleskConfig",
+      "type": "object"
+    },
+    "Principal": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "default": "user",
+          "enum": [
+            "admin",
+            "user"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "tenant_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "allowed_domains": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Domains",
+          "type": "array"
+        },
+        "allowed_subscriptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Subscriptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "tenant_id"
+      ],
+      "title": "Principal",
+      "type": "object"
+    },
+    "SSHConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "title": "Host",
+          "type": "string"
+        },
+        "user": {
+          "title": "User",
+          "type": "string"
+        },
+        "port": {
+          "default": 22,
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "identity_file": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identity File"
+        },
+        "known_hosts": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known Hosts"
+        }
+      },
+      "required": [
+        "host",
+        "user"
+      ],
+      "title": "SSHConfig",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "tenant_id": {
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "subscription_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subscription Id"
+        },
+        "domain_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain Id"
+        },
+        "plesk_client_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plesk Client Id"
+        },
+        "dedicated_object_cache": {
+          "default": false,
+          "title": "Dedicated Object Cache",
+          "type": "boolean"
+        },
+        "document_root": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Root"
+        },
+        "unix_user": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unix User"
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "wp_backend": {
+          "default": "wp_cli",
+          "enum": [
+            "wp_cli",
+            "wp_toolkit"
+          ],
+          "title": "Wp Backend",
+          "type": "string"
+        },
+        "log_files": {
+          "items": {
+            "format": "path",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Log Files",
+          "type": "array"
+        },
+        "allowed_roots": {
+          "items": {
+            "format": "path",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Allowed Roots",
+          "type": "array"
+        },
+        "php_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Php Version"
+        },
+        "php_handler": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Php Handler"
+        },
+        "php_fpm_socket": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Php Fpm Socket"
+        },
+        "php_fpm_service": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Php Fpm Service"
+        },
+        "allowed_php_handlers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Php Handlers",
+          "type": "array"
+        },
+        "allow_mutations": {
+          "default": false,
+          "title": "Allow Mutations",
+          "type": "boolean"
+        },
+        "allow_multisite_changes": {
+          "default": false,
+          "title": "Allow Multisite Changes",
+          "type": "boolean"
+        },
+        "agent_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Url"
+        },
+        "agent_user_env": {
+          "default": "FIXPLESK_WP_USER",
+          "title": "Agent User Env",
+          "type": "string"
+        },
+        "agent_password_env": {
+          "default": "FIXPLESK_WP_APPLICATION_PASSWORD",
+          "title": "Agent Password Env",
+          "type": "string"
+        },
+        "probe_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Probe Url"
+        }
+      },
+      "required": [
+        "domain",
+        "tenant_id"
+      ],
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "principal": {
+      "$ref": "#/$defs/Principal"
+    },
+    "targets": {
+      "items": {
+        "$ref": "#/$defs/Target"
+      },
+      "title": "Targets",
+      "type": "array"
+    },
+    "methods": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Methods",
+      "type": "array"
+    },
+    "state_dir": {
+      "format": "path",
+      "title": "State Dir",
+      "type": "string"
+    },
+    "plesk": {
+      "$ref": "#/$defs/PleskConfig"
+    },
+    "commands": {
+      "$ref": "#/$defs/CommandsConfig"
+    },
+    "ssh": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SSHConfig"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "llm": {
+      "$ref": "#/$defs/LLMConfig"
+    },
+    "plugins": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Plugins",
+      "type": "array"
+    },
+    "max_log_bytes": {
+      "default": 500000,
+      "maximum": 2000000,
+      "minimum": 1024,
+      "title": "Max Log Bytes",
+      "type": "integer"
+    },
+    "max_log_lines": {
+      "default": 2000,
+      "maximum": 5000,
+      "minimum": 1,
+      "title": "Max Log Lines",
+      "type": "integer"
+    },
+    "plan_max_age_seconds": {
+      "default": 3600,
+      "maximum": 86400,
+      "minimum": 60,
+      "title": "Plan Max Age Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "principal"
+  ],
+  "title": "Config",
+  "type": "object"
+}

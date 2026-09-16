@@ -1,0 +1,13 @@
+{
+  "http_checks": [
+    {
+      "path": "/",
+      "expected_status": 200,
+      "required_text": "DEMO"
+    }
+  ],
+  "services": [],
+  "max_response_bytes": 128000,
+  "allow_content_drift": false,
+  "collect_log_deltas": true
+}

@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "mode": "offline_triage",
+  "domain": "site.example.test",
+  "tenant_id": "tenant-a",
+  "subscription_id": "sub-a",
+  "evaluated_at": "2026-09-15T18:47:10.405148+00:00",
+  "catalogue_sha256": "88cd467f372403965fb7a91f3b6671a9c8dfef7e7d614beb69a08d46cdae26e6",
+  "input_sha256": "e916966d71038425449120321f8d28f8e7a4f4fcf51cb68b64af87c78e31d416",
+  "llm_used": false,
+  "network_calls": 0,
+  "processes_started": 0,
+  "mutations": 0,
+  "runbooks": [
+    {
+      "id": "document_root",
+      "title": "Docroot, File Manager i brakujący katalog",
+      "patterns": [
+        "DOCROOT_NOT_FOUND",
+        "FS_PATH_MISSING",
+        "WP_NOT_INSTALLED"
+      ],
+      "priority": 98,
+      "summary": "Rozróżnij nieprawidłowe mapowanie, usunięte pliki, brak mountu i odmowę dostępu. Zmiana ścieżki nie odtworzy danych.",
+      "steps": [
+        {
+          "title": "Ustal obiekt",
+          "action": "Powiąż domenę z typem Plesk, kontem, subskrypcją i parent. Zapisz obecny document_root.",
+          "validates": "Pozytywna identyfikacja i poprzednia wartość do rollbacku.",
+          "on_failure": "STOP przy niejednoznacznym obiekcie lub braku dostępu."
+        },
+        {
+          "title": "Sprawdź system plików",
+          "action": "Sprawdź mount, aktualny docroot, realpath, właściciela i ACL. Szukaj tylko w dozwolonej subskrypcji.",
+          "validates": "Rozróżnienie ENOENT, permission denied i brakującego mountu.",
+          "on_failure": "Nie twórz pustego katalogu, który zamaskuje brak mountu."
+        },
+        {
+          "title": "Powiąż instalację",
+          "action": "Porównaj index.php, core, mapę Toolkit i URL. wp-config.php może być katalog wyżej; core w podkatalogu.",
+          "validates": "Jedyny zgodny kandydat, bez ujawniania katalogu nadrzędnego z sekretami.",
+          "on_failure": "Wiele instalacji lub nietypowy layout: ręczny przegląd; nie wybieraj pierwszej."
+        },
+        {
+          "title": "Zabezpiecz punkt powrotu",
+          "action": "Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij timeout i kryterium sukcesu.",
+          "validates": "Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.",
+          "on_failure": "STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji."
+        },
+        {
+          "title": "Zmień jedynie mapowanie",
+          "action": "Po weryfikacji lokalnej pomocy przedstaw site/subdomain --update z -www-root względnym do root subskrypcji. Nie przenoś plików.",
+          "validates": "Docroot wskazuje zatwierdzony katalog; nie restartuj automatycznie FPM.",
+          "on_failure": "Przy timeout nie zakładaj, że zmiana nie zaszła. Odczytaj stan po zakończeniu procesu."
+        },
+        {
+          "title": "Sprawdź rezultat i sąsiadów",
+          "action": "Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące komponent.",
+          "validates": "Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.",
+          "on_failure": "Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry."
+        }
+      ],
+      "never": [
+        "Wybór root wyłącznie po wp-config.php",
+        "Ścieżka innego tenanta lub symlink poza subskrypcję",
+        "Automatyczny restart wszystkich usług",
+        "Ręczna edycja bazy Plesk"
+      ],
+      "docs_refs": [
+        "plesk_docs.site_cli",
+        "plesk_docs.subdomain_cli",
+        "wordpress_docs.hardening",
+        "wordpress_docs.own_directory"
+      ],
+      "hypotheses": [
+        {
+          "id": "mapping_wrong",
+          "title": "Plesk wskazuje nieistniejący katalog, właściwa instalacja istnieje",
+          "requires": {
+            "identity.confirmed": true,
+            "cli.www_root_supported": true,
+            "paths.current_exists": false,
+            "paths.candidate_unique": true,
+            "paths.inside_subscription": true,
+            "paths.wp_layout_confirmed": true,
+            "paths.access_ok": true,
+            "storage.mount_healthy": true
+          },
+          "why": "Dowody odróżniają złe mapowanie od utraty plików i granic uprawnień.",
+          "repair": "Przedstaw pojedynczą zmianę docroot za pomocą docroot-plan; wykonanie pozostaje ręczne w tej wersji.",
+          "rollback": "Odczytaj bieżącą wartość. Jeśli nadal równa planowanej i proces zakończony, przywróć poprzednią wartość tym samym interfejsem. Nie usuwaj plików ani nowych katalogów. Sprawdź zdrowie niezależnie od odtworzenia parametru.",
+          "stop": "Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj dziennik i uzgodnij stan.",
+          "status": "supported_by_supplied_evidence",
+          "trace": [
+            {
+              "key": "identity.confirmed",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            },
+            {
+              "key": "cli.www_root_supported",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            },
+            {
+              "key": "paths.current_exists",
+              "state": "false",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": false,
+              "verdict": "matched"
+            },
+            {
+              "key": "paths.candidate_unique",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            },
+            {
+              "key": "paths.inside_subscription",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            },
+            {
+              "key": "paths.wp_layout_confirmed",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            },
+            {
+              "key": "paths.access_ok",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            },
+            {
+              "key": "storage.mount_healthy",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            }
+          ],
+          "coverage": {
+            "matched": 8,
+            "required": 8,
+            "not_a_probability": true
+          }
+        },
+        {
+          "id": "missing_installation",
+          "title": "Nie znaleziono jednoznacznej instalacji",
+          "requires": {
+            "paths.current_exists": false,
+            "paths.candidate_unique": false,
+            "storage.mount_healthy": true
+          },
+          "why": "Nie ma dowodu, że przestawienie wskaźnika przywróci witrynę.",
+          "repair": "Wyjaśnij usunięcie/migrację/staging; odtworzenie dopiero z właściwej kopii.",
+          "rollback": "Restore może nadpisać nowsze dane: przed nim zrób osobny punkt powrotu i uzgodnij okno.",
+          "stop": "Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj dziennik i uzgodnij stan.",
+          "status": "contradicted",
+          "trace": [
+            {
+              "key": "paths.current_exists",
+              "state": "false",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": false,
+              "verdict": "matched"
+            },
+            {
+              "key": "paths.candidate_unique",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": false,
+              "verdict": "contradicted"
+            },
+            {
+              "key": "storage.mount_healthy",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            }
+          ],
+          "coverage": {
+            "matched": 2,
+            "required": 3,
+            "not_a_probability": true
+          }
+        },
+        {
+          "id": "access_denied",
+          "title": "Katalog istnieje, ale jest niedostępny",
+          "requires": {
+            "paths.current_exists": true,
+            "paths.access_ok": false
+          },
+          "why": "Istnienie i dostęp to różne warunki.",
+          "repair": "Przejdź do runbooka permissions; docroot pozostaw bez zmiany.",
+          "rollback": "Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji i zatwierdzenia.",
+          "stop": "Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj dziennik i uzgodnij stan.",
+          "status": "contradicted",
+          "trace": [
+            {
+              "key": "paths.current_exists",
+              "state": "false",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "contradicted"
+            },
+            {
+              "key": "paths.access_ok",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": false,
+              "verdict": "contradicted"
+            }
+          ],
+          "coverage": {
+            "matched": 0,
+            "required": 2,
+            "not_a_probability": true
+          }
+        },
+        {
+          "id": "mount_missing",
+          "title": "Nie ma właściwego mountu lub jest uszkodzony",
+          "requires": {
+            "storage.mount_healthy": false
+          },
+          "why": "Zmiana docroot mogłaby ukryć problem z wolumenem i zapisywać dane w złym miejscu.",
+          "repair": "Zatrzymaj zmiany aplikacji; napraw warstwę storage zgodnie z procedurą operatora.",
+          "rollback": "Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji i zatwierdzenia.",
+          "stop": "STOP przy błędach I/O; nie wykonuj mkdir/chown jako naprawy.",
+          "status": "contradicted",
+          "trace": [
+            {
+              "key": "storage.mount_healthy",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": false,
+              "verdict": "contradicted"
+            }
+          ],
+          "coverage": {
+            "matched": 0,
+            "required": 1,
+            "not_a_probability": true
+          }
+        }
+      ],
+      "matched_patterns": [
+        "DOCROOT_NOT_FOUND"
+      ],
+      "evidence_ids": [
+        "0ed754ec366cec6e07ac"
+      ],
+      "changes_authorized": false
+    },
+    {
+      "id": "plesk_cli_syntax",
+      "title": "Odrzucona opcja CLI Plesk",
+      "patterns": [
+        "PLESK_CLI_UNKNOWN_OPTION"
+      ],
+      "priority": 95,
+      "summary": "Błąd parsera CLI jest problemem składni/wersji lub wybranego narzędzia, nie dowodem uszkodzenia WordPress.",
+      "steps": [
+        {
+          "title": "Zachowaj błąd",
+          "action": "Odczytaj stderr, exit code, wersję i dokładne argumenty poprzedniego wywołania.",
+          "validates": "Odrzucona opcja i brak pomylenia błędu uprawnień.",
+          "on_failure": "Nie próbuj kolejnych opcji przez zapisy."
+        },
+        {
+          "title": "Ustal tożsamość i możliwości",
+          "action": "Odczytaj site/subdomain --help oraz --info. Rozpoznaj obiekt pozytywnie, bez wnioskowania z nieudanego domain --info.",
+          "validates": "Potwierdzony typ/parent i token -www-root.",
+          "on_failure": "UNKNOWN oznacza procedurę ręczną lub eskalację do administratora."
+        },
+        {
+          "title": "Zbuduj plan dla właściwego interfejsu",
+          "action": "Użyj docroot-plan. Dla subdomain wymagaj nazwy względnej, -domain i ścieżki względnej do subskrypcji.",
+          "validates": "Przedstawiony argv, bez shell i bez --httpdocs/--docroot/--hgroup.",
+          "on_failure": "Brak potwierdzenia składni blokuje propozycję zapisu."
+        },
+        {
+          "title": "Zabezpiecz punkt powrotu",
+          "action": "Zachowaj poprzednią konfigurację, wyniki odczytów, zakres i kopię adekwatną do zmiany. Uzgodnij timeout i kryterium sukcesu.",
+          "validates": "Możliwość odtworzenia, a nie samo istnienie ZIP; obowiązują blokady i zgoda operatora.",
+          "on_failure": "STOP przed zapisem przy braku kopii, zgody lub możliwości weryfikacji."
+        },
+        {
+          "title": "Sprawdź rezultat i sąsiadów",
+          "action": "Powtórz odczyt zmienionego parametru, kontrolę HTTPS i analizę nowych logów. Oceń inne domeny współdzielące komponent.",
+          "validates": "Oczekiwany stan konfiguracji oraz funkcjonalność; kod 0 procesu nie wystarcza.",
+          "on_failure": "Znany błąd: cofaj tylko uzgodniony zakres. Timeout: needs_recovery, bez automatycznego retry."
+        }
+      ],
+      "never": [
+        "Zgadywanie --httpdocs lub --hgroup",
+        "Wnioskowanie typu obiektu wyłącznie z błędu domain --info",
+        "Próbne zapisy w celu wykrycia opcji"
+      ],
+      "docs_refs": [
+        "plesk_docs.site_cli",
+        "plesk_docs.subdomain_cli"
+      ],
+      "hypotheses": [
+        {
+          "id": "unsupported_option",
+          "title": "Użyto nieobsługiwanej opcji",
+          "requires": {
+            "cli.option_rejected": true,
+            "cli.www_root_supported": true,
+            "identity.confirmed": true
+          },
+          "why": "Pozytywna pomoc wskazuje obsługiwany interfejs; nie wymaga LLM.",
+          "repair": "Zastąp błędną składnię planem -www-root dopiero po audycie docroot; nie wykonuj korekty w pętli retry.",
+          "rollback": "Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji i zatwierdzenia.",
+          "stop": "Nie wykonuj kolejnej zmiany przy nieznanym wyniku, konflikcie lub pogorszeniu innego tenanta. Zachowaj dziennik i uzgodnij stan.",
+          "status": "supported_by_supplied_evidence",
+          "trace": [
+            {
+              "key": "cli.option_rejected",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC stderr"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            },
+            {
+              "key": "cli.www_root_supported",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            },
+            {
+              "key": "identity.confirmed",
+              "state": "true",
+              "sources": [
+                "SYNTHETIC evidence"
+              ],
+              "records": 1,
+              "fresh_records": 1,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": true,
+              "verdict": "matched"
+            }
+          ],
+          "coverage": {
+            "matched": 3,
+            "required": 3,
+            "not_a_probability": true
+          }
+        },
+        {
+          "id": "insufficient_access",
+          "title": "To błąd dostępu, nie klasyfikacji domeny",
+          "requires": {
+            "cli.access_ok": false
+          },
+          "why": "Odmowa dostępu nie mówi, czy obiekt jest domeną czy subdomeną.",
+          "repair": "Przekaż uprawnionemu operatorowi zadanie odczytu w wymaganym zakresie.",
+          "rollback": "Nie ma zaplanowanego zapisu; brak rollbacku. Nowa zmiana wymaga własnego preimage, walidacji i zatwierdzenia.",
+          "stop": "Nie eskaluj konta ani nie pomijaj kontroli zakresu.",
+          "status": "needs_evidence",
+          "trace": [
+            {
+              "key": "cli.access_ok",
+              "state": "unknown",
+              "sources": [],
+              "records": 0,
+              "fresh_records": 0,
+              "note": "Deklaracje źródeł są dowodami wejściowymi, nie podpisanym uprawnieniem ani testem wykonanym przez analizator.",
+              "expected": false,
+              "verdict": "missing"
+            }
+          ],
+          "coverage": {
+            "matched": 0,
+            "required": 1,
+            "not_a_probability": true
+          }
+        }
+      ],
+      "matched_patterns": [
+        "PLESK_CLI_UNKNOWN_OPTION"
+      ],
+      "evidence_ids": [
+        "69ae79f336ba88d9f8ff"
+      ],
+      "changes_authorized": false
+    }
+  ],
+  "next_checks": [
+    {
+      "id": "cli.access_ok",
+      "question": "Czy konto ma dostęp do odczytu Plesk?",
+      "collect": "Sprawdź kod wyniku polecenia informacyjnego i zgodność roli. Nie zmieniaj roli automatycznie.",
+      "expected": "Odczyt zaakceptowany; permission denied nie jest not found.",
+      "cost": 1,
+      "warning": "",
+      "state": "unknown",
+      "unblocks_hypotheses": 1,
+      "priority": 95,
+      "performed": false
+    }
+  ],
+  "unmatched_patterns": [],
+  "notice": "Objaw wybiera procedurę, nie zmianę. Brak dowodu to UNKNOWN, nie FALSE. SUPPORTED potwierdza warunki zadeklarowane w pliku, nie prawdę o serwerze. Brak dopasowań nie potwierdza zdrowia. Analizator nie przyznaje uprawnień.",
+  "failure_policy": {
+    "missing_llm": "Kontynuuj lokalne reguły i procedury; nie obniżaj wymagań dowodowych.",
+    "unknown_or_conflicting_evidence": "Zbieraj wskazane odczyty; bez napraw na podstawie przypuszczeń.",
+    "write_timeout": "needs_recovery; bez retry i automatycznego rollbacku przy nieznanym wyniku.",
+    "rollback_conflict": "STOP; nie nadpisuj zmian innego operatora."
+  }
+}

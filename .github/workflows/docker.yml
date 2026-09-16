@@ -1,0 +1,27 @@
+name: isolated-digital-twin
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  synthetic-twin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/test_twin_docker.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-twin-results
+          path: test-results/
+  real-wordpress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/test_wordpress_docker.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wordpress-results
+          path: test-results/

@@ -1,0 +1,301 @@
+[
+  {
+    "synthetic": true,
+    "production_executor_used": false,
+    "state": "succeeded",
+    "proposal_status": "proposal_only",
+    "mutations_before": 0,
+    "network_calls": 0,
+    "processes_started": 0,
+    "trace": [
+      {
+        "before": "draft",
+        "event": "checks_pass",
+        "after": "validated"
+      },
+      {
+        "before": "validated",
+        "event": "approve",
+        "after": "approved"
+      },
+      {
+        "before": "approved",
+        "event": "start_write",
+        "after": "writing"
+      },
+      {
+        "before": "writing",
+        "event": "write_ack",
+        "after": "verifying"
+      },
+      {
+        "before": "verifying",
+        "event": "health_ok",
+        "after": "succeeded"
+      }
+    ],
+    "journal_persistence": "in_memory_only",
+    "application_health_restored": true,
+    "mutations_this_run": 1,
+    "final_docroot": "/var/www/vhosts/example.test/site/httpdocs",
+    "final_revision": 1,
+    "fault": "none"
+  },
+  {
+    "synthetic": true,
+    "production_executor_used": false,
+    "state": "stopped",
+    "proposal_status": "proposal_only",
+    "mutations_before": 0,
+    "network_calls": 0,
+    "processes_started": 0,
+    "trace": [
+      {
+        "before": "draft",
+        "event": "checks_pass",
+        "after": "validated"
+      },
+      {
+        "before": "validated",
+        "event": "approve",
+        "after": "approved"
+      },
+      {
+        "before": "approved",
+        "event": "start_write",
+        "after": "writing"
+      },
+      {
+        "before": "writing",
+        "event": "known_no_effect_failure",
+        "after": "stopped"
+      }
+    ],
+    "journal_persistence": "in_memory_only",
+    "application_health_restored": false,
+    "mutations_this_run": 0,
+    "final_docroot": "/var/www/vhosts/example.test/obsolete/httpdocs",
+    "final_revision": 0,
+    "fault": "before_write"
+  },
+  {
+    "synthetic": true,
+    "production_executor_used": false,
+    "state": "compensated",
+    "proposal_status": "proposal_only",
+    "mutations_before": 0,
+    "network_calls": 0,
+    "processes_started": 0,
+    "trace": [
+      {
+        "before": "draft",
+        "event": "checks_pass",
+        "after": "validated"
+      },
+      {
+        "before": "validated",
+        "event": "approve",
+        "after": "approved"
+      },
+      {
+        "before": "approved",
+        "event": "start_write",
+        "after": "writing"
+      },
+      {
+        "before": "writing",
+        "event": "known_partial_failure",
+        "after": "rolling_back"
+      },
+      {
+        "before": "rolling_back",
+        "event": "preimage_restored",
+        "after": "compensated"
+      }
+    ],
+    "journal_persistence": "in_memory_only",
+    "application_health_restored": false,
+    "mutations_this_run": 2,
+    "final_docroot": "/var/www/vhosts/example.test/obsolete/httpdocs",
+    "final_revision": 2,
+    "fault": "after_write"
+  },
+  {
+    "synthetic": true,
+    "production_executor_used": false,
+    "state": "needs_recovery",
+    "proposal_status": "proposal_only",
+    "mutations_before": 0,
+    "network_calls": 0,
+    "processes_started": 0,
+    "trace": [
+      {
+        "before": "draft",
+        "event": "checks_pass",
+        "after": "validated"
+      },
+      {
+        "before": "validated",
+        "event": "approve",
+        "after": "approved"
+      },
+      {
+        "before": "approved",
+        "event": "start_write",
+        "after": "writing"
+      },
+      {
+        "before": "writing",
+        "event": "timeout",
+        "after": "needs_recovery"
+      }
+    ],
+    "journal_persistence": "in_memory_only",
+    "application_health_restored": false,
+    "mutations_this_run": 1,
+    "final_docroot": "/var/www/vhosts/example.test/site/httpdocs",
+    "final_revision": 1,
+    "fault": "timeout_after_write"
+  },
+  {
+    "synthetic": true,
+    "production_executor_used": false,
+    "state": "compensated",
+    "proposal_status": "proposal_only",
+    "mutations_before": 0,
+    "network_calls": 0,
+    "processes_started": 0,
+    "trace": [
+      {
+        "before": "draft",
+        "event": "checks_pass",
+        "after": "validated"
+      },
+      {
+        "before": "validated",
+        "event": "approve",
+        "after": "approved"
+      },
+      {
+        "before": "approved",
+        "event": "start_write",
+        "after": "writing"
+      },
+      {
+        "before": "writing",
+        "event": "write_ack",
+        "after": "verifying"
+      },
+      {
+        "before": "verifying",
+        "event": "health_failed",
+        "after": "rolling_back"
+      },
+      {
+        "before": "rolling_back",
+        "event": "preimage_restored",
+        "after": "compensated"
+      }
+    ],
+    "journal_persistence": "in_memory_only",
+    "application_health_restored": false,
+    "mutations_this_run": 2,
+    "final_docroot": "/var/www/vhosts/example.test/obsolete/httpdocs",
+    "final_revision": 2,
+    "fault": "unhealthy"
+  },
+  {
+    "synthetic": true,
+    "production_executor_used": false,
+    "state": "rollback_failed",
+    "proposal_status": "proposal_only",
+    "mutations_before": 0,
+    "network_calls": 0,
+    "processes_started": 0,
+    "trace": [
+      {
+        "before": "draft",
+        "event": "checks_pass",
+        "after": "validated"
+      },
+      {
+        "before": "validated",
+        "event": "approve",
+        "after": "approved"
+      },
+      {
+        "before": "approved",
+        "event": "start_write",
+        "after": "writing"
+      },
+      {
+        "before": "writing",
+        "event": "write_ack",
+        "after": "verifying"
+      },
+      {
+        "before": "verifying",
+        "event": "health_failed",
+        "after": "rolling_back"
+      },
+      {
+        "before": "rolling_back",
+        "event": "conflict",
+        "after": "rollback_failed"
+      }
+    ],
+    "journal_persistence": "in_memory_only",
+    "application_health_restored": false,
+    "mutations_this_run": 1,
+    "final_docroot": "/var/www/vhosts/example.test/operator-change/httpdocs",
+    "final_revision": 2,
+    "fault": "foreign_change"
+  },
+  {
+    "synthetic": true,
+    "production_executor_used": false,
+    "state": "rollback_failed",
+    "proposal_status": "proposal_only",
+    "mutations_before": 0,
+    "network_calls": 0,
+    "processes_started": 0,
+    "trace": [
+      {
+        "before": "draft",
+        "event": "checks_pass",
+        "after": "validated"
+      },
+      {
+        "before": "validated",
+        "event": "approve",
+        "after": "approved"
+      },
+      {
+        "before": "approved",
+        "event": "start_write",
+        "after": "writing"
+      },
+      {
+        "before": "writing",
+        "event": "write_ack",
+        "after": "verifying"
+      },
+      {
+        "before": "verifying",
+        "event": "health_failed",
+        "after": "rolling_back"
+      },
+      {
+        "before": "rolling_back",
+        "event": "known_failure",
+        "after": "rollback_failed"
+      }
+    ],
+    "journal_persistence": "in_memory_only",
+    "application_health_restored": false,
+    "mutations_this_run": 1,
+    "final_docroot": "/var/www/vhosts/example.test/site/httpdocs",
+    "final_revision": 1,
+    "fault": "rollback_failure"
+  }
+]

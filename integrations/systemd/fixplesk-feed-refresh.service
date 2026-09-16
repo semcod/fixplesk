@@ -1,0 +1,24 @@
+# EXAMPLE ONLY. Review paths, create the dedicated account and test before enabling.
+[Unit]
+Description=fixplesk approved threat-data refresh only (no repair)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=fixplesk-feed
+Group=fixplesk-feed
+StateDirectory=fixplesk-feeds
+StateDirectoryMode=0700
+UMask=0077
+# Adjust this venv path. No Wordfence key or personal data is needed for these two feeds.
+ExecStart=/opt/fixplesk-venv/bin/fixplesk guard feeds sync --source cisa-kev --cache /var/lib/fixplesk-feeds --allow-network
+ExecStart=/opt/fixplesk-venv/bin/fixplesk guard feeds sync --source epss --cache /var/lib/fixplesk-feeds --allow-network
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+TimeoutStartSec=240

@@ -1,0 +1,292 @@
+{
+  "kind": "security_analysis",
+  "schema_version": 1,
+  "case_ref": "case-demo",
+  "evaluated_at": "2026-09-15T19:47:43.414291+00:00",
+  "synthetic": true,
+  "offline": true,
+  "llm_used": false,
+  "executed": false,
+  "notice": "Analiza dostarczonych obserwacji, nie skan serwera ani dowód włamania. Walidacja schematu nie uwierzytelnia źródła. Brak dopasowań nie oznacza bezpieczeństwa. Nie wykonano komend, zapytań SQL, połączeń ani zmian.",
+  "findings": [
+    {
+      "id": "DB-LOCK.dabd2bc88e5e",
+      "runbook_id": "DB-LOCK",
+      "asset_ref": "database-demo",
+      "area": "database",
+      "title": "Blokady i wolne zapytania",
+      "severity": "high",
+      "status": "supported_hypothesis",
+      "interpretation": "Lock wait jest objawem; należy zidentyfikować blokującą transakcję i operację aplikacji.",
+      "evidence_ids": [
+        "evidence-4"
+      ],
+      "missing_facts": [],
+      "blocked_facts": [],
+      "correlation_satisfied": true,
+      "reason": "Warunki procedury spełnione w dostarczonym materiale; przyczyna wymaga kontroli.",
+      "executable": false,
+      "checks": [
+        "Sprawdź silnik oraz dostępność data_lock_waits/odpowiedniego widoku MariaDB w tej wersji.",
+        "Zachowaj relację waiting → blocking, czas transakcji i fingerprint zapytania; treść SQL pozostaw prywatnie."
+      ],
+      "steps": [
+        "Przeanalizuj lokalnie ograniczoną kopię slow log przez pt-query-digest.",
+        "Sprawdź źródło zapytania, indeks i granice transakcji na stagingu; anulowanie zapytania wymaga osobnej decyzji."
+      ],
+      "validation": [
+        "Powtórz identyczny scenariusz; porównaj liczbę oczekiwań, czasy i poprawność danych."
+      ],
+      "rollback": [
+        "Cofnięcie wdrożenia jest osobne od rollbacku transakcji. DDL może nie być odwracalne przez ROLLBACK."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "mysql",
+        "mariadb",
+        "percona"
+      ],
+      "source_ids": [
+        "S09",
+        "S12",
+        "S28"
+      ]
+    },
+    {
+      "id": "MAIL-ACCOUNT.e1031bb2c646",
+      "runbook_id": "MAIL-ACCOUNT",
+      "asset_ref": "mailbox-demo",
+      "area": "mail",
+      "title": "Podejrzenie nadużycia uwierzytelnionego konta SMTP",
+      "severity": "critical",
+      "status": "supported_hypothesis",
+      "interpretation": "Skorelowane nadużycie konta jest hipotezą; nie wynika tylko z pola From ani geolokalizacji IP.",
+      "evidence_ids": [
+        "evidence-1",
+        "evidence-2",
+        "evidence-3"
+      ],
+      "missing_facts": [],
+      "blocked_facts": [],
+      "correlation_satisfied": true,
+      "reason": "Warunki procedury spełnione w dostarczonym materiale; przyczyna wymaga kontroli.",
+      "executable": false,
+      "checks": [
+        "Powiąż autorytatywne logi uwierzytelnienia, sesję SMTP i przyjęte wiadomości z tym samym kontem.",
+        "Zlicz unikalne przyjęte wiadomości i ich statusy, nie linie logu ani ponowienia; sprawdź legalną wysyłkę."
+      ],
+      "steps": [
+        "Zachowaj logi i metadane wybranych wiadomości; nie czytaj masowo treści skrzynek.",
+        "Po zatwierdzeniu ogranicz wysyłkę tego konta, wymień sekret i unieważnij właściwe sesje oraz poświadczenia aplikacyjne.",
+        "Sprawdź reguły przekierowań, webmail, urządzenia klienta i granice SASL; nie zakładaj, że reset hasła zamyka każdą sesję."
+      ],
+      "validation": [
+        "Test kontrolnej wiadomości wyłącznie do własnego sinka; sprawdź brak dalszej niezatwierdzonej wysyłki w kilku oknach."
+      ],
+      "rollback": [
+        "Przywróć legalną wysyłkę stopniowo; nie przywracaj starego hasła ani nie zwalniaj całej kolejki."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "postfix",
+        "dovecot",
+        "plesk-mail"
+      ],
+      "source_ids": [
+        "S13",
+        "S14",
+        "S15",
+        "S31"
+      ]
+    },
+    {
+      "id": "PROC-CHAIN.5e740899577b",
+      "runbook_id": "PROC-CHAIN",
+      "asset_ref": "process-demo",
+      "area": "process",
+      "title": "Podejrzany łańcuch procesu WWW i połączenia wychodzącego",
+      "severity": "critical",
+      "status": "supported_hypothesis",
+      "interpretation": "Shell uruchomiony przez WWW i niezatwierdzone połączenie wymagają wyjaśnienia; nie stanowią samodzielnej atrybucji ataku.",
+      "evidence_ids": [
+        "evidence-5",
+        "evidence-6"
+      ],
+      "missing_facts": [],
+      "blocked_facts": [],
+      "correlation_satisfied": true,
+      "reason": "Warunki procedury spełnione w dostarczonym materiale; przyczyna wymaga kontroli.",
+      "executable": false,
+      "checks": [
+        "Potwierdź boot ID, PID z czasem startu, rodzica, UID, cgroup i tożsamość pliku; wyklucz zadanie wdrożeniowe."
+      ],
+      "steps": [
+        "Zabezpiecz metadane i dostępne logi przed zatrzymaniem; odizoluj zakres tylko po zatwierdzeniu.",
+        "Sprawdź reguły trwałości i źródło uruchomienia na kopii; nie uruchamiaj podejrzanego pliku."
+      ],
+      "validation": [
+        "Obserwuj brak ponownego procesu i połączeń oraz prawidłowe działanie witryny."
+      ],
+      "rollback": [
+        "Nie wznawiaj złośliwego procesu; przywróć usługę z zaufanego artefaktu. Przy utracie zaufania do hosta eskaluj."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "osquery",
+        "falco",
+        "wazuh"
+      ],
+      "source_ids": [
+        "S16",
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "id": "VULN.1f5f909013b0",
+      "runbook_id": "VULN",
+      "asset_ref": "site-demo",
+      "component_ref": "plugin-demo",
+      "area": "vulnerability",
+      "title": "Ocena podatności składnika (nie dowód wykorzystania)",
+      "advisory_id": "DEMO-ADVISORY-NOT-A-CVE",
+      "component_name": "synthetic-plugin",
+      "installed_version": "1.2.0",
+      "status": "reported_affected",
+      "severity": "high",
+      "reasons": [],
+      "evidence_ids": [
+        "vulnerability-demo"
+      ],
+      "executable": false,
+      "priority": "review",
+      "kev_reported": false,
+      "epss_current_max": null,
+      "fixed_versions_reported": [
+        "1.2.1"
+      ],
+      "checks": [
+        "Potwierdź dokładny pakiet, pochodzenie, wersję i runtime; nie wnioskuj tylko z bannera.",
+        "Sprawdź advisory producenta, backport, warunki podatności, status VEX i świeżość feedu."
+      ],
+      "steps": [
+        "Wybierz zgodną poprawioną wersję i przetestuj na kopii; nie aktualizuj wszystkich pakietów.",
+        "Dla aktywnego incydentu najpierw zachowaj dowody i ogranicz skutki w zatwierdzonym zakresie."
+      ],
+      "validation": [
+        "Ponownie zeskanuj zweryfikowany składnik; potwierdź runtime i odtwórz scenariusz użytkownika."
+      ],
+      "rollback": [
+        "Przygotuj sprawdzone odtworzenie; rollback wersji może przywrócić lukę i wymaga oceny ryzyka."
+      ],
+      "stop_conditions": [
+        "Konflikt źródeł, nieznana wersja, brak backupu lub przekroczenie tenant scope: STOP."
+      ],
+      "tools": [
+        "grype",
+        "trivy",
+        "wp-toolkit"
+      ],
+      "source_ids": [
+        "S03",
+        "S05",
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "WP-INTEGRITY.42208de7f0ac",
+      "runbook_id": "WP-INTEGRITY",
+      "asset_ref": "site-demo",
+      "area": "wordpress",
+      "title": "Różnice integralności WordPressa",
+      "severity": "high",
+      "status": "supported_hypothesis",
+      "interpretation": "Niezgodność checksums nie jest jednoznaczna z malware; brak wzorca nie oznacza zmiany.",
+      "evidence_ids": [
+        "evidence-7"
+      ],
+      "missing_facts": [],
+      "blocked_facts": [],
+      "correlation_satisfied": true,
+      "reason": "Warunki procedury spełnione w dostarczonym materiale; przyczyna wymaga kontroli.",
+      "executable": false,
+      "checks": [
+        "Ustal dokładną wersję i locale, pochodzenie instalacji oraz historię zmian.",
+        "Nie bootstrapuj podejrzanego PHP jako root; analizuj kopię i znane wzorce."
+      ],
+      "steps": [
+        "Zachowaj zmienione pliki i metadane; porównaj z zaufanym wydaniem.",
+        "Po potwierdzeniu odtwórz wskazane czyste pliki i usuń wektor wejścia, nie tylko symptom."
+      ],
+      "validation": [
+        "Powtórz porównanie i test aplikacji; sprawdź, czy pliki nie zmieniają się ponownie."
+      ],
+      "rollback": [
+        "Nie przywracaj podejrzanych plików. Zachowaj je jako dowody poza docroot."
+      ],
+      "stop_conditions": [
+        "Brak zgody na wskazany zasób, konflikt dowodów lub zmiana poza tenantem: STOP.",
+        "Timeout po zapisie: ustal rzeczywisty stan; nie ponawiaj operacji w ciemno."
+      ],
+      "tools": [
+        "wp-checksums",
+        "yara-x",
+        "clamav"
+      ],
+      "source_ids": [
+        "S23",
+        "S20",
+        "S21"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "type": "coverage_gap",
+      "area": "database",
+      "status": "partial"
+    },
+    {
+      "type": "coverage_gap",
+      "area": "mail",
+      "status": "partial"
+    },
+    {
+      "type": "coverage_gap",
+      "area": "process",
+      "status": "partial"
+    },
+    {
+      "type": "coverage_gap",
+      "area": "wordpress",
+      "status": "partial"
+    },
+    {
+      "type": "coverage_gap",
+      "area": "host",
+      "status": "not_declared"
+    },
+    {
+      "type": "coverage_gap",
+      "area": "vulnerability",
+      "status": "partial"
+    }
+  ],
+  "policy": {
+    "observation_ttl_seconds": 3600,
+    "inventory_ttl_seconds": 86400,
+    "feed_ttl_seconds": 86400
+  },
+  "source_authenticity_verified": false,
+  "clean_server_claim": false
+}

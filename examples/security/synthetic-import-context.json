@@ -1,0 +1,9 @@
+{
+  "case_ref": "synthetic-case",
+  "host_ref": "host-demo",
+  "tenant_ref": "tenant-demo",
+  "asset_ref": "site-demo",
+  "asset_kind": "website",
+  "scanned_at": "2026-09-15T19:47:43.420699Z",
+  "feed_updated_at": null
+}

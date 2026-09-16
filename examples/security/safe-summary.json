@@ -1,0 +1,22 @@
+{
+  "kind": "security_aggregate_only",
+  "sent": false,
+  "area_counts": {
+    "database": 1,
+    "mail": 1,
+    "process": 1,
+    "wordpress": 1,
+    "host": 0,
+    "vulnerability": 1
+  },
+  "status_counts": {
+    "supported_hypothesis": 4,
+    "needs_evidence": 0,
+    "conflict": 0,
+    "needs_verification": 0,
+    "reported_affected": 1,
+    "reported_not_affected": 0
+  },
+  "gap_count": 6,
+  "notice": "Eksport minimalny; nawet statystyki mogą ujawniać charakter incydentu. Brak wysyłki do LLM."
+}

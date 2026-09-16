@@ -1,0 +1,47 @@
+# LAB ONLY: fixed synthetic credentials, no host ports or production mounts.
+name: fixplesk-wordpress-lab
+services:
+  database:
+    image: ${MARIADB_IMAGE:-mariadb:11.4}
+    environment:
+      MARIADB_DATABASE: wordpress_lab
+      MARIADB_USER: wordpress_lab
+      MARIADB_PASSWORD: LAB_ONLY_DATABASE_PASSWORD
+      MARIADB_ROOT_PASSWORD: LAB_ONLY_ROOT_PASSWORD
+    volumes: ["database:/var/lib/mysql"]
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  wordpress:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.wordpress
+      args:
+        WORDPRESS_IMAGE: ${WORDPRESS_IMAGE:-wordpress:php8.3-apache}
+        WP_CLI_IMAGE: ${WP_CLI_IMAGE:-wordpress:cli-php8.3}
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_NAME: wordpress_lab
+      WORDPRESS_DB_USER: wordpress_lab
+      WORDPRESS_DB_PASSWORD: LAB_ONLY_DATABASE_PASSWORD
+    volumes: ["wordpress:/var/www/html"]
+    networks:
+      lab:
+        aliases: [wordpress.test]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/wp-admin/install.php"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+networks:
+  lab:
+    internal: true
+volumes:
+  database: {}
+  wordpress: {}

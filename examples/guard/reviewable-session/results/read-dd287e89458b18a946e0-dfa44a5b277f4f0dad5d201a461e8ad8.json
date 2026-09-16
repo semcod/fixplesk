@@ -1,0 +1,19 @@
+{
+  "script_id": "read-dd287e89458b18a946e0",
+  "sha256": "dd287e89458b18a946e0be2c6fb6594c7f7394b523c842992717f2da2400f574",
+  "finished_at": "2026-09-15T20:41:52.599414+00:00",
+  "status": "completed",
+  "returncode": 0,
+  "output": {
+    "operation": "file.sha256",
+    "size": 58,
+    "mode": "0o666",
+    "inode": 1313617,
+    "device": 28,
+    "uid": 0,
+    "gid": 1001,
+    "sha256": "ee86d92c6540200cb2f48494a872282498790b9338c976c24337c9eca92e1e62"
+  },
+  "mutation": false,
+  "run_id": "dfa44a5b277f4f0dad5d201a461e8ad8"
+}

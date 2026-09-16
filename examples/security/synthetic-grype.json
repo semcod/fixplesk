@@ -1,0 +1,27 @@
+{
+  "descriptor": {
+    "name": "grype",
+    "version": "0.0.0-demo"
+  },
+  "matches": [
+    {
+      "artifact": {
+        "id": "demo-artifact",
+        "name": "demo-package",
+        "version": "1.0.0",
+        "type": "deb"
+      },
+      "vulnerability": {
+        "id": "DEMO-NOT-A-CVE",
+        "severity": "High",
+        "namespace": "synthetic-only",
+        "fix": {
+          "state": "fixed",
+          "versions": [
+            "1.0.1"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_ref": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Case Ref",
+      "type": "string"
+    },
+    "host_ref": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Host Ref",
+      "type": "string"
+    },
+    "tenant_ref": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Tenant Ref",
+      "type": "string"
+    },
+    "asset_ref": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Asset Ref",
+      "type": "string"
+    },
+    "asset_kind": {
+      "enum": [
+        "website",
+        "host"
+      ],
+      "title": "Asset Kind",
+      "type": "string"
+    },
+    "scanned_at": {
+      "format": "date-time",
+      "title": "Scanned At",
+      "type": "string"
+    },
+    "feed_updated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Feed Updated At"
+    }
+  },
+  "required": [
+    "case_ref",
+    "host_ref",
+    "tenant_ref",
+    "asset_ref",
+    "asset_kind",
+    "scanned_at"
+  ],
+  "title": "ImportContext",
+  "type": "object"
+}

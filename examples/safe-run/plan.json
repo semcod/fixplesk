@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "domain": "alpha.test",
+  "tenant_id": "tenant-alpha",
+  "subscription_id": "sub-alpha",
+  "created_at": "2026-09-15T15:18:14.702370Z",
+  "origin": "manual",
+  "inventory_digest": "ec119470c8b7763e082217c8584c3e0a99e4bcd2d04dfe6135b92b7053aab25a",
+  "failure_policy": "rollback_verified",
+  "findings": [
+    {
+      "rule_id": "synthetic_controlled_plugin_outage",
+      "title": "Kontrolowana awaria fixture",
+      "severity": "error",
+      "description": "Wyłącznie scenariusz laboratoryjny; nie diagnoza prawdziwej domeny.",
+      "event_ids": [
+        "SYNTHETIC_HTTP_503"
+      ],
+      "docs_refs": [],
+      "steps": [
+        {
+          "call_tool": "wp_cli.plugin_deactivate",
+          "args": {
+            "plugin": "bad-plugin"
+          },
+          "verify": null,
+          "suggest": null,
+          "rationale": "SCENARIUSZ SYNTETYCZNY: kontrolowana wtyczka bad-plugin wywołuje HTTP 503. Izoluję tylko ją, zamiast wyłączać wszystkie wtyczki albo restartować współdzielony serwer. To hipoteza wymagająca osobnej walidacji na realnej instalacji.",
+          "preconditions": [
+            {
+              "call_tool": "wp_cli.plugin_info",
+              "args": {
+                "plugin": "bad-plugin"
+              },
+              "expected_returncode": 0,
+              "stdout_equals": null,
+              "json_contains": {
+                "name": "bad-plugin",
+                "version": "1.0.0",
+                "status": "active"
+              }
+            }
+          ],
+          "postconditions": [
+            {
+              "call_tool": "checks.http_status",
+              "args": {
+                "expected": 200
+              },
+              "expected_returncode": 0,
+              "stdout_equals": null,
+              "json_contains": null
+            }
+          ],
+          "manual_recovery": ""
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call_tool": "wp_cli.plugin_deactivate",
+      "args": {
+        "plugin": "bad-plugin"
+      },
+      "verify": null,
+      "suggest": null,
+      "rationale": "SCENARIUSZ SYNTETYCZNY: kontrolowana wtyczka bad-plugin wywołuje HTTP 503. Izoluję tylko ją, zamiast wyłączać wszystkie wtyczki albo restartować współdzielony serwer. To hipoteza wymagająca osobnej walidacji na realnej instalacji.",
+      "preconditions": [
+        {
+          "call_tool": "wp_cli.plugin_info",
+          "args": {
+            "plugin": "bad-plugin"
+          },
+          "expected_returncode": 0,
+          "stdout_equals": null,
+          "json_contains": {
+            "name": "bad-plugin",
+            "version": "1.0.0",
+            "status": "active"
+          }
+        }
+      ],
+      "postconditions": [
+        {
+          "call_tool": "checks.http_status",
+          "args": {
+            "expected": 200
+          },
+          "expected_returncode": 0,
+          "stdout_equals": null,
+          "json_contains": null
+        }
+      ],
+      "manual_recovery": ""
+    }
+  ],
+  "warnings": [
+    "SYNTHETIC. This file was not executed. Regenerate after expiry."
+  ]
+}

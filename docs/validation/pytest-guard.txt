@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0
+rootdir: /mnt/data/work05/fixplesk
+configfile: pyproject.toml
+plugins: cov-7.0.0
+collected 118 items
+
+tests/assurance/test_cli_wpdata.py ...............                       [ 12%]
+tests/assurance/test_feeds_breaches.py ................................. [ 40%]
+........                                                                 [ 47%]
+tests/assurance/test_files.py ......................                     [ 66%]
+tests/assurance/test_runtime_permissions.py ............................ [ 89%]
+............                                                             [100%]
+
+=============================== warnings summary ===============================
+tests/assurance/test_runtime_permissions.py::test_real_sigkill_keeps_durable_scope_quarantine[False]
+tests/assurance/test_runtime_permissions.py::test_real_sigkill_keeps_durable_scope_quarantine[True]
+  /mnt/data/work05/fixplesk/tests/assurance/test_runtime_permissions.py:282: DeprecationWarning: This process (pid=3857) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    child = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /mnt/data/work05/fixplesk/docs/validation/junit-guard.xml -
+======================= 118 passed, 2 warnings in 11.84s =======================
