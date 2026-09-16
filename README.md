@@ -17,10 +17,28 @@ ograniczone odpowiedzi, brak zapisu reasoning_content. Dane nadal przechodzą st
 Zgoda na bezpośrednie API **nie jest gwarancją ZDR**. Domyślnie nie przełączamy
 istniejących konfiguracji; szczegółowe warunki są w `docs/DEEPSEEK.md`.
 
+## Nowe: bezpośrednie Z.ai API (backend `zai`)
+
+`backend="zai"`, własny `ZAI_API_KEY`, stały endpoint `https://api.z.ai/api/paas/v4`,
+bez SDK i bez pośrednictwa OpenRouter. Modele potwierdzone żywą listą `/models`
+(2026-09-16): `glm-5.3`, `glm-5.3-flash` (profile `accurate`/`fast`) oraz starsze
+GLM-5.x. Te same jawne zgody co DeepSeek (`require_zdr=false`,
+`accept_provider_data_policy=true`); szczegóły w `docs/ZAI.md`,
+konfiguracja w `examples/zai/`.
+
 ```bash
 fixplesk --config config.toml llm-info
 fixplesk --config config.toml llm-preview --snapshot snapshot.json --output payload.json
 ```
+
+### Domyślne modele per provider i kolejność według dostępności
+
+Skrypty (`scripts/demo_llm_twin.py`, `scripts/benchmark_llm.py`) czytają z `.env`:
+`LLM_PROVIDER_ORDER` (kolejność providerów wg dostępności klucza), `LLM_MODEL_DEEPSEEK`/`_ALT`,
+`LLM_MODEL_ZAI`/`_ALT`, `LLM_MODEL_OPENROUTER`/`_ALT`. Przy porażce modelu skrypt jawnie
+przechodzi na alternatywę **tego samego** providera, potem do następnego w kolejności;
+każdy hop jest logowany. Rdzeń silnika fixplesk nadal nie robi cichego fallbacku.
+`LLM_MODEL` pozostaje pojedynczym domyślnym modelem narzędzia `costs`.
 
 Konfiguracja: `examples/deepseek/llm-section.toml`; pełne demo:
 `examples/deepseek/config.toml`. Poprzednie artefakty: `history/0.5.0/dist/`.
@@ -36,6 +54,7 @@ offline i kończy się podglądem kontraktu dostawcy (`llm-preview`).
 
 ```bash
 DEEPSEEK_API_KEY=sk-... bash scripts/demo_twin.sh        # deepseek-flash (V4.1 Flash, direct)
+ZAI_API_KEY=... bash scripts/demo_twin.sh                 # glm-5.3 (Z.ai direct)
 OPENROUTER_API_KEY=sk-or-... bash scripts/demo_twin.sh    # openrouter/z-ai/glm-5.3 (ZDR)
 bash scripts/demo_twin.sh                                 # offline + preview, bez kluczy
 ```

@@ -154,9 +154,12 @@ class CommandsConfig(Model):
 # Audited model identifiers on 2026-09-16; aliases are not immutable weight pins.
 DEEPSEEK_MODELS = ("deepseek-flash", "deepseek-v4-pro", "deepseek-v4-flash")
 
+# Model identifiers confirmed against the live Z.ai models endpoint on 2026-09-16.
+ZAI_MODELS = ("glm-5.3", "glm-5.3-flash", "glm-5.2", "glm-5.1", "glm-5", "glm-5-turbo")
+
 
 class LLMConfig(Model):
-    backend: Literal["litellm", "openrouter", "deepseek"] = "litellm"
+    backend: Literal["litellm", "openrouter", "deepseek", "zai"] = "litellm"
     api_key_env: str = Field(default="OPENROUTER_API_KEY", pattern=r"^[A-Z_][A-Z0-9_]{0,127}$")
     profile: str = Field(default="fast", min_length=1, max_length=64)
     profiles: dict[str, list[str]] = Field(default_factory=lambda: {"fast": [], "accurate": []})
@@ -182,7 +185,14 @@ class LLMConfig(Model):
             # Only the omitted values get defaults. Never silently change consent.
             value.setdefault("api_key_env", "DEEPSEEK_API_KEY")
             value.setdefault("profiles", {"fast": ["deepseek-flash"], "accurate": ["deepseek-v4-pro"]})
-            value.setdefault("max_output_tokens", 16_384)
+            value.setdefault("max_output_tokens", 16384)
+            value.setdefault("timeout", 180)
+            value.setdefault("max_attempts", 1)
+        if isinstance(value, dict) and value.get("backend") == "zai":
+            value = dict(value)
+            value.setdefault("api_key_env", "ZAI_API_KEY")
+            value.setdefault("profiles", {"fast": ["glm-5.3-flash"], "accurate": ["glm-5.3"]})
+            value.setdefault("max_output_tokens", 16384)
             value.setdefault("timeout", 180)
             value.setdefault("max_attempts", 1)
         return value
@@ -191,22 +201,25 @@ class LLMConfig(Model):
     def provider_contract(self) -> LLMConfig:
         if len(self.profiles) > 32 or any(len(v) > 16 for v in self.profiles.values()):
             raise ValueError("Zbyt wiele profili/modeli LLM")
-        if self.backend == "deepseek":
+        if self.backend in {"deepseek", "zai"}:
+            provider = "DeepSeek" if self.backend == "deepseek" else "Z.ai"
             if self.require_zdr or not self.accept_provider_data_policy:
-                raise ValueError("DeepSeek direct nie wymusza ZDR. Wymaga świadomego require_zdr=false "
+                raise ValueError(f"{provider} direct nie wymusza ZDR. Wymaga świadomego require_zdr=false "
                                  "i accept_provider_data_policy=true; inaczej zachowaj OpenRouter ZDR/offline.")
             if self.privacy_mode != "strict" or self.include_log_samples:
-                raise ValueError("DeepSeek direct wymaga privacy_mode='strict' i include_log_samples=false")
-            if self.api_key_env == "OPENROUTER_API_KEY":
-                raise ValueError("Nie wysyłaj klucza OpenRouter do DeepSeek; użyj DEEPSEEK_API_KEY")
-            if any(m not in DEEPSEEK_MODELS for models in self.profiles.values() for m in models):
-                raise ValueError("Nieobsługiwany model DeepSeek; wybierz deepseek-flash lub deepseek-v4-pro. "
+                raise ValueError(f"{provider} direct wymaga privacy_mode='strict' i include_log_samples=false")
+            expected_key = "DEEPSEEK_API_KEY" if self.backend == "deepseek" else "ZAI_API_KEY"
+            if self.api_key_env in {"OPENROUTER_API_KEY", "ZAI_API_KEY", "DEEPSEEK_API_KEY"} and self.api_key_env != expected_key:
+                raise ValueError(f"Klucz innego dostawcy nie pasuje do backendu {self.backend}")
+            allowed = DEEPSEEK_MODELS if self.backend == "deepseek" else ZAI_MODELS
+            if any(m not in allowed for models in self.profiles.values() for m in models):
+                raise ValueError("Nieobsługiwany model direct; sprawdź listę modeli tego backendu. "
                                  "deepseek-v4-flash to starszy alias, nie pin wersji.")
         else:
             if not self.require_zdr or self.accept_provider_data_policy:
                 raise ValueError("Backend OpenRouter/LiteLLM wymaga require_zdr=true; nie zmienia polityki retencji")
-            if self.api_key_env == "DEEPSEEK_API_KEY":
-                raise ValueError("Klucz DeepSeek wymaga backend='deepseek', nie OpenRouter")
+            if self.api_key_env in {"DEEPSEEK_API_KEY", "ZAI_API_KEY"}:
+                raise ValueError("Klucz direct wymaga dedykowanego backendu, nie OpenRouter")
             if self.max_output_tokens > 8192 or self.timeout > 180:
                 raise ValueError("Dla istniejących backendów limit wynosi 8192 tokeny i 180 sekund")
         return self

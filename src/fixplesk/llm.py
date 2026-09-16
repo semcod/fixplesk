@@ -8,7 +8,7 @@ from typing import Any, Callable
 from pydantic import Field, ValidationError
 
 from .config import LLMConfig
-from . import deepseek
+from . import deepseek, zai
 from .dsl import load_rules
 from .errors import AuthorizationError, CapabilityError, RuleError, TransportError
 from .models import Finding, Model, RuleSet, Snapshot
@@ -42,6 +42,8 @@ class LLMEngine:
     def _completion(self, *, model: str, messages: list[dict[str, str]]) -> dict[str, Any]:
         if self.config.backend == "deepseek":
             return deepseek.complete(self.config, model=model, messages=messages)
+        if self.config.backend == "zai":
+            return zai.complete(self.config, model=model, messages=messages)
         key = os.getenv(self.config.api_key_env)
         if not key:
             raise CapabilityError(f"Brak {self.config.api_key_env}; ustaw klucz tylko w środowisku")
@@ -110,8 +112,8 @@ class LLMEngine:
                 choice = response["choices"][0]
                 if choice.get("finish_reason") == "length":
                     raise RuleError("LLM przekroczył limit odpowiedzi")
-                if self.config.backend == "deepseek" and choice.get("finish_reason") != "stop":
-                    raise RuleError("DeepSeek nie zakończył poprawnie odpowiedzi; częściowa porada odrzucona")
+                if self.config.backend in {"deepseek", "zai"} and choice.get("finish_reason") != "stop":
+                    raise RuleError("Dostawca direct nie zakończył poprawnie odpowiedzi; częściowa porada odrzucona")
                 message = choice["message"]
                 if message.get("refusal"):
                     raise RuleError("Dostawca odmówił odpowiedzi")
@@ -141,42 +143,48 @@ class LLMEngine:
                         "system_chars": len(instruction), "usage": usage,
                         "cost_usd": float(cost) if isinstance(cost, (float, int)) else None,
                         "privacy": privacy_report, "provider_policy": provider_info(self.config),
-                        "returned_model": response.get("model") if self.config.backend == "deepseek" else None,
+                        "returned_model": response.get("model") if self.config.backend in {"deepseek", "zai"} else None,
                         "advice": redact(advice.model_dump(mode="json")),
                         "warnings": ["Brak ceny oznacza nieznany koszt, nie koszt zerowy. Nieudane próby też mogą być płatne.",
                                      "Propozycje LLM nie zostały dodane do aktywnych reguł ani wykonane."]
                                     + provider_info(self.config)["warnings"] + errors}
             except Exception as exc:
                 # Do not send SDK errors (may include credentials/logs) to the next model.
-                label = f"{type(exc).__name__}/HTTP_{exc.status_code}/{exc.code}" if isinstance(exc, deepseek.DeepSeekAPIError) else type(exc).__name__
+                label = (f"{type(exc).__name__}/HTTP_{exc.status_code}/{exc.code}"
+                         if isinstance(exc, (deepseek.DeepSeekAPIError, zai.ZAIAPIError)) else type(exc).__name__)
                 errors.append(f"{model}: {label}")
                 # Failed network calls may already have consumed tokens. Do not
                 # silently change model/provider on HTTP, timeout or missing keys.
-                if self.config.backend == "deepseek" and isinstance(exc, (TransportError, CapabilityError)):
+                if self.config.backend in {"deepseek", "zai"} and isinstance(exc, (TransportError, CapabilityError)):
                     break
         raise TransportError("Żaden model nie zwrócił poprawnej odpowiedzi: " + "; ".join(errors))
 
 
 def provider_info(config: LLMConfig) -> dict[str, Any]:
     """Static non-secret metadata. No model check, credentials or HTTP request."""
-    is_deepseek = config.backend == "deepseek"
+    direct = {"deepseek": "deepseek", "zai": "zai"}.get(config.backend)
     models = list(dict.fromkeys(config.profiles.get(config.profile, [])))
     warnings = []
-    if is_deepseek:
+    if direct == "deepseek":
         warnings.append("DeepSeek direct: fixplesk nie wymusza ZDR ani nie poświadcza retencji dostawcy. "
                         "Zgoda na jego politykę nie oznacza anonimizacji nieodwracalnej.")
         if "deepseek-v4-flash" in models:
             warnings.append("deepseek-v4-flash jest starszym aliasem kierowanym według dokumentacji do V4.1 Flash; nie jest pinem V4.")
-    return {"provider": "deepseek" if is_deepseek else "openrouter", "backend": config.backend,
-            "endpoint": deepseek.ENDPOINT if is_deepseek else "https://openrouter.ai/api/v1/chat/completions",
+    if direct == "zai":
+        warnings.append("Z.ai direct: fixplesk nie wymusza ZDR ani nie poświadcza retencji dostawcy. "
+                        "Zgoda na jego politykę nie oznacza anonimizacji nieodwracalnej.")
+    return {"provider": direct or "openrouter", "backend": config.backend,
+            "endpoint": {None: "https://openrouter.ai/api/v1/chat/completions",
+                         "deepseek": deepseek.ENDPOINT, "zai": zai.ENDPOINT}[direct],
             "api_key_env": config.api_key_env, "profile": config.profile, "models": models,
-            "remote_verified": False, "zdr_routing_requested": not is_deepseek,
+            "remote_verified": False, "zdr_routing_requested": direct is None,
             "provider_retention_verified": False,
             "accept_provider_data_policy": config.accept_provider_data_policy,
             "privacy_mode": config.privacy_mode,
-            "thinking": config.thinking if is_deepseek else None,
-            "reasoning_effort": config.reasoning_effort if is_deepseek and config.thinking == "enabled" else None,
+            "thinking": config.thinking if direct else None,
+            "reasoning_effort": config.reasoning_effort if direct == "deepseek" and config.thinking == "enabled" else None,
             "max_output_tokens": config.max_output_tokens, "max_attempts": config.max_attempts,
             "timeout_seconds": config.timeout, "cross_provider_fallback": False,
-            "contract_checked_at": deepseek.CONTRACT_CHECKED_AT if is_deepseek else None,
+            "contract_checked_at": {"deepseek": deepseek.CONTRACT_CHECKED_AT,
+                                    "zai": zai.CONTRACT_CHECKED_AT}.get(direct),
             "warnings": warnings}

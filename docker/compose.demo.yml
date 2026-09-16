@@ -28,7 +28,15 @@ services:
     environment:
       FIXPLESK_TWIN_URL: http://twin:8080
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      ZAI_API_KEY: ${ZAI_API_KEY:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      LLM_PROVIDER_ORDER: ${LLM_PROVIDER_ORDER:-deepseek,zai,openrouter}
+      LLM_MODEL_DEEPSEEK: ${LLM_MODEL_DEEPSEEK:-}
+      LLM_MODEL_DEEPSEEK_ALT: ${LLM_MODEL_DEEPSEEK_ALT:-}
+      LLM_MODEL_ZAI: ${LLM_MODEL_ZAI:-}
+      LLM_MODEL_ZAI_ALT: ${LLM_MODEL_ZAI_ALT:-}
+      LLM_MODEL_OPENROUTER: ${LLM_MODEL_OPENROUTER:-}
+      LLM_MODEL_OPENROUTER_ALT: ${LLM_MODEL_OPENROUTER_ALT:-}
     networks: [lab, default]
     read_only: true
     tmpfs: [/tmp]

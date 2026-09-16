@@ -12,4 +12,5 @@ dist/
 *.sqlite3*
 .env
 .env.*
+!.env.example
 config.local.toml

@@ -1,9 +1,9 @@
 """One-command demo: synthetic Plesk/WordPress twin plus optional LLM advisory.
 
 Runs fully offline against the deterministic twin (http(s) lab server).
-With DEEPSEEK_API_KEY or OPENROUTER_API_KEY in the environment it also
-requests one privacy-constrained advisory; without keys it stops at the
-offline diagnosis and the payload preview (llm-preview contract).
+Providers are tried in LLM_PROVIDER_ORDER while their key is present, with an
+explicit same-provider alternate model on failure; every hop is printed.
+Without keys it stops at the offline diagnosis and the payload preview.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from fixplesk.config import LLMConfig  # noqa: E402
 from fixplesk.diagnostics import diagnose  # noqa: E402
-from fixplesk.llm import LLMEngine, provider_info  # noqa: E402
+from fixplesk.llm import provider_info  # noqa: E402
 from fixplesk.models import Snapshot, utcnow  # noqa: E402
 from lab.client import request  # noqa: E402
 
@@ -51,19 +51,6 @@ def build_snapshot(url: str, fault: str) -> Snapshot:
         warnings=[])
 
 
-def advisory_config() -> LLMConfig | None:
-    if os.environ.get("DEEPSEEK_API_KEY"):
-        return LLMConfig(backend="deepseek", api_key_env="DEEPSEEK_API_KEY", profile="demo",
-                         profiles={"demo": ["deepseek-flash"]}, require_zdr=False,
-                         accept_provider_data_policy=True, max_output_tokens=16384,
-                         timeout=180, max_attempts=1)
-    if os.environ.get("OPENROUTER_API_KEY"):
-        return LLMConfig(backend="openrouter", api_key_env="OPENROUTER_API_KEY", profile="demo",
-                         profiles={"demo": ["openrouter/z-ai/glm-5.3"]}, max_output_tokens=8192,
-                         timeout=180, max_attempts=1)
-    return None
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fault", default="http_failure", choices=FAULTS)
@@ -80,19 +67,25 @@ def main() -> int:
     print(f"== offline diagnosis: {len(report.findings)} finding(s)")
     for finding in report.findings[:10]:
         print(f"   - [{finding.severity}] {finding.title}")
-    state = request(args.twin_url, "/state")
-    assert state["sites"]["beta.test"] == request(args.twin_url, "/state")["sites"]["beta.test"]
+    assert request(args.twin_url, "/state")["sites"]["beta.test"] == request(args.twin_url, "/state")["sites"]["beta.test"]
 
-    config = advisory_config()
-    if config is None:
-        print("== no DEEPSEEK_API_KEY / OPENROUTER_API_KEY; stopping at offline diagnosis + preview")
-        info = provider_info(LLMConfig(backend="deepseek", api_key_env="DEEPSEEK_API_KEY", profile="demo",
-                                       profiles={"demo": ["deepseek-flash"]}, require_zdr=False,
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from llm_providers import available_providers, run_with_fallback
+
+    choices = available_providers()
+    if not choices:
+        print("== no provider key present (DEEPSEEK_API_KEY/ZAI_API_KEY/OPENROUTER_API_KEY); "
+              "stopping at offline diagnosis + preview")
+        info = provider_info(LLMConfig(backend="zai", api_key_env="ZAI_API_KEY", profile="demo",
+                                       profiles={"demo": ["glm-5.3"]}, require_zdr=False,
                                        accept_provider_data_policy=True))
         print(json.dumps(info, indent=2, ensure_ascii=False))
         return 0
-    print(f"== advisory backend: {config.backend}")
-    outcome = LLMEngine(config).analyze(report.snapshot, report.findings, allow_remote=True)
+    order = ", ".join(f"{c.provider}:{c.model} (alt {c.alternate})" for c in choices)
+    print(f"== provider order: {order}")
+    outcome, hops = run_with_fallback(report.snapshot, report.findings)
+    for hop in hops:
+        print(f"   hop: {hop}")
     advice = outcome["advice"]
     print(f"== model: {outcome.get('returned_model') or outcome.get('model')}")
     print(f"== summary: {advice['summary']}")

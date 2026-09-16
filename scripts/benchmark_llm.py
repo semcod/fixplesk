@@ -37,6 +37,10 @@ ENGINES = [
      "key_env": "OPENROUTER_API_KEY", "price_ref": "z-ai/glm-5.3-flash"},
     {"label": "deepseek-v4.1-flash-openrouter", "backend": "openrouter", "model": "openrouter/deepseek/deepseek-v4.1-flash",
      "key_env": "OPENROUTER_API_KEY", "price_ref": "deepseek/deepseek-v4.1-flash"},
+    {"label": "zai-glm-5.3-direct", "backend": "zai", "model": "glm-5.3",
+     "key_env": "ZAI_API_KEY", "price_ref": "z-ai/glm-5.3"},
+    {"label": "zai-glm-5.3-flash-direct", "backend": "zai", "model": "glm-5.3-flash",
+     "key_env": "ZAI_API_KEY", "price_ref": "z-ai/glm-5.3-flash"},
 ]
 
 
@@ -79,8 +83,8 @@ def file_scenarios() -> list[tuple[str, Snapshot]]:
 
 
 def engine_config(engine: dict) -> LLMConfig:
-    if engine["backend"] == "deepseek":
-        return LLMConfig(backend="deepseek", api_key_env=engine["key_env"], profile="bench",
+    if engine["backend"] in {"deepseek", "zai"}:
+        return LLMConfig(backend=engine["backend"], api_key_env=engine["key_env"], profile="bench",
                          profiles={"bench": [engine["model"]]}, require_zdr=False,
                          accept_provider_data_policy=True, max_output_tokens=16384,
                          timeout=180, max_attempts=1)
