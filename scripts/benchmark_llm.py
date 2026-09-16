@@ -133,8 +133,11 @@ def run_engine(engine: dict, scenarios: list[tuple[str, Snapshot]], repeats: int
                                    "rules": len(outcome["advice"].get("rules", {}).get("rules", []))},
                            findings=len(report.findings))
             except Exception as exc:
+                detail = type(exc).__name__
+                if isinstance(exc, Exception) and str(exc):
+                    detail = f"{type(exc).__name__}: {str(exc)[:160]}"
                 row.update(ok=False, latency_s=round(time.perf_counter() - started, 3),
-                           error=type(exc).__name__, findings=len(report.findings))
+                           error=detail, findings=len(report.findings))
             results.append(row)
     return results
 

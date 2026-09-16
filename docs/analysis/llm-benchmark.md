@@ -1,9 +1,9 @@
 # Benchmark doradczy LLM: DeepSeek V4.1 Flash vs z.ai GLM-5.3
 
 - **Identyfikator:** `llm-benchmark`
-- **Wersja dokumentu:** 1.0.0 (2026-09-16)
+- **Wersja dokumentu:** 1.1.0 (2026-09-16)
 - **Rewizja źródła:** fixplesk 0.6.0 (po imporcie do Git; `git log --oneline` w dniu weryfikacji)
-- **Stan:** metodologia + samotest zweryfikowany; wyniki na żywo wymagają kluczy API (sekcja „Wyniki" poniżej)
+- **Stan:** harness i samotest zweryfikowany; próba na żywo: klucz DeepSeek uwierzytelnia się, konto bez środków (HTTP 402); silniki z.ai pominięte (brak klucza OpenRouter)
 
 ## Fakty
 
@@ -51,13 +51,19 @@ Wyniki: `test-results/llm-benchmark.json` (surowe przebiegi) i
 
 - Samotest (2026-09-16, `--selftest`, 5 silników × 5 scenariuszy × 2 powtórzenia):
   50/50 przebiegów zakończonych walidacją `Advice`; harness poprawny; brak sieci.
-- Pomiary na żywo: **nie wykonano** — w środowisku wykonawczym brak `DEEPSEEK_API_KEY`
-  i `OPENROUTER_API_KEY`. Tabela zostanie uzupełniona po pierwszym pomiarze; dostęp
-  do rejestru pypi:fixplesk pozostaje niedostępny (pakiet nieopublikowany).
+- Próba na żywo (2026-09-16, `DEEPSEEK_API_KEY` z `.env`, oba silniki direct, 5 scenariuszy):
+  każde żądanie dociera do `https://api.deepseek.com/chat/completions`, uwierzytelnia się
+  i kończy statusem **HTTP 402 `insufficient_balance`** (latencja ~0,9–1,2 s). Klucz jest
+  ważny; konto nie ma środków. Surowe przebiegi: `test-results/llm-benchmark.json`.
+- Silniki OpenRouter (w tym oba z.ai GLM-5.3): **pominięte** — brak `OPENROUTER_API_KEY`
+  (wartość w `.env` jest place holderem).
 
 ## Rekomendacje
 
-- Uruchomić właściwy pomiar z oboma kluczami (`--repeats 3`) i uzupełnić sekcję „Wyniki".
+- Zasilić konto DeepSeek (platform.deepseek.com → Billing) i powtórzyć
+  `python scripts/benchmark_llm.py --engines deepseek-v4.1-flash-direct,deepseek-v4-pro-direct --repeats 3`,
+  a dla porównania z.ai dodać realny `OPENROUTER_API_KEY` i uruchomić pełną macierz;
+  po pomiarze uzupełnić tabelę wyników i podnieść wersję dokumentu.
 - Nie traktować szacunków kosztu bezpośredniego DeepSeek (cennik OpenRouter) jako faktów rozliczeniowych.
 - Utrzymywać scenariusze bliźniaka jako jedyną podstawę porównań jakościowych; nie dodawać
   danych produkcyjnych do benchmarku.
