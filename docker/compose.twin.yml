@@ -33,7 +33,9 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     volumes:
-      - ../test-results:/reports
+      - reports:/reports
 networks:
   lab:
     internal: true
+volumes:
+  reports:
