@@ -1,9 +1,9 @@
 # Benchmark doradczy LLM: DeepSeek V4.1 Flash vs z.ai GLM-5.3
 
 - **Identyfikator:** `llm-benchmark`
-- **Wersja dokumentu:** 1.1.0 (2026-09-16)
+- **Wersja dokumentu:** 1.2.0 (2026-09-16)
 - **Rewizja źródła:** fixplesk 0.6.0 (po imporcie do Git; `git log --oneline` w dniu weryfikacji)
-- **Stan:** harness i samotest zweryfikowany; próba na żywo: klucz DeepSeek uwierzytelnia się, konto bez środków (HTTP 402); silniki z.ai pominięte (brak klucza OpenRouter)
+- **Stan:** pomiar na żywo DeepSeek wykonany (2 silniki × 5 scenariuszy × 3 powtórzenia); z.ai pominięte (brak klucza OpenRouter)
 
 ## Fakty
 
@@ -49,21 +49,54 @@ Wyniki: `test-results/llm-benchmark.json` (surowe przebiegi) i
 
 ## Wyniki
 
-- Samotest (2026-09-16, `--selftest`, 5 silników × 5 scenariuszy × 2 powtórzenia):
-  50/50 przebiegów zakończonych walidacją `Advice`; harness poprawny; brak sieci.
-- Próba na żywo (2026-09-16, `DEEPSEEK_API_KEY` z `.env`, oba silniki direct, 5 scenariuszy):
-  każde żądanie dociera do `https://api.deepseek.com/chat/completions`, uwierzytelnia się
-  i kończy statusem **HTTP 402 `insufficient_balance`** (latencja ~0,9–1,2 s). Klucz jest
-  ważny; konto nie ma środków. Surowe przebiegi: `test-results/llm-benchmark.json`.
-- Silniki OpenRouter (w tym oba z.ai GLM-5.3): **pominięte** — brak `OPENROUTER_API_KEY`
-  (wartość w `.env` jest place holderem).
+### Samotest (2026-09-16)
+
+`--selftest`, 5 silników × 5 scenariuszy × 2 powtórzenia: 50/50 przebiegów przeszło walidację
+`Advice`; harness poprawny; brak sieci i kosztu.
+
+### Pomiar na żywo: DeepSeek direct (2026-09-16, po zasileniu konta)
+
+`--engines deepseek-v4.1-flash-direct,deepseek-v4-pro-direct --repeats 3`
+(2 silniki × 5 scenariuszy × 3 powtórzenia = 30 żądań doradczych, thinking=high):
+
+| Silnik | ok | skuteczność | latencja śr./maks [s] | prompt tok (ok) | completion tok (ok) | koszt szac. USD (ok) |
+|---|---|---|---|---|---|---|
+| deepseek-v4.1-flash (direct) | 1/15 | 7% | 9,4 / 9,4 | 7 901 | 1 567 | 0,002 |
+| deepseek-v4-pro (direct) | 9/15 | 60% | 40,1 / 58,2 | 73 091 | 23 414 | 0,192 (~0,021/porada) |
+
+Przyczyny porażek (etykiety z silnika, treść zweryfikowana diagnostycznie):
+
+- `ValidationError` 14× (flash) i 4× (v4-pro): kroki proponowanych reguł DSL nie zawierają
+  dokładnie jednego z `call_tool`/`verify`/`suggest` — model pisze kroki narracyjne zamiast
+  kontraktowych. Przykład: `rules.rules.0.then.steps.0: Krok wymaga dokładnie jednego z:
+  call_tool, verify, suggest`. Częstsze w scenariuszach bliźniaka (bogatszy kontekst →
+  więcej propozycji reguł → więcej miejsc na naruszenie schematu).
+- `RuleError` 2× (v4-pro): odpowiedź narusza kontrakt cytowań źródeł („LLM wymyślił
+  identyfikatory źródeł") lub limit długości.
+
+Koszt: direct DeepSeek nie zwraca pola `cost` (reported $ = None); szacunek według cennika
+OpenRouter dla `deepseek/deepseek-v4.1-flash` i `deepseek/deepseek-v4-pro` — traktować
+wyłącznie jako rząd wielkości. Nieudane próby również zużywają tokeny i nie są ujęte
+w kolumnach „ok". Surowe przebiegi: `test-results/llm-benchmark.{json,md}`.
+
+### Wnioski (fakty + hipotezy)
+
+- Fakt: na identycznym, ścisłym kontrakcie `Advice`+DSL **deepseek-v4-pro jest użyteczny
+  (60% skutecznych porad, pełne uzasadnienia), a deepseek-v4.1-flash w tym trybie
+  (thinking=high) praktycznie nie (7%)** — flash generuje obszerne, treściwe odpowiedzi,
+  które systematycznie łamią schemat kroków reguł.
+- Fakt: latencja v4-pro (40 s śr.) jest 4× wyższa niż flash; koszt porady v4-pro ~$0,02.
+- Hipoteza: flash mógłby osiągnąć wyższą skuteczność przy promptach z jednoznacznym
+  przykładem kroku reguły lub przy `thinking=disabled`/`reasoning_effort=low`; nie badano.
+- Porównanie z z.ai GLM-5.3 nadal otwarte — wymaga realnego `OPENROUTER_API_KEY`.
 
 ## Rekomendacje
 
-- Zasilić konto DeepSeek (platform.deepseek.com → Billing) i powtórzyć
-  `python scripts/benchmark_llm.py --engines deepseek-v4.1-flash-direct,deepseek-v4-pro-direct --repeats 3`,
-  a dla porównania z.ai dodać realny `OPENROUTER_API_KEY` i uruchomić pełną macierz;
-  po pomiarze uzupełnić tabelę wyników i podnieść wersję dokumentu.
-- Nie traktować szacunków kosztu bezpośredniego DeepSeek (cennik OpenRouter) jako faktów rozliczeniowych.
+- Do doradczych analiz fixplesk wybierać `deepseek-v4-pro` (profile `accurate`); profil
+  `fast` z `deepseek-flash` traktować jako eksperymentalny do czasu poprawy zgodności DSL.
+- Rozważyć wzmocnienie instrukcji systemowej o kontraktowy przykład kroku reguły
+  (mierzalny wpływ na ValidationError), zamiast poluzowania schematu.
+- Dla porównania z.ai dodać realny `OPENROUTER_API_KEY` i uruchomić pełną macierz
+  (`--repeats 3`); po pomiarze uzupełnić tabelę i podnieść wersję dokumentu.
 - Utrzymywać scenariusze bliźniaka jako jedyną podstawę porównań jakościowych; nie dodawać
   danych produkcyjnych do benchmarku.
