@@ -47,10 +47,11 @@ def _model_for(spec: dict, primary: bool) -> str:
 
 def _config(spec: dict, model: str) -> LLMConfig:
     if spec["backend"] in {"deepseek", "zai"}:
+        extra = {"zai_plan": os.environ.get("LLM_ZAI_PLAN", "coding")} if spec["backend"] == "zai" else {}
         return LLMConfig(backend=spec["backend"], api_key_env=spec["key_env"], profile="script",
                          profiles={"script": [model]}, require_zdr=False,
                          accept_provider_data_policy=True, max_output_tokens=16384,
-                         timeout=180, max_attempts=1)
+                         timeout=180, max_attempts=1, **extra)
     return LLMConfig(backend="openrouter", api_key_env=spec["key_env"], profile="script",
                      profiles={"script": [model]}, max_output_tokens=8192,
                      timeout=180, max_attempts=1)

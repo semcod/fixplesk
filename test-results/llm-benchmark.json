@@ -1,0 +1,913 @@
+{
+  "generated_at": "2026-09-16T18:16:42.289152+00:00",
+  "repeats": 2,
+  "selftest": false,
+  "scenarios": [
+    "example-deepseek",
+    "example-offline",
+    "twin-healthy",
+    "twin-multisite",
+    "twin-http_failure"
+  ],
+  "skipped": [],
+  "pricing_source": "https://openrouter.ai/api/v1/models",
+  "summary": [
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "runs": 10,
+      "ok": 3,
+      "ok_rate": 0.3,
+      "latency_mean_s": 21.834,
+      "latency_max_s": 23.773,
+      "prompt_tokens_total": 24676,
+      "completion_tokens_total": 13077,
+      "reported_cost_usd": null,
+      "estimated_cost_usd_pricebook": 0.011548,
+      "price_ref": "deepseek/deepseek-v4.1-flash"
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "runs": 10,
+      "ok": 9,
+      "ok_rate": 0.9,
+      "latency_mean_s": 47.45,
+      "latency_max_s": 64.073,
+      "prompt_tokens_total": 73765,
+      "completion_tokens_total": 43287,
+      "reported_cost_usd": null,
+      "estimated_cost_usd_pricebook": 0.256542,
+      "price_ref": "deepseek/deepseek-v4-pro"
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "runs": 10,
+      "ok": 6,
+      "ok_rate": 0.6,
+      "latency_mean_s": 157.065,
+      "latency_max_s": 199.37,
+      "prompt_tokens_total": 47082,
+      "completion_tokens_total": 44634,
+      "reported_cost_usd": null,
+      "estimated_cost_usd_pricebook": 0.262304,
+      "price_ref": "z-ai/glm-5.3"
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "runs": 10,
+      "ok": 3,
+      "ok_rate": 0.3,
+      "latency_mean_s": 258.946,
+      "latency_max_s": 305.886,
+      "prompt_tokens_total": 23699,
+      "completion_tokens_total": 30443,
+      "reported_cost_usd": null,
+      "estimated_cost_usd_pricebook": 0.011266,
+      "price_ref": "z-ai/glm-5.3-flash"
+    }
+  ],
+  "runs": [
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "example-deepseek",
+      "run": 1,
+      "ok": false,
+      "latency_s": 18.923,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: deepseek-flash: RuleError",
+      "findings": 0
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "example-deepseek",
+      "run": 2,
+      "ok": false,
+      "latency_s": 15.859,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: deepseek-flash: ValidationError",
+      "findings": 0
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "example-offline",
+      "run": 1,
+      "ok": false,
+      "latency_s": 19.455,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: deepseek-flash: RuleError",
+      "findings": 2
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "example-offline",
+      "run": 2,
+      "ok": false,
+      "latency_s": 21.625,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: deepseek-flash: RuleError",
+      "findings": 2
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "twin-healthy",
+      "run": 1,
+      "ok": true,
+      "latency_s": 19.007,
+      "input_chars": 1064,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8226,
+        "completion_tokens": 3844,
+        "total_tokens": 12070,
+        "prompt_cache_hit_tokens": 7680,
+        "prompt_cache_miss_tokens": 546,
+        "reasoning_tokens": 1332
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-flash",
+      "advice": {
+        "summary_chars": 856,
+        "hypotheses": 5,
+        "risks": 5,
+        "questions": 7,
+        "sources": 2,
+        "rules": 4
+      },
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "twin-healthy",
+      "run": 2,
+      "ok": false,
+      "latency_s": 22.61,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: deepseek-flash: ValidationError",
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "twin-multisite",
+      "run": 1,
+      "ok": true,
+      "latency_s": 23.773,
+      "input_chars": 1063,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8226,
+        "completion_tokens": 4996,
+        "total_tokens": 13222,
+        "prompt_cache_hit_tokens": 7680,
+        "prompt_cache_miss_tokens": 546,
+        "reasoning_tokens": 1505
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-flash",
+      "advice": {
+        "summary_chars": 978,
+        "hypotheses": 5,
+        "risks": 6,
+        "questions": 10,
+        "sources": 2,
+        "rules": 4
+      },
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "twin-multisite",
+      "run": 2,
+      "ok": true,
+      "latency_s": 22.722,
+      "input_chars": 1063,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8224,
+        "completion_tokens": 4237,
+        "total_tokens": 12461,
+        "prompt_cache_hit_tokens": 7680,
+        "prompt_cache_miss_tokens": 544,
+        "reasoning_tokens": 1173
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-flash",
+      "advice": {
+        "summary_chars": 1444,
+        "hypotheses": 5,
+        "risks": 6,
+        "questions": 8,
+        "sources": 2,
+        "rules": 5
+      },
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "twin-http_failure",
+      "run": 1,
+      "ok": false,
+      "latency_s": 21.502,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: deepseek-flash: RuleError",
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4.1-flash-direct",
+      "scenario": "twin-http_failure",
+      "run": 2,
+      "ok": false,
+      "latency_s": 23.074,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: deepseek-flash: ValidationError",
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "example-deepseek",
+      "run": 1,
+      "ok": true,
+      "latency_s": 33.37,
+      "input_chars": 452,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8029,
+        "completion_tokens": 3244,
+        "total_tokens": 11273,
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 7645,
+        "reasoning_tokens": 2290
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 149,
+        "hypotheses": 2,
+        "risks": 2,
+        "questions": 4,
+        "sources": 0,
+        "rules": 4
+      },
+      "findings": 0
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "example-deepseek",
+      "run": 2,
+      "ok": true,
+      "latency_s": 30.235,
+      "input_chars": 452,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8031,
+        "completion_tokens": 2902,
+        "total_tokens": 10933,
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 223,
+        "reasoning_tokens": 2371
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 145,
+        "hypotheses": 2,
+        "risks": 2,
+        "questions": 4,
+        "sources": 0,
+        "rules": 1
+      },
+      "findings": 0
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "example-offline",
+      "run": 1,
+      "ok": true,
+      "latency_s": 48.792,
+      "input_chars": 805,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8165,
+        "completion_tokens": 4892,
+        "total_tokens": 13057,
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 357,
+        "reasoning_tokens": 3811
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 273,
+        "hypotheses": 4,
+        "risks": 3,
+        "questions": 4,
+        "sources": 3,
+        "rules": 2
+      },
+      "findings": 2
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "example-offline",
+      "run": 2,
+      "ok": true,
+      "latency_s": 30.715,
+      "input_chars": 805,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8165,
+        "completion_tokens": 2797,
+        "total_tokens": 10962,
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 357,
+        "reasoning_tokens": 2289
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 299,
+        "hypotheses": 4,
+        "risks": 3,
+        "questions": 5,
+        "sources": 3,
+        "rules": 0
+      },
+      "findings": 2
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "twin-healthy",
+      "run": 1,
+      "ok": true,
+      "latency_s": 64.073,
+      "input_chars": 1064,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8282,
+        "completion_tokens": 6775,
+        "total_tokens": 15057,
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 474,
+        "reasoning_tokens": 4970
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 404,
+        "hypotheses": 4,
+        "risks": 3,
+        "questions": 4,
+        "sources": 2,
+        "rules": 4
+      },
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "twin-healthy",
+      "run": 2,
+      "ok": false,
+      "latency_s": 54.065,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: deepseek-v4-pro: ValidationError",
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "twin-multisite",
+      "run": 1,
+      "ok": true,
+      "latency_s": 49.6,
+      "input_chars": 1063,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8267,
+        "completion_tokens": 5084,
+        "total_tokens": 13351,
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 459,
+        "reasoning_tokens": 3370
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 295,
+        "hypotheses": 4,
+        "risks": 2,
+        "questions": 4,
+        "sources": 2,
+        "rules": 4
+      },
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "twin-multisite",
+      "run": 2,
+      "ok": true,
+      "latency_s": 46.421,
+      "input_chars": 1063,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8275,
+        "completion_tokens": 4509,
+        "total_tokens": 12784,
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 467,
+        "reasoning_tokens": 3470
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 368,
+        "hypotheses": 3,
+        "risks": 3,
+        "questions": 4,
+        "sources": 2,
+        "rules": 3
+      },
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "twin-http_failure",
+      "run": 1,
+      "ok": true,
+      "latency_s": 63.922,
+      "input_chars": 1064,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8272,
+        "completion_tokens": 6925,
+        "total_tokens": 15197,
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 464,
+        "reasoning_tokens": 5535
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 276,
+        "hypotheses": 4,
+        "risks": 4,
+        "questions": 5,
+        "sources": 2,
+        "rules": 4
+      },
+      "findings": 4
+    },
+    {
+      "engine": "deepseek-v4-pro-direct",
+      "scenario": "twin-http_failure",
+      "run": 2,
+      "ok": true,
+      "latency_s": 59.923,
+      "input_chars": 1064,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 8279,
+        "completion_tokens": 6159,
+        "total_tokens": 14438,
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 471,
+        "reasoning_tokens": 4735
+      },
+      "cost_usd": null,
+      "returned_model": "deepseek-v4-pro",
+      "advice": {
+        "summary_chars": 232,
+        "hypotheses": 4,
+        "risks": 3,
+        "questions": 4,
+        "sources": 2,
+        "rules": 3
+      },
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "example-deepseek",
+      "run": 1,
+      "ok": true,
+      "latency_s": 130.283,
+      "input_chars": 452,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7721,
+        "completion_tokens": 6156,
+        "total_tokens": 13877,
+        "reasoning_tokens": 3559
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3",
+      "advice": {
+        "summary_chars": 706,
+        "hypotheses": 5,
+        "risks": 5,
+        "questions": 6,
+        "sources": 0,
+        "rules": 5
+      },
+      "findings": 0
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "example-deepseek",
+      "run": 2,
+      "ok": true,
+      "latency_s": 130.921,
+      "input_chars": 452,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7722,
+        "completion_tokens": 6485,
+        "total_tokens": 14207,
+        "reasoning_tokens": 4501
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3",
+      "advice": {
+        "summary_chars": 739,
+        "hypotheses": 0,
+        "risks": 4,
+        "questions": 6,
+        "sources": 0,
+        "rules": 4
+      },
+      "findings": 0
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "example-offline",
+      "run": 1,
+      "ok": false,
+      "latency_s": 169.312,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3: ValidationError",
+      "findings": 2
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "example-offline",
+      "run": 2,
+      "ok": true,
+      "latency_s": 139.269,
+      "input_chars": 805,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7829,
+        "completion_tokens": 6299,
+        "total_tokens": 14128,
+        "reasoning_tokens": 3459
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3",
+      "advice": {
+        "summary_chars": 810,
+        "hypotheses": 5,
+        "risks": 5,
+        "questions": 6,
+        "sources": 3,
+        "rules": 5
+      },
+      "findings": 2
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "twin-healthy",
+      "run": 1,
+      "ok": true,
+      "latency_s": 164.297,
+      "input_chars": 1064,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7936,
+        "completion_tokens": 6798,
+        "total_tokens": 14734,
+        "reasoning_tokens": 3669
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3",
+      "advice": {
+        "summary_chars": 844,
+        "hypotheses": 4,
+        "risks": 6,
+        "questions": 6,
+        "sources": 2,
+        "rules": 4
+      },
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "twin-healthy",
+      "run": 2,
+      "ok": false,
+      "latency_s": 183.551,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3: ValidationError",
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "twin-multisite",
+      "run": 1,
+      "ok": true,
+      "latency_s": 178.249,
+      "input_chars": 1063,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7935,
+        "completion_tokens": 8512,
+        "total_tokens": 16447,
+        "reasoning_tokens": 5068
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3",
+      "advice": {
+        "summary_chars": 1073,
+        "hypotheses": 5,
+        "risks": 5,
+        "questions": 5,
+        "sources": 2,
+        "rules": 5
+      },
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "twin-multisite",
+      "run": 2,
+      "ok": true,
+      "latency_s": 199.37,
+      "input_chars": 1063,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7939,
+        "completion_tokens": 10384,
+        "total_tokens": 18323,
+        "reasoning_tokens": 6405
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3",
+      "advice": {
+        "summary_chars": 1333,
+        "hypotheses": 5,
+        "risks": 6,
+        "questions": 7,
+        "sources": 2,
+        "rules": 6
+      },
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "twin-http_failure",
+      "run": 1,
+      "ok": false,
+      "latency_s": 144.249,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3: RuleError",
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-direct",
+      "scenario": "twin-http_failure",
+      "run": 2,
+      "ok": false,
+      "latency_s": 141.7,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3: ValidationError",
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "example-deepseek",
+      "run": 1,
+      "ok": false,
+      "latency_s": 167.307,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3-flash: ValidationError",
+      "findings": 0
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "example-deepseek",
+      "run": 2,
+      "ok": false,
+      "latency_s": 182.828,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3-flash: ValidationError",
+      "findings": 0
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "example-offline",
+      "run": 1,
+      "ok": false,
+      "latency_s": 279.73,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3-flash: ValidationError",
+      "findings": 2
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "example-offline",
+      "run": 2,
+      "ok": true,
+      "latency_s": 305.886,
+      "input_chars": 805,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7834,
+        "completion_tokens": 10967,
+        "total_tokens": 18801,
+        "reasoning_tokens": 8342
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3-flash",
+      "advice": {
+        "summary_chars": 739,
+        "hypotheses": 6,
+        "risks": 5,
+        "questions": 5,
+        "sources": 3,
+        "rules": 4
+      },
+      "findings": 2
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "twin-healthy",
+      "run": 1,
+      "ok": true,
+      "latency_s": 272.786,
+      "input_chars": 1064,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7935,
+        "completion_tokens": 11265,
+        "total_tokens": 19200,
+        "reasoning_tokens": 8369
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3-flash",
+      "advice": {
+        "summary_chars": 934,
+        "hypotheses": 4,
+        "risks": 4,
+        "questions": 4,
+        "sources": 2,
+        "rules": 5
+      },
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "twin-healthy",
+      "run": 2,
+      "ok": true,
+      "latency_s": 198.165,
+      "input_chars": 1064,
+      "system_chars": 24827,
+      "usage": {
+        "prompt_tokens": 7930,
+        "completion_tokens": 8211,
+        "total_tokens": 16141,
+        "reasoning_tokens": 5264
+      },
+      "cost_usd": null,
+      "returned_model": "glm-5.3-flash",
+      "advice": {
+        "summary_chars": 965,
+        "hypotheses": 5,
+        "risks": 5,
+        "questions": 5,
+        "sources": 2,
+        "rules": 4
+      },
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "twin-multisite",
+      "run": 1,
+      "ok": false,
+      "latency_s": 290.746,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3-flash: RuleError",
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "twin-multisite",
+      "run": 2,
+      "ok": false,
+      "latency_s": 307.334,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3-flash: ValidationError",
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "twin-http_failure",
+      "run": 1,
+      "ok": false,
+      "latency_s": 276.359,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3-flash: RuleError",
+      "findings": 4
+    },
+    {
+      "engine": "zai-glm-5.3-flash-direct",
+      "scenario": "twin-http_failure",
+      "run": 2,
+      "ok": false,
+      "latency_s": 200.665,
+      "error": "TransportError: Żaden model nie zwrócił poprawnej odpowiedzi: glm-5.3-flash: RuleError",
+      "findings": 4
+    }
+  ],
+  "providers": {
+    "deepseek-v4.1-flash-direct": {
+      "provider": "deepseek",
+      "backend": "deepseek",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "profile": "bench",
+      "models": [
+        "deepseek-flash"
+      ],
+      "remote_verified": false,
+      "zdr_routing_requested": false,
+      "provider_retention_verified": false,
+      "accept_provider_data_policy": true,
+      "privacy_mode": "strict",
+      "thinking": "enabled",
+      "reasoning_effort": "high",
+      "max_output_tokens": 16384,
+      "max_attempts": 1,
+      "timeout_seconds": 180,
+      "cross_provider_fallback": false,
+      "contract_checked_at": "2026-09-16",
+      "warnings": [
+        "DeepSeek direct: fixplesk nie wymusza ZDR ani nie poświadcza retencji dostawcy. Zgoda na jego politykę nie oznacza anonimizacji nieodwracalnej."
+      ]
+    },
+    "deepseek-v4-pro-direct": {
+      "provider": "deepseek",
+      "backend": "deepseek",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "profile": "bench",
+      "models": [
+        "deepseek-v4-pro"
+      ],
+      "remote_verified": false,
+      "zdr_routing_requested": false,
+      "provider_retention_verified": false,
+      "accept_provider_data_policy": true,
+      "privacy_mode": "strict",
+      "thinking": "enabled",
+      "reasoning_effort": "high",
+      "max_output_tokens": 16384,
+      "max_attempts": 1,
+      "timeout_seconds": 180,
+      "cross_provider_fallback": false,
+      "contract_checked_at": "2026-09-16",
+      "warnings": [
+        "DeepSeek direct: fixplesk nie wymusza ZDR ani nie poświadcza retencji dostawcy. Zgoda na jego politykę nie oznacza anonimizacji nieodwracalnej."
+      ]
+    },
+    "zai-glm-5.3-direct": {
+      "provider": "zai",
+      "backend": "zai",
+      "endpoint": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+      "api_key_env": "ZAI_API_KEY",
+      "profile": "bench",
+      "models": [
+        "glm-5.3"
+      ],
+      "remote_verified": false,
+      "zdr_routing_requested": false,
+      "provider_retention_verified": false,
+      "accept_provider_data_policy": true,
+      "privacy_mode": "strict",
+      "thinking": "enabled",
+      "reasoning_effort": null,
+      "max_output_tokens": 16384,
+      "max_attempts": 1,
+      "timeout_seconds": 480,
+      "cross_provider_fallback": false,
+      "contract_checked_at": "2026-09-16",
+      "warnings": [
+        "Z.ai direct: fixplesk nie wymusza ZDR ani nie poświadcza retencji dostawcy. Zgoda na jego politykę nie oznacza anonimizacji nieodwracalnej."
+      ]
+    },
+    "zai-glm-5.3-flash-direct": {
+      "provider": "zai",
+      "backend": "zai",
+      "endpoint": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+      "api_key_env": "ZAI_API_KEY",
+      "profile": "bench",
+      "models": [
+        "glm-5.3-flash"
+      ],
+      "remote_verified": false,
+      "zdr_routing_requested": false,
+      "provider_retention_verified": false,
+      "accept_provider_data_policy": true,
+      "privacy_mode": "strict",
+      "thinking": "enabled",
+      "reasoning_effort": null,
+      "max_output_tokens": 16384,
+      "max_attempts": 1,
+      "timeout_seconds": 480,
+      "cross_provider_fallback": false,
+      "contract_checked_at": "2026-09-16",
+      "warnings": [
+        "Z.ai direct: fixplesk nie wymusza ZDR ani nie poświadcza retencji dostawcy. Zgoda na jego politykę nie oznacza anonimizacji nieodwracalnej."
+      ]
+    }
+  }
+}

@@ -89,7 +89,10 @@ class LLMEngine:
                        "Pseudonimy nie są adresami ani nazwami do wykonania. Stosuj szablony {{domain.name}}, nie dosłowne pseudonimy. "
                        "Cytuj wyłącznie ID źródeł z danych. Gdy nie ma dowodów, zaproponuj pytania/sprawdzenia. "
                        "Warunki DSL: all/any/not i dotted paths; operatory eq,ne,in,contains,exists,version. "
-                       'PRZYKŁAD JSON: {"summary":"Potrzebne dalsze dowody.","rules":{"rules":[]}} '
+                       "Każdy krok reguły musi mieć DOKŁADNIE JEDNO z call_tool, verify, suggest. "
+                       'PRZYKŁAD JSON: {"summary":"Potrzebne dalsze dowody.","rules":{"rules":['
+                       '{"id":"demo-hint","when":{"all":[{"wordpress.multisite":{"eq":false}}]},'
+                       '"then":{"steps":[{"suggest":{"text":"Sprawdź pulę FPM.","docs":[]}}]}}]}} '
                        f"SCHEMAT: {json.dumps(schema, ensure_ascii=False)} "
                        f"NAZWANE NARZĘDZIA: {json.dumps([{'name':x['name'],'parameters':x['parameters']} for x in available], ensure_ascii=False)}")
         while len(instruction) + len(json.dumps(payload, ensure_ascii=False)) > self.config.max_input_chars:
@@ -175,7 +178,8 @@ def provider_info(config: LLMConfig) -> dict[str, Any]:
                         "Zgoda na jego politykę nie oznacza anonimizacji nieodwracalnej.")
     return {"provider": direct or "openrouter", "backend": config.backend,
             "endpoint": {None: "https://openrouter.ai/api/v1/chat/completions",
-                         "deepseek": deepseek.ENDPOINT, "zai": zai.ENDPOINT}[direct],
+                         "deepseek": deepseek.ENDPOINT,
+                         "zai": zai.ENDPOINTS[config.zai_plan]}[direct],
             "api_key_env": config.api_key_env, "profile": config.profile, "models": models,
             "remote_verified": False, "zdr_routing_requested": direct is None,
             "provider_retention_verified": False,

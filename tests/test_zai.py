@@ -60,6 +60,21 @@ def test_provider_defaults():
     assert c.api_key_env == "ZAI_API_KEY"
     assert c.profiles == {"fast": ["glm-5.3-flash"], "accurate": ["glm-5.3"]}
     assert c.max_attempts == 1 and c.max_output_tokens == 16384 and c.timeout == 180
+    assert c.zai_plan == "coding"
+
+
+def test_standard_plan_uses_standard_endpoint(network, snapshot):
+    calls, _ = network
+    LLMEngine(cfg(zai_plan="standard")).analyze(snapshot, [], allow_remote=True)
+    assert str(calls[0].url) == zai.ENDPOINTS["standard"]
+
+
+def test_zai_plan_rejected_for_other_backends():
+    with pytest.raises(ValidationError):
+        LLMConfig(backend="deepseek", require_zdr=False, accept_provider_data_policy=True,
+                  zai_plan="standard")
+    with pytest.raises(ValidationError):
+        LLMConfig(zai_plan="standard")
 
 
 @pytest.mark.parametrize("values", [
@@ -96,7 +111,7 @@ def test_actual_http_dispatch(network, snapshot, model):
     calls, _ = network
     result = LLMEngine(cfg(profiles={"fast": [model]})).analyze(snapshot, [], allow_remote=True)
     request = calls[0]
-    assert request.method == "POST" and str(request.url) == zai.ENDPOINT
+    assert request.method == "POST" and str(request.url) == zai.ENDPOINTS["coding"]
     assert request.headers["Authorization"] == "Bearer TEST-ONLY-ZAI-KEY"
     body = json.loads(request.content)
     assert set(body) == {"model", "messages", "response_format", "max_tokens", "thinking", "stream"}
@@ -179,7 +194,7 @@ def test_static_metadata_no_key_read_or_network(monkeypatch):
     monkeypatch.setattr(os, "getenv", forbidden)
     info = provider_info(cfg())
     assert info["remote_verified"] is False and info["provider"] == "zai"
-    assert info["endpoint"] == zai.ENDPOINT and info["contract_checked_at"] == "2026-09-16"
+    assert info["endpoint"] == zai.ENDPOINTS["coding"] and info["contract_checked_at"] == "2026-09-16"
     assert any("Z.ai direct" in x for x in info["warnings"])
 
 

@@ -64,22 +64,23 @@ Pozostałe profile izolowane: `scripts/test_offline_docker.sh` (network_mode: no
 `scripts/test_guard_docker.sh`, `scripts/test_security_docker.sh`,
 `scripts/test_wordpress_docker.sh` (prawdziwy WordPress). Szczegóły: `docs/DIGITAL_TWIN.md`.
 
-## Benchmark doradczy LLM: DeepSeek V4.1 Flash vs z.ai GLM-5.3
+## Benchmark doradczy LLM: DeepSeek vs z.ai
 
 `scripts/benchmark_llm.py` porównuje silniki na tych samych scenariuszach (załączone
 snapshoty + usterki syntetycznego bliźniaka), mierząc skuteczność walidacji `Advice`,
-latencję, zużycie tokenów i koszt. Ceny wariantów OpenRouter pobierane są na żywo;
-klucze tylko ze środowiska.
+latencję, zużycie tokenów i koszt. Podczas pomiaru każdy przebieg raportuje na bieżąco
+(czas, tokeny, status), więc długie żądania są zawsze widoczne. Ceny wariantów OpenRouter
+pobierane są na żywo; klucze tylko ze środowiska.
 
 ```bash
 python scripts/benchmark_llm.py --selftest                        # bez sieci i kluczy
-DEEPSEEK_API_KEY=... OPENROUTER_API_KEY=... \
-  python scripts/benchmark_llm.py --repeats 3                     # właściwy pomiar
+DEEPSEEK_API_KEY=... ZAI_API_KEY=... \
+  python scripts/benchmark_llm.py --repeats 2                     # właściwy pomiar
 ```
 
-Wyniki trafiają do `test-results/llm-benchmark.{json,md}`; metodologia i status:
-`docs/analysis/llm-benchmark.md`. z.ai nie ma dedykowanego adaptera bezpośredniego —
-modele GLM są osiągalne przez OpenRouter z wymuszonym routingiem ZDR.
+Wynik (2026-09-16, kontrakt strict): **deepseek-v4-pro 90%** skutecznych porad (47 s śr.),
+zai-glm-5.3 60% (157 s, plan coding), oba flashe 30%. Pełne tabele: `test-results/`
+i `docs/analysis/llm-benchmark.md`.
 
 ## Funkcje zachowane z 0.5.0
 

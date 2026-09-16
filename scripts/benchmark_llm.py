@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import sys
 import time
@@ -84,10 +85,12 @@ def file_scenarios() -> list[tuple[str, Snapshot]]:
 
 def engine_config(engine: dict) -> LLMConfig:
     if engine["backend"] in {"deepseek", "zai"}:
+        extra = {"zai_plan": os.environ.get("LLM_ZAI_PLAN", "coding")} if engine["backend"] == "zai" else {}
+        timeout = 480 if engine["backend"] == "zai" else 180
         return LLMConfig(backend=engine["backend"], api_key_env=engine["key_env"], profile="bench",
                          profiles={"bench": [engine["model"]]}, require_zdr=False,
                          accept_provider_data_policy=True, max_output_tokens=16384,
-                         timeout=180, max_attempts=1)
+                         timeout=timeout, max_attempts=1, **extra)
     return LLMConfig(backend="openrouter", api_key_env=engine["key_env"], profile="bench",
                      profiles={"bench": [engine["model"]]}, max_output_tokens=8192,
                      timeout=180, max_attempts=1)
@@ -117,31 +120,44 @@ def run_engine(engine: dict, scenarios: list[tuple[str, Snapshot]], repeats: int
     results = []
     config = engine_config(engine)
     completion = stub_completion(engine) if selftest else None
+    total = len(scenarios) * repeats
+    done = 0
     for scenario_name, snapshot in scenarios:
         report = diagnose(snapshot)
         for attempt in range(repeats):
+            done += 1
+            stamp = time.strftime("%H:%M:%S")
+            print(f"[{stamp}] {done}/{total} {engine['label']} :: {scenario_name} "
+                  f"run {attempt + 1}/{repeats} ...", flush=True)
             row = {"engine": engine["label"], "scenario": scenario_name, "run": attempt + 1}
             started = time.perf_counter()
             try:
                 outcome = LLMEngine(config, completion=completion).analyze(
                     report.snapshot, report.findings, allow_remote=True)
+                usage = outcome.get("usage") or {}
+                advice = outcome["advice"]
                 row.update(ok=True, latency_s=round(time.perf_counter() - started, 3),
                            input_chars=outcome["input_chars"], system_chars=outcome["system_chars"],
-                           usage=outcome.get("usage") or {}, cost_usd=outcome.get("cost_usd"),
+                           usage=usage, cost_usd=outcome.get("cost_usd"),
                            returned_model=outcome.get("returned_model") or outcome.get("model"),
-                           advice={"summary_chars": len(outcome["advice"].get("summary", "")),
-                                   "hypotheses": len(outcome["advice"].get("hypotheses", [])),
-                                   "risks": len(outcome["advice"].get("risks", [])),
-                                   "questions": len(outcome["advice"].get("questions", [])),
-                                   "sources": len(outcome["advice"].get("sources", [])),
-                                   "rules": len(outcome["advice"].get("rules", {}).get("rules", []))},
+                           advice={"summary_chars": len(advice.get("summary", "")),
+                                   "hypotheses": len(advice.get("hypotheses", [])),
+                                   "risks": len(advice.get("risks", [])),
+                                   "questions": len(advice.get("questions", [])),
+                                   "sources": len(advice.get("sources", [])),
+                                   "rules": len(advice.get("rules", {}).get("rules", []))},
                            findings=len(report.findings))
+                print(f"[{time.strftime('%H:%M:%S')}]   OK {row['latency_s']}s | tokens "
+                      f"{usage.get('prompt_tokens', '-')}/{usage.get('completion_tokens', '-')}"
+                      f" (reasoning {usage.get('reasoning_tokens', '-')}) | rules "
+                      f"{row['advice']['rules']} | model {row['returned_model']}", flush=True)
             except Exception as exc:
                 detail = type(exc).__name__
                 if isinstance(exc, Exception) and str(exc):
                     detail = f"{type(exc).__name__}: {str(exc)[:160]}"
                 row.update(ok=False, latency_s=round(time.perf_counter() - started, 3),
                            error=detail, findings=len(report.findings))
+                print(f"[{time.strftime('%H:%M:%S')}]   FAIL {row['latency_s']}s | {detail}", flush=True)
             results.append(row)
     return results
 
@@ -209,10 +225,12 @@ def main() -> int:
     results = []
     skipped = []
     for engine in selected:
-        if not args.selftest and not __import__("os").environ.get(engine["key_env"]):
+        if not args.selftest and not os.environ.get(engine["key_env"]):
             skipped.append(f"{engine['label']}: missing {engine['key_env']}")
             continue
-        print(f"engine {engine['label']} ...", flush=True)
+        print(f"== engine {engine['label']}: {len(scenarios)} scenariuszy x {args.repeats} "
+              f"= {len(scenarios) * args.repeats} przebiegów"
+              f"{' (selftest, bez sieci)' if args.selftest else ''}", flush=True)
         results += run_engine(engine, scenarios, args.repeats, args.selftest)
 
     pricing = {} if args.selftest else openrouter_pricing()

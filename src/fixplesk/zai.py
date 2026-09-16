@@ -15,7 +15,10 @@ from .config import ZAI_MODELS, LLMConfig
 from .errors import CapabilityError, TransportError
 from .transport import HTTP
 
-ENDPOINT = "https://api.z.ai/api/paas/v4/chat/completions"
+ENDPOINTS = {
+    "standard": "https://api.z.ai/api/paas/v4/chat/completions",
+    "coding": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+}
 CONTRACT_CHECKED_AT = "2026-09-16"
 
 
@@ -65,7 +68,7 @@ def complete(config: LLMConfig, *, model: str, messages: list[dict[str, str]]) -
         raise CapabilityError("Nieprawidłowy format klucza API Z.ai")
     with HTTP(timeout=config.timeout, max_bytes=config.max_response_bytes) as http:
         status, raw, _ = http.request(
-            "POST", ENDPOINT, read_only=False, attempts=1, allow_error_status=True,
+            "POST", ENDPOINTS[config.zai_plan], read_only=False, attempts=1, allow_error_status=True,
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
             json=body,
         )

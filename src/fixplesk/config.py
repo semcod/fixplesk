@@ -160,6 +160,7 @@ ZAI_MODELS = ("glm-5.3", "glm-5.3-flash", "glm-5.2", "glm-5.1", "glm-5", "glm-5-
 
 class LLMConfig(Model):
     backend: Literal["litellm", "openrouter", "deepseek", "zai"] = "litellm"
+    zai_plan: Literal["standard", "coding"] = "coding"
     api_key_env: str = Field(default="OPENROUTER_API_KEY", pattern=r"^[A-Z_][A-Z0-9_]{0,127}$")
     profile: str = Field(default="fast", min_length=1, max_length=64)
     profiles: dict[str, list[str]] = Field(default_factory=lambda: {"fast": [], "accurate": []})
@@ -201,6 +202,8 @@ class LLMConfig(Model):
     def provider_contract(self) -> LLMConfig:
         if len(self.profiles) > 32 or any(len(v) > 16 for v in self.profiles.values()):
             raise ValueError("Zbyt wiele profili/modeli LLM")
+        if self.backend != "zai" and self.zai_plan != "coding":
+            raise ValueError("zai_plan dotyczy wyłącznie backendu 'zai'")
         if self.backend in {"deepseek", "zai"}:
             provider = "DeepSeek" if self.backend == "deepseek" else "Z.ai"
             if self.require_zdr or not self.accept_provider_data_policy:
