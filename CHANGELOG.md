@@ -1,36 +1,15 @@
+# 0.6.1 — 2026-09-17
+
+- Pierwsze publiczne wydanie na PyPI (`pip install fixplesk`); import projektu do Git z tagiem bazowym v0.6.0.
+- Natywny backend `zai` (Z.ai direct): stałe endpointy planu `coding` (GLM Coding Plan) i `standard`, bez SDK, JSON-only, sanityzacja błędów, porzucanie reasoning_content; modele potwierdzone żywą listą `/models` (glm-5.3, glm-5.3-flash i starsze GLM-5.x). Izolacja kluczy między dostawcami w obie strony; limit wyjścia 32 768 tokenów.
+- Domyślne modele per provider i kolejność według dostępności: `LLM_PROVIDER_ORDER`, `LLM_MODEL_DEEPSEEK`/`_ALT`, `LLM_MODEL_ZAI`/`_ALT`, `LLM_MODEL_OPENROUTER`/`_ALT`; jawny fallback na alternatywny model tego samego dostawcy w skryptach demo/benchmark (rdzeń bez cichego fallbacku).
+- Benchmark doradczy (`scripts/benchmark_llm.py`): 7 silników direct/OpenRouter na wspólnych scenariuszach (przykłady + usterki bliźniaka), raportowanie per przebieg na żywo, żywy cennik OpenRouter. Wynik finalny: deepseek-v4-pro 90% zgodności z kontraktem, zai-glm-5.3 60%, oba flashe 30%.
+- Odkrycie inżynierskie udokumentowane w `docs/information/llm-dsl-prompt-pattern.md`: zgodny z DSL przykład reguły w instrukcji systemowej podnosi skuteczność modeli z 0–60% do 30–90%; niezgodny przykład obniża ją do 0%.
+- Demo cyfrowego bliźniaka jedną komendą (`scripts/demo_twin.sh` + compose): izolowany kontener bliźniaka i demo z przepływem offline→preview→doradca wg dostępności kluczy.
+- CI na GitHub Actions: macierz testów 3×Python + PHP, trzy izolowane przepływy Docker (offline `network_mode:none`, bliźniak syntetyczny, prawdziwy WordPress), job demo, ruff w CI. Naprawy przenośności: składnia tmpfs w compose, fixture testowy niezależny od uid, raporty z kontenera przez nazwany wolumen, setuptools w dev.
+- Dokumentacja: `docs/ZAI.md`, `docs/analysis/llm-benchmark.md` (v1.3.0), `docs/information/llm-dsl-prompt-pattern.md`, indeks `docs/README.md`, przykłady `examples/zai/`, szablon `.env.example` śledzony w repo.
+
 # 0.6.0 — 2026-09-16
-
-## [Unreleased]
-
-## [0.6.1] - 2026-09-17
-
-### Docs
-- Update README.md
-
-### Test
-- Update tests/assurance/test_cli_wpdata.py
-- Update tests/assurance/test_feeds_breaches.py
-- Update tests/assurance/test_files.py
-- Update tests/assurance/test_runtime_permissions.py
-- Update tests/conftest.py
-- Update tests/offline/test_backends.py
-- Update tests/offline/test_cli_offline.py
-- Update tests/offline/test_docroot.py
-- Update tests/offline/test_evidence.py
-- Update tests/secops/test_security_engine.py
-- ... and 10 more files
-
-### Other
-- Update lab/client.py
-- Update scripts/benchmark_llm.py
-- Update scripts/demo_guard.py
-- Update scripts/generate_reference.py
-- Update scripts/generate_runbook_reference.py
-- Update scripts/llm_providers.py
-- Update scripts/make_data.py
-- Update scripts/make_offline_examples.py
-- Update scripts/make_security_examples.py
-
 
 - Natywne DeepSeek Chat Completions: V4.1 Flash i V4 Pro, osobny klucz i stały endpoint.
 - Kontrola thinking/effort, większy ograniczony budżet tokenów, JSON i odrzucanie częściowych wyników.
