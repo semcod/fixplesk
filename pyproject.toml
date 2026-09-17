@@ -35,6 +35,7 @@ solver = ["z3-solver>=4.13,<5"]
     "setuptools>=77",
     "goal>=2.1.0; python_version >= '3.12'",
     "costs>=0.1.53; python_version >= '3.9'",
+    "pfix>=0.1.60; python_version >= '3.10'",
 ]
 
 [project.scripts]
@@ -74,3 +75,19 @@ max_commits = 500
 
 # Cost thresholds for badge colors (USD)
 badge_color_thresholds = { low = 1.0, medium = 5.0, high = 10.0, critical = 50.0 }
+
+[tool.pfix]
+# Self-healing Python configuration
+model = "openrouter/qwen/qwen3-coder-next"
+auto_apply = true
+auto_install_deps = true
+auto_restart = false
+max_retries = 3
+create_backups = false
+git_auto_commit = false
+
+[tool.pfix.runtime_todo]
+enabled = true
+todo_file = "TODO.md"
+min_severity = "low"
+deduplicate = true
