@@ -4,7 +4,7 @@
 
 ## AI Cost Tracking
 
-![PyPI](https://img.shields.io/badge/pypi-costs-blue) ![Version](https://img.shields.io/badge/version-0.6.1-blue) ![Python](https://img.shields.io/badge/python-3.9+-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green)
+![PyPI](https://img.shields.io/badge/pypi-fixplesk-blue) ![Version](https://img.shields.io/badge/version-0.6.1-blue) ![Python](https://img.shields.io/badge/python-3.11+-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 ![AI Cost](https://img.shields.io/badge/AI%20Cost-$1.68-orange) ![Human Time](https://img.shields.io/badge/Human%20Time-5.8h-blue) ![Model](https://img.shields.io/badge/Model-openrouter%2Fqwen%2Fqwen3--coder--next-lightgrey)
 
 - 🤖 **LLM usage:** $1.6812 (12 commits)
@@ -277,4 +277,4 @@ Poprzednia instrukcja: `docs/history/README_0.4.0.md`.
 
 ## License
 
-Licensed under Apache-2.0.
+Licensed under the MIT License (see `LICENSE`).
