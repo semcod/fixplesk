@@ -92,7 +92,8 @@ o wynikach. Puste `rules:[]` (runda 1): v4-pro 60%, flash 7%, GLM 0%. Przykład 
 kształcie („path" jako pole, runda 2): wszystkie silniki 0% (modele kopiują zły wzorzec).
 Przykład zgodny z DSL (`{"wordpress.multisite":{"eq":false}}` + `suggest.text`, runda 3 —
 tabela wyżej): v4-pro 90%, glm-5.3 60%, flashe 30%. Wzorzec w promptcie to element
-infrastruktury pomiaru, nie detal.
+infrastruktury pomiaru, nie detal. Mechanizm i pełny przebieg odkrycia opisuje
+`docs/information/llm-dsl-prompt-pattern.md`.
 
 Koszt: direct DeepSeek i plan coding Z.ai nie zwracają pola `cost` (reported $ = None);
 szacunki wg cennika OpenRouter dla odpowiedników modelowych — rząd wielkości, nie fakt
