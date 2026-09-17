@@ -1,0 +1,38 @@
+ Network fixplesk-demo_lab  Creating
+ Network fixplesk-demo_lab  Created
+ Network fixplesk-demo_default  Creating
+ Network fixplesk-demo_default  Created
+ Container fixplesk-demo-twin-1  Creating
+ Container fixplesk-demo-twin-1  Created
+ Container fixplesk-demo-twin-1  Starting
+ Container fixplesk-demo-twin-1  Started
+== twin fault: http_failure
+== offline diagnosis: 2 finding(s)
+   - [error] nginx: problem z upstream
+   - [warning] Osiągnięto pm.max_children
+== no provider key present (DEEPSEEK_API_KEY/ZAI_API_KEY/OPENROUTER_API_KEY); stopping at offline diagnosis + preview
+{
+  "provider": "zai",
+  "backend": "zai",
+  "endpoint": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+  "api_key_env": "ZAI_API_KEY",
+  "profile": "demo",
+  "models": [
+    "glm-5.3"
+  ],
+  "remote_verified": false,
+  "zdr_routing_requested": false,
+  "provider_retention_verified": false,
+  "accept_provider_data_policy": true,
+  "privacy_mode": "strict",
+  "thinking": "enabled",
+  "reasoning_effort": null,
+  "max_output_tokens": 32768,
+  "max_attempts": 1,
+  "timeout_seconds": 180,
+  "cross_provider_fallback": false,
+  "contract_checked_at": "2026-09-16",
+  "warnings": [
+    "Z.ai direct: fixplesk nie wymusza ZDR ani nie poświadcza retencji dostawcy. Zgoda na jego politykę nie oznacza anonimizacji nieodwracalnej."
+  ]
+}
