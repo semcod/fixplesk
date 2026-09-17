@@ -4,7 +4,12 @@ import itertools
 import pytest
 
 from fixplesk.errors import CapabilityError
-from fixplesk.local_analysis import constraint_audit, dependency_order, robust_metric_check, search_runbooks
+from fixplesk.local_analysis import (
+    constraint_audit,
+    dependency_order,
+    robust_metric_check,
+    search_runbooks,
+)
 from fixplesk.workflow import TRANSITIONS, docroot_order, simulate_protocol, transition
 
 

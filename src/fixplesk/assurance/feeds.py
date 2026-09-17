@@ -16,7 +16,6 @@ from urllib.parse import urlencode
 
 import httpx
 
-from fixplesk.security import atomic_write
 from .common import age, fresh, now, private_directory, read_bytes, read_json, write_json
 from .filesystem import validate_checksums
 

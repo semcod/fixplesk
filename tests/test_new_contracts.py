@@ -12,7 +12,7 @@ from fixplesk.errors import AuthorizationError, ConfigurationError, ExecutionErr
 from fixplesk.executor import Executor
 from fixplesk.explain import explain_plan, render_explanation
 from fixplesk.models import Plan, ReadCheck, Snapshot, Step, utcnow
-from fixplesk.twin import build_fact, validate_fact, snapshot_fact
+from fixplesk.twin import build_fact, snapshot_fact, validate_fact
 
 
 def test_backup_actual_hash_checked(config, backup_manifest):
@@ -133,8 +133,9 @@ def test_cli_llm_preview_no_config_no_network(tmp_path, capsys):
 
 def test_python_package_renamed():
     import importlib.util
-    import fixplesk
     import tomllib
+
+    import fixplesk
     metadata = tomllib.loads((Path(__file__).resolve().parents[1] / "pyproject.toml").read_text())
     assert fixplesk.__version__ == metadata["project"]["version"]
     assert importlib.util.find_spec("pleskme") is None
@@ -202,6 +203,7 @@ def test_sigkill_preserves_committed_intent_and_blocks_new_plan(tmp_path):
     import signal
     import subprocess
     import sys
+
     from fixplesk.store import Store
     directory = tmp_path/'state'
     code = '''import sys,time

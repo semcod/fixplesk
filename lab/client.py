@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from fixplesk.errors import TransportError

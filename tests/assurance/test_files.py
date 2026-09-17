@@ -1,14 +1,12 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 
 import pytest
 
-from fixplesk.assurance.common import anchored_file, read_bytes, relative
+from fixplesk.assurance.common import now, read_bytes, relative
 from fixplesk.assurance.filesystem import ScanLimits, compare, scan, validate_checksums
 from fixplesk.assurance.indicators import apply_indicators, load_indicators
-from fixplesk.assurance.common import now
 
 
 @pytest.mark.parametrize('value', ['../x', '/etc/passwd', 'a/../../b', 'a//b', 'a/./b', 'a\\b', '', 'a\nxx', 'a\x00x'])

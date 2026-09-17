@@ -4,7 +4,6 @@ import json
 
 import pytest
 
-from fixplesk.diagnostics import diagnose
 from fixplesk.dsl import RuleEngine, get_path, load_rules, matches, render
 from fixplesk.errors import RuleError
 from fixplesk.models import Event, Snapshot

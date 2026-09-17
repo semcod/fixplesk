@@ -87,9 +87,10 @@ def engine_config(engine: dict) -> LLMConfig:
     if engine["backend"] in {"deepseek", "zai"}:
         extra = {"zai_plan": os.environ.get("LLM_ZAI_PLAN", "coding")} if engine["backend"] == "zai" else {}
         timeout = 480 if engine["backend"] == "zai" else 180
+        tokens = 32768 if engine["backend"] == "zai" else 16384
         return LLMConfig(backend=engine["backend"], api_key_env=engine["key_env"], profile="bench",
                          profiles={"bench": [engine["model"]]}, require_zdr=False,
-                         accept_provider_data_policy=True, max_output_tokens=16384,
+                         accept_provider_data_policy=True, max_output_tokens=tokens,
                          timeout=timeout, max_attempts=1, **extra)
     return LLMConfig(backend="openrouter", api_key_env=engine["key_env"], profile="bench",
                      profiles={"bench": [engine["model"]]}, max_output_tokens=8192,

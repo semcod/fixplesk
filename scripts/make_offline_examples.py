@@ -10,9 +10,22 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from fixplesk.diagnostics import diagnose
-from fixplesk.docroot import CapabilityCapture, DocrootInvestigation, PathObservation, propose_docroot, render_docroot
+from fixplesk.docroot import (
+    CapabilityCapture,
+    DocrootInvestigation,
+    PathObservation,
+    propose_docroot,
+    render_docroot,
+)
 from fixplesk.models import Snapshot, utcnow
-from fixplesk.offline import EvidenceBundle, Fact, advisory_plan, load_runbooks, render_triage, triage
+from fixplesk.offline import (
+    EvidenceBundle,
+    Fact,
+    advisory_plan,
+    load_runbooks,
+    render_triage,
+    triage,
+)
 from fixplesk.reports import render_report
 from lab.docroot_twin import DocrootTwin, ModelSite
 

@@ -1,11 +1,13 @@
 """Offline security subcommands, intentionally separate from mutation paths."""
 from __future__ import annotations
+
 import argparse
 import json
 import os
 import stat
 from pathlib import Path
 from typing import Any
+
 from .engine import advisory_plan, analyze, catalog, render, safe_summary
 from .importers import ImportContext, import_scanner, summarize_postqueue
 from .models import SecurityBundle

@@ -92,8 +92,8 @@ def test_cli_protocol_and_metrics(no_remote, tmp_path):
 
 def test_offline_unstructured_evidence_is_not_added_to_llm_payload(symptom):
     from fixplesk.config import LLMConfig
-    from fixplesk.privacy import private_payload
     from fixplesk.offline import triage
+    from fixplesk.privacy import private_payload
     symptom.observations["offline"] = {"private_evidence":"NEVER_SEND_PRIVATE_INVESTIGATION_SENTINEL"}
     payload, _ = private_payload(symptom,[],[],LLMConfig())
     assert "NEVER_SEND_PRIVATE_INVESTIGATION_SENTINEL" not in json.dumps(payload)

@@ -1,5 +1,6 @@
 """Generate the offline handbook from reviewed bundled data, without network."""
 from pathlib import Path
+
 from fixplesk.offline import load_runbooks
 from fixplesk.sources import source_map
 

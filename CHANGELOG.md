@@ -1,5 +1,37 @@
 # 0.6.0 — 2026-09-16
 
+## [Unreleased]
+
+## [0.6.1] - 2026-09-17
+
+### Docs
+- Update README.md
+
+### Test
+- Update tests/assurance/test_cli_wpdata.py
+- Update tests/assurance/test_feeds_breaches.py
+- Update tests/assurance/test_files.py
+- Update tests/assurance/test_runtime_permissions.py
+- Update tests/conftest.py
+- Update tests/offline/test_backends.py
+- Update tests/offline/test_cli_offline.py
+- Update tests/offline/test_docroot.py
+- Update tests/offline/test_evidence.py
+- Update tests/secops/test_security_engine.py
+- ... and 10 more files
+
+### Other
+- Update lab/client.py
+- Update scripts/benchmark_llm.py
+- Update scripts/demo_guard.py
+- Update scripts/generate_reference.py
+- Update scripts/generate_runbook_reference.py
+- Update scripts/llm_providers.py
+- Update scripts/make_data.py
+- Update scripts/make_offline_examples.py
+- Update scripts/make_security_examples.py
+
+
 - Natywne DeepSeek Chat Completions: V4.1 Flash i V4 Pro, osobny klucz i stały endpoint.
 - Kontrola thinking/effort, większy ograniczony budżet tokenów, JSON i odrzucanie częściowych wyników.
 - Strict obowiązkowy w DeepSeek, jawna akceptacja braku wymuszenia ZDR po stronie adaptera.

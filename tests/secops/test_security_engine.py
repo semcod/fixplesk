@@ -1,18 +1,20 @@
 from __future__ import annotations
+
 import json
 import socket
 import subprocess
-from datetime import datetime, timedelta, timezone
 from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from pydantic import ValidationError
-from fixplesk.secops.demo import demo_bundle
-from fixplesk.secops.engine import analyze, advisory_plan, catalog, render, safe_summary
-from fixplesk.secops.models import Asset, Observation, SecurityBundle, Policy
-from fixplesk.secops.importers import ImportContext, import_scanner, summarize_postqueue
+
 from fixplesk.cli import main
 from fixplesk.models import Plan
+from fixplesk.secops.demo import demo_bundle
+from fixplesk.secops.engine import advisory_plan, analyze, catalog, render, safe_summary
+from fixplesk.secops.importers import ImportContext, import_scanner, summarize_postqueue
+from fixplesk.secops.models import Asset, Observation, SecurityBundle
 
 NOW = datetime(2026, 9, 15, 12, tzinfo=timezone.utc)
 CAT = catalog()
@@ -244,9 +246,10 @@ def test_bad_queue_inputs(field,value):
 
 
 def test_offline_cli_never_network_or_executor(tmp_path, monkeypatch):
+    import httpx
+
     from fixplesk.collector import Collector
     from fixplesk.executor import Executor
-    import httpx
     def denied(*a,**kw): raise AssertionError("Unexpected external action")
     monkeypatch.setattr(socket,"create_connection",denied)
     monkeypatch.setattr(socket.socket,"connect",denied)
@@ -274,6 +277,7 @@ def test_cli_bad_input_does_not_echo_secret(tmp_path,capsys):
 
 def test_reader_rejects_fifo_without_waiting(tmp_path):
     import os
+
     from fixplesk.secops.cli import _read
     path = tmp_path / 'pipe'
     os.mkfifo(path)

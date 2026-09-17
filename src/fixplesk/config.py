@@ -193,7 +193,7 @@ class LLMConfig(Model):
             value = dict(value)
             value.setdefault("api_key_env", "ZAI_API_KEY")
             value.setdefault("profiles", {"fast": ["glm-5.3-flash"], "accurate": ["glm-5.3"]})
-            value.setdefault("max_output_tokens", 16384)
+            value.setdefault("max_output_tokens", 32768)
             value.setdefault("timeout", 180)
             value.setdefault("max_attempts", 1)
         return value

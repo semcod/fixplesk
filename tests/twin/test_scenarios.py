@@ -1,18 +1,14 @@
 from __future__ import annotations
 
-import json
-from dataclasses import replace
-
 import pytest
 
 from fixplesk.config import Principal
 from fixplesk.errors import AuthorizationError, ExecutionError
 from fixplesk.executor import Executor
-from fixplesk.models import Plan, ReadCheck, Snapshot, Step, utcnow
+from fixplesk.models import Plan, ReadCheck, Snapshot, Step
 from fixplesk.operations import reconcile
-from fixplesk.recovery import inventory_digest
 from fixplesk.store import Store
-from lab.client import TwinRunner, request
+from lab.client import TwinRunner
 
 
 def execute(twin, plan=None):

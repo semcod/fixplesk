@@ -14,15 +14,15 @@ from pydantic import ValidationError
 from . import __version__
 from .backup import BackupManifest
 from .collector import Collector
-from .config import Config, LLMConfig, METHODS, default_path, init_config, load_config
+from .config import METHODS, Config, LLMConfig, default_path, init_config, load_config
 from .diagnostics import diagnose
 from .dsl import load_rules
 from .errors import AuthorizationError, ConfigurationError, FixpleskError
 from .executor import Executor
+from .explain import explain_plan, render_explanation
 from .graph import correlation_graph, to_dot
 from .llm import LLMEngine, provider_info
 from .models import DiagnosticReport, ExecutionReport, Plan, ReadCheck, RuleSet, Snapshot, Step
-from .explain import explain_plan, render_explanation
 from .privacy import private_payload
 from .recovery import inventory_digest
 from .reports import render_report
@@ -316,8 +316,8 @@ def _run(args: argparse.Namespace) -> int:
     elif cmd == "tools":
         emit(registry.list(), args.output)
     elif cmd == "schema":
+        from .docroot import CapabilityCapture, DocrootInvestigation
         from .offline import EvidenceBundle, RunbookCatalogue
-        from .docroot import DocrootInvestigation, CapabilityCapture
         models = {"snapshot": Snapshot, "rules": RuleSet, "plan": Plan, "config": Config, "report": DiagnosticReport, "execution": ExecutionReport, "backup": BackupManifest, "evidence": EvidenceBundle, "docroot": DocrootInvestigation,
                   "capability": CapabilityCapture, "runbooks": RunbookCatalogue}
         emit(models[args.kind].model_json_schema(), args.output)
@@ -454,7 +454,7 @@ def _run(args: argparse.Namespace) -> int:
             emit(result, args.output)
             return 0 if result["passed"] else 3
         elif cmd == "recovery":
-            from .operations import recovery_status, reconcile
+            from .operations import reconcile, recovery_status
             if args.action == "status":
                 result = recovery_status(config, args.digest)
             else:

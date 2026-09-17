@@ -59,7 +59,7 @@ def test_provider_defaults():
     c = cfg()
     assert c.api_key_env == "ZAI_API_KEY"
     assert c.profiles == {"fast": ["glm-5.3-flash"], "accurate": ["glm-5.3"]}
-    assert c.max_attempts == 1 and c.max_output_tokens == 16384 and c.timeout == 180
+    assert c.max_attempts == 1 and c.max_output_tokens == 32768 and c.timeout == 180
     assert c.zai_plan == "coding"
 
 
@@ -205,6 +205,20 @@ def test_input_budget_and_message_contract():
         zai.request_body(cfg(), "glm-5.3", [{"role": "assistant", "content": "json"}])
     with pytest.raises(CapabilityError):
         zai.request_body(cfg(), "deepseek-flash", [{"role": "user", "content": "json"}])
+
+
+def test_documented_example_configs():
+    import tomllib
+    from pathlib import Path
+
+    from fixplesk.config import Config
+    root = Path(__file__).resolve().parents[1]
+    full = Config.model_validate(tomllib.loads((root / "examples/zai/config.toml").read_text()))
+    section = LLMConfig.model_validate(tomllib.loads((root / "examples/zai/llm-section.toml").read_text())["llm"])
+    assert full.llm == section and full.llm.backend == "zai"
+    example = Snapshot.model_validate_json((root / "examples/zai/snapshot.json").read_text())
+    target = full.target(example.domain)
+    assert (example.tenant_id, example.subscription_id) == (target.tenant_id, target.subscription_id)
 
 
 def test_provider_model_metadata_is_not_free_text(network):

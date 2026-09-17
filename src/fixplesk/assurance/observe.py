@@ -6,7 +6,6 @@ import os
 import re
 import time
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -14,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from fixplesk.config import Config, Target
 from fixplesk.security import confined_file
 from fixplesk.transport import make_runner
+
 from .common import now
 
 

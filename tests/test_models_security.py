@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import os
 import stat
-from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
@@ -10,7 +9,15 @@ from pydantic import ValidationError
 from fixplesk.config import Target, init_config, load_config
 from fixplesk.errors import AuthorizationError, ConfigurationError
 from fixplesk.models import Snapshot, Step, domain_name
-from fixplesk.security import atomic_write, check_private_file, confined_file, https_url, private_dir, read_bounded, redact
+from fixplesk.security import (
+    atomic_write,
+    check_private_file,
+    confined_file,
+    https_url,
+    private_dir,
+    read_bounded,
+    redact,
+)
 
 
 @pytest.mark.parametrize("name", ["example.com", "EXAMPLE.COM.", "sub.example.com", "żółw.example"])

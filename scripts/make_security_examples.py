@@ -1,12 +1,15 @@
 """Write clearly synthetic, fresh secops examples; never collect live evidence."""
 from __future__ import annotations
+
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+
 from fixplesk.secops.demo import demo_bundle
-from fixplesk.secops.engine import analyze, advisory_plan, render, safe_summary
-from fixplesk.secops.models import SecurityBundle
+from fixplesk.secops.engine import advisory_plan, analyze, render, safe_summary
 from fixplesk.secops.importers import ImportContext
+from fixplesk.secops.models import SecurityBundle
+
 ROOT = Path(__file__).resolve().parents[1]
 
 def write(path: Path, data: object) -> None:

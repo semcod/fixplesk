@@ -10,12 +10,13 @@ import zipfile
 from pathlib import Path
 
 from fixplesk.config import load_config
-from .common import digest, now, read_bytes, read_json, write_json
+
+from .common import digest, read_bytes, read_json, write_json
+from .feeds import SOURCES, FeedCache, enrich_priorities, match_wordpress
 from .filesystem import ScanLimits, compare, scan
-from .feeds import SOURCES, FeedCache, match_wordpress, enrich_priorities
-from .runtime import ScriptSpec, Session
 from .observe import ObservationPolicy, observe
 from .permissions import PermissionPlan, checked_target, dry_run, execute, make_plan, reconcile
+from .runtime import ScriptSpec, Session
 
 
 def register(commands) -> None:
@@ -144,8 +145,8 @@ def run(args: argparse.Namespace, emit) -> int:
     group, action = args.guard_group, getattr(args, 'guard_action', None)
     out = getattr(args, 'output', None)
     if group == 'schema':
-        from .wpdata import WPDataExport
         from .indicators import HashIndicator
+        from .wpdata import WPDataExport
         models = {'script': ScriptSpec, 'policy': ObservationPolicy, 'permission-plan': PermissionPlan,
                   'wp-data': WPDataExport, 'hash-indicator': HashIndicator, 'scan-limits': ScanLimits}
         emit(models[args.kind].model_json_schema(), out)
@@ -171,7 +172,12 @@ def run(args: argparse.Namespace, emit) -> int:
         from .wpdata import WPDataExport, inspect_wp_data
         emit(inspect_wp_data(WPDataExport.model_validate(read_json(args.input))), out)
     elif group == 'breach':
-        from .breaches import (check_email_online, check_password_file, check_password_online, email_range_result)
+        from .breaches import (
+            check_email_online,
+            check_password_file,
+            check_password_online,
+            email_range_result,
+        )
         if not args.consent:
             raise ValueError('Wymagana zgoda właściciela lub uprawnionego administratora (--consent)')
         if action == 'email':

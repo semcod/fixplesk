@@ -25,3 +25,14 @@ jobs:
         with:
           name: wordpress-results
           path: test-results/
+  twin-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/demo_twin.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: twin-demo-log
+          path: test-results/

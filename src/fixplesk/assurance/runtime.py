@@ -23,7 +23,8 @@ from fixplesk.config import Config, Target
 from fixplesk.recovery import inventory_digest
 from fixplesk.security import atomic_write
 from fixplesk.store import Store
-from .common import digest, now, private_directory, read_bytes, read_json, relative, write_json
+
+from .common import now, private_directory, read_bytes, read_json, relative, write_json
 
 
 class ScriptSpec(BaseModel):

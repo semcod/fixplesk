@@ -1,15 +1,14 @@
 import json
-import os
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
+from fixplesk.assurance.common import now, write_json
+from fixplesk.assurance.feeds import FeedCache, enrich_priorities
+from fixplesk.assurance.wpdata import WPDataExport, inspect_wp_data
 from fixplesk.cli import main
 from fixplesk.config import init_config
-from fixplesk.assurance.common import now, write_json
-from fixplesk.assurance.wpdata import WPDataExport, inspect_wp_data
-from fixplesk.assurance.feeds import FeedCache, enrich_priorities
 
 
 @pytest.mark.parametrize('kind',['script','policy','permission-plan','wp-data','hash-indicator','scan-limits'])
@@ -110,4 +109,5 @@ def test_session_cli_no_state_escape(tmp_path, monkeypatch):
                         '--approve',record['sha256'],'--execute','--output',str(tmp_path/'run.json')])==0
     assert main(prefix+['export','--domain','example.com','--session',str(folder),'--output',str(tmp_path/'session.zip')])==0
     assert (tmp_path/'state'/'guard-sessions'/folder.name/record['script']).exists()
-    import shutil;shutil.rmtree(folder)
+    import shutil
+    shutil.rmtree(folder)

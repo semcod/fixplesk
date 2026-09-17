@@ -17,8 +17,16 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictBool, fi
 from fixplesk.config import Config, Target
 from fixplesk.recovery import inventory_digest
 from fixplesk.store import Store
+
 from .common import anchored_file, digest, file_hash, fresh, identity, now, open_dir, relative
-from .observe import ObservationPolicy, compare_observations, log_cursors, log_deltas, observe, validate_scope
+from .observe import (
+    ObservationPolicy,
+    compare_observations,
+    log_cursors,
+    log_deltas,
+    observe,
+    validate_scope,
+)
 
 
 class Preimage(BaseModel):

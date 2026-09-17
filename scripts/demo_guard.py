@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
 """Generate a local, synthetic assurance demo. Never contacts a server or provider."""
 from __future__ import annotations
+
 import argparse
 import gzip
 import hashlib
 import json
-import os
-from pathlib import Path
 import shutil
 import sys
 import zipfile
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from fixplesk.config import Config, Principal, Target
+from fixplesk.assurance.breaches import email_range_result, password_range_result
 from fixplesk.assurance.common import now, private_directory, read_bytes, write_json
-from fixplesk.assurance.filesystem import ScanLimits, scan, compare
-from fixplesk.assurance.indicators import load_indicators, apply_indicators
-from fixplesk.assurance.feeds import FeedCache, match_wordpress, enrich_priorities
-from fixplesk.assurance.runtime import Session, ScriptSpec
+from fixplesk.assurance.feeds import FeedCache, enrich_priorities, match_wordpress
+from fixplesk.assurance.filesystem import compare, scan
+from fixplesk.assurance.indicators import apply_indicators, load_indicators
 from fixplesk.assurance.observe import HTTPCheck, ObservationPolicy
-from fixplesk.assurance.permissions import make_plan, dry_run, execute
+from fixplesk.assurance.permissions import dry_run, execute, make_plan
+from fixplesk.assurance.runtime import ScriptSpec, Session
 from fixplesk.assurance.wpdata import WPDataExport, inspect_wp_data
-from fixplesk.assurance.breaches import password_range_result, email_range_result
+from fixplesk.config import Config, Principal, Target
 
 
 def observation(ok=True):

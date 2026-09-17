@@ -1,5 +1,6 @@
 """Synthetic example, not actual vulnerabilities or records from a real server."""
 from datetime import datetime, timedelta, timezone
+
 from .models import Asset, Component, Coverage, Observation, SecurityBundle, Vulnerability
 
 

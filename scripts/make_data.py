@@ -1,5 +1,6 @@
 """Rebuild bundled rule/source data from readable definitions (development only)."""
 from pathlib import Path
+
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1] / 'src/fixplesk/data'

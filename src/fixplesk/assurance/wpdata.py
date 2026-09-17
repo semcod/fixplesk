@@ -1,7 +1,6 @@
 """Bounded offline audit of explicitly exported WP fields; never executes serialized data."""
 from __future__ import annotations
 
-import hashlib
 import re
 from typing import Literal
 from urllib.parse import urlsplit

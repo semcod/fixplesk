@@ -3,13 +3,18 @@ from __future__ import annotations
 from datetime import timedelta
 
 import pytest
+from conftest import FakeRunner
 
-from fixplesk.errors import AuthorizationError, CapabilityError, ExecutionError, RuleError, TransportError
+from fixplesk.errors import (
+    AuthorizationError,
+    CapabilityError,
+    ExecutionError,
+    RuleError,
+)
 from fixplesk.executor import Executor
-from fixplesk.models import Plan, Step, utcnow
+from fixplesk.models import Step, utcnow
 from fixplesk.store import Store
 from fixplesk.tools import default_registry
-from conftest import FakeRunner
 
 
 def changed(plan, name, args=None):

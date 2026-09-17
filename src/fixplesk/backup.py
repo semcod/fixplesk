@@ -5,7 +5,6 @@ This does not create backups, prove application consistency, or execute a restor
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import stat
 from datetime import datetime

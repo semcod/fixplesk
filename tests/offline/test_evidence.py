@@ -5,7 +5,15 @@ from pydantic import ValidationError
 
 from fixplesk.errors import AuthorizationError
 from fixplesk.models import Event
-from fixplesk.offline import EvidenceBundle, Fact, advisory_plan, fact_state, load_runbooks, render_triage, triage
+from fixplesk.offline import (
+    EvidenceBundle,
+    Fact,
+    advisory_plan,
+    fact_state,
+    load_runbooks,
+    render_triage,
+    triage,
+)
 
 
 def fact(clock, value=True, **kwargs):

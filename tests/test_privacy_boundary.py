@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from fixplesk.config import LLMConfig
-from fixplesk.errors import AuthorizationError, PrivacyError, TransportError
+from fixplesk.errors import AuthorizationError, PrivacyError
 from fixplesk.llm import LLMEngine
 from fixplesk.models import Event, Finding, Snapshot
 from fixplesk.privacy import OutboundPrivacy, private_payload

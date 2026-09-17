@@ -1,19 +1,18 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import httpx
 import pytest
+from conftest import FakeRunner
 
 from fixplesk.cli import main
 from fixplesk.collector import Collector
 from fixplesk.config import init_config
-from fixplesk.errors import AuthorizationError, CapabilityError, ConfigurationError
+from fixplesk.errors import AuthorizationError, ConfigurationError
 from fixplesk.plugins import load_collector_plugins
 from fixplesk.providers.wordpress import WordPressAgent, WordPressCLI, wp_argv
 from fixplesk.transport import HTTP
-from conftest import FakeRunner
 
 
 def test_wpcli_collection_and_boolean_unknown(config):

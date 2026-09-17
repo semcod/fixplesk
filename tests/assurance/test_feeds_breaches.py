@@ -1,18 +1,27 @@
 import gzip
 import hashlib
 import json
-import os
 import subprocess
 from datetime import datetime, timedelta, timezone
 
 import httpx
 import pytest
 
-from fixplesk.assurance.breaches import (check_email_online, check_password_file, check_password_online,
-                                       email_range_result, normalize_email, password_range_result)
+from fixplesk.assurance.breaches import (
+    check_email_online,
+    check_password_file,
+    check_password_online,
+    normalize_email,
+    password_range_result,
+)
 from fixplesk.assurance.common import now
-from fixplesk.assurance.feeds import (FeedCache, decode, get_bytes, in_interval, match_wordpress,
-                                     numeric_version, parameters)
+from fixplesk.assurance.feeds import (
+    FeedCache,
+    decode,
+    in_interval,
+    match_wordpress,
+    numeric_version,
+)
 
 
 def wfi():

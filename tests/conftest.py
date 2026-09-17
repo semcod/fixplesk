@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import os
 import pwd
-from pathlib import Path
 
 import pytest
 
@@ -82,6 +81,7 @@ def plan(config):
 @pytest.fixture
 def backup_manifest(config, tmp_path):
     import hashlib
+
     from fixplesk.models import utcnow
     artifact = tmp_path / "backup.bin"
     artifact.write_bytes(b"synthetic-fixture-backup")

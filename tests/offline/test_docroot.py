@@ -3,7 +3,14 @@ from datetime import timedelta
 import pytest
 from pydantic import ValidationError
 
-from fixplesk.docroot import CapabilityCapture, DocrootInvestigation, absolute_posix, parse_capabilities, propose_docroot, relative_root, render_docroot
+from fixplesk.docroot import (
+    DocrootInvestigation,
+    absolute_posix,
+    parse_capabilities,
+    propose_docroot,
+    relative_root,
+    render_docroot,
+)
 
 
 def modify(i, **values):

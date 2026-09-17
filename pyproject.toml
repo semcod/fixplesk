@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fixplesk"
-version = "0.6.0"
+version = "0.6.1"
 description = "Tenant-scoped Plesk and WordPress diagnostics, declarative playbooks, and guarded remediation"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT"
-authors = [{name = "fixplesk contributors"}]
+license = "Apache-2.0"
+authors = [{name = "fixplesk contributors"}, {name = "Tom Sapletta",email = "tom@sapletta.com"}]
 keywords = ["plesk", "wordpress", "diagnostics", "wp-cli", "openrouter", "litellm", "deepseek"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -54,10 +54,13 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+extend-exclude = ["examples/guard/reviewable-session"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
-ignore = ["E501"]
+# E501 long lines, E701/E702 compact one-liners, E731 lambdas and E402
+# bootstrap imports are part of the established codebase style.
+ignore = ["E501", "E701", "E702", "E731", "E402"]
 
 [tool.costs]
 # AI Cost tracking configuration

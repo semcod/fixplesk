@@ -4,17 +4,17 @@ import json
 
 import httpx
 import pytest
+from conftest import FakeRunner
 
 from fixplesk.cli import demo_snapshot
 from fixplesk.config import LLMConfig, PleskConfig
 from fixplesk.diagnostics import diagnose
 from fixplesk.errors import AuthorizationError, CapabilityError, TransportError
-from fixplesk.llm import LLMEngine, advisory_payload
+from fixplesk.llm import LLMEngine
 from fixplesk.providers.plesk import PleskREST, PleskXML, WPToolkit
-from fixplesk.sources import KnowledgeBase, PlainText, _download, catalogue
+from fixplesk.sources import KnowledgeBase, _download, catalogue
 from fixplesk.store import Store
 from fixplesk.transport import HTTP
-from conftest import FakeRunner
 
 
 def test_rest_admin_only(user_config):
