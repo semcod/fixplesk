@@ -528,6 +528,15 @@ def _run(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    try:
+        from .autoupdate import check_for_updates
+        check_for_updates("fixplesk")
+    except Exception:
+        try:
+            from fixplesk.autoupdate import check_for_updates
+            check_for_updates("fixplesk")
+        except Exception:
+            pass
     args = parser().parse_args(argv)
     try:
         return _run(args)
