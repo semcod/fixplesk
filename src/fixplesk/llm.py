@@ -50,9 +50,13 @@ class LLMEngine:
         if not model.startswith("openrouter/") or len(model.split("/")) < 3:
             raise CapabilityError("Podaj pełne ID: openrouter/dostawca/model")
         if self.config.backend == "openrouter":
+            app_name = os.getenv("OPENROUTER_APP_NAME", "fixplesk")
+            app_url = os.getenv("OPENROUTER_APP_URL", "https://github.com/semcod/fixplesk")
             with HTTP(timeout=self.config.timeout, max_bytes=256_000) as http:
                 return http.json("POST", "https://openrouter.ai/api/v1/chat/completions",
-                                 headers={"Authorization": f"Bearer {key}", "X-OpenRouter-Title": "fixplesk"},
+                                 headers={"Authorization": f"Bearer {key}",
+                                          "HTTP-Referer": app_url,
+                                          "X-OpenRouter-Title": app_name},
                                  json={"model": model.removeprefix("openrouter/"), "messages": messages,
                                        "max_tokens": self.config.max_output_tokens,
                                        "response_format": {"type": "json_object"},

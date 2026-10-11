@@ -109,7 +109,17 @@ def stub_completion(engine: dict):
 
 def openrouter_pricing() -> dict[str, tuple[float, float]]:
     try:
-        with urllib.request.urlopen(OPENROUTER_MODELS_URL, timeout=15) as response:
+        app_name = os.getenv("OPENROUTER_APP_NAME", "fixplesk")
+        app_url = os.getenv("OPENROUTER_APP_URL", "https://github.com/semcod/fixplesk")
+        req = urllib.request.Request(
+            OPENROUTER_MODELS_URL,
+            headers={
+                "User-Agent": f"{app_name}/bench",
+                "HTTP-Referer": app_url,
+                "X-OpenRouter-Title": app_name,
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as response:
             data = json.load(response)["data"]
         return {m["id"]: (float(m.get("pricing", {}).get("prompt", 0)),
                           float(m.get("pricing", {}).get("completion", 0))) for m in data}
