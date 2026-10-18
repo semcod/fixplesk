@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fixplesk"
-version = "0.6.1"
+version = "0.6.2"
 description = "Tenant-scoped Plesk and WordPress diagnostics, declarative playbooks, and guarded remediation"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "Apache-2.0"
+license = {text = "Apache-2.0"}
 authors = [{name = "fixplesk contributors"}, {name = "Tom Sapletta",email = "tom@sapletta.com"}]
 keywords = ["plesk", "wordpress", "diagnostics", "wp-cli", "openrouter", "litellm", "deepseek"]
 classifiers = [
