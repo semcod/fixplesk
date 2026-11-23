@@ -78,6 +78,8 @@ def parser() -> argparse.ArgumentParser:
     register_security(commands)
     from .assurance.cli import register as register_guard
     register_guard(commands)
+    from .hygiene.cli import register as register_hygiene
+    register_hygiene(commands)
 
     def output(command: argparse.ArgumentParser, formats: bool = False) -> None:
         command.add_argument("--output", type=Path)
@@ -242,6 +244,9 @@ def _run(args: argparse.Namespace) -> int:
     if args.command == "security":
         from .secops.cli import run as run_security
         return run_security(args, emit)
+    if args.command == "hygiene":
+        from .hygiene.cli import run as run_hygiene
+        return run_hygiene(args, emit)
     cmd = args.command
     registry = default_registry()
     if cmd == "init":
