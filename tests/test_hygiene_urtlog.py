@@ -213,18 +213,53 @@ def test_ssh_runner_builder_enforces_strict_options() -> None:
     assert "2222" in wrapped
 
 
-def test_real_urtlog_store_interop_when_available(tmp_path: Path) -> None:
-    urtlog_src = Path("/home/tom/github/uritime/urtlog/src")
-    if not urtlog_src.is_dir():
-        pytest.skip("uritime/urtlog not present locally")
-    if str(urtlog_src) not in sys.path:
-        sys.path.insert(0, str(urtlog_src))
+def test_urtlog_store_interop(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import types
+
+    appended_events: list[dict[str, object]] = []
+    appended_audits: list[dict[str, object]] = []
+    opened_paths: list[Path] = []
+
+    class _FakeStore:
+        def __init__(self, path: Path) -> None:
+            opened_paths.append(path)
+            path.mkdir(parents=True, exist_ok=True)
+
+        def append(self, record: dict[str, object]) -> None:
+            appended_events.append(record)
+
+        def record_audit(self, entry: dict[str, object]) -> None:
+            appended_audits.append(entry)
+
+    class _FakeOperationUri:
+        @staticmethod
+        def parse(uri: str) -> str:
+            return uri
+
+    fake_pkg = types.ModuleType("urtlog")
+    fake_store_mod = types.ModuleType("urtlog.store")
+    fake_store_mod.UrtLogStore = _FakeStore  # type: ignore[attr-defined]
+    fake_dsl_mod = types.ModuleType("urtlog.dsl")
+    fake_dsl_mod.DataRef = lambda **kw: kw  # type: ignore[attr-defined]
+    fake_dsl_mod.OperationUri = _FakeOperationUri  # type: ignore[attr-defined]
+    fake_dsl_mod.UrtEventRecord = lambda **kw: kw  # type: ignore[attr-defined]
+    fake_dsl_mod.UrtTime = lambda **kw: kw  # type: ignore[attr-defined]
+    fake_sec_mod = types.ModuleType("urtlog.security")
+    fake_sec_mod.AccessAuditEntry = lambda **kw: kw  # type: ignore[attr-defined]
+
+    monkeypatch.setitem(sys.modules, "urtlog", fake_pkg)
+    monkeypatch.setitem(sys.modules, "urtlog.store", fake_store_mod)
+    monkeypatch.setitem(sys.modules, "urtlog.dsl", fake_dsl_mod)
+    monkeypatch.setitem(sys.modules, "urtlog.security", fake_sec_mod)
+
     state_dir = tmp_path / "urtlog-state"
     bridge = UrtLogBridge(sqlite_path=state_dir, actor="ops@fixplesk")
     runner = _make_full_plesk_runner()
     analyze_storage(runner, domain="telemonit.pl", host_label="prototypowanie.pl", transport="ssh", bridge=bridge)
+    assert opened_paths == [state_dir]
     assert len(bridge.records) == 1
     assert len(bridge.audit_records) == 1
-    assert (state_dir / "urilog.sqlite3").is_file()
-    assert (state_dir / "events.jsonl").is_file()
-    assert (state_dir / "audit.jsonl").is_file()
+    assert len(appended_events) == 1
+    assert len(appended_audits) == 1
+    assert appended_events[0]["actor"] == "ops@fixplesk"
+    assert appended_audits[0]["decision"] == "ALLOW"
