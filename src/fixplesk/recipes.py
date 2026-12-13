@@ -104,6 +104,10 @@ class RecipeRegistry:
             "executed_steps": results,
         }
 
+    def list_recipes(self) -> list[RemediationRecipe]:
+        """Return registered pinned recipes sorted deterministically by recipe_id."""
+        return [self._recipes[rid] for rid in sorted(self._recipes)]
+
     def validate_llm_suggestion(self, suggestion: dict[str, Any]) -> RemediationRecipe:
         """Accept only a bounded reference to a known pinned recipe; reject raw LLM commands."""
         if "command" in suggestion or "shell" in suggestion or "script" in suggestion:
@@ -112,3 +116,70 @@ class RecipeRegistry:
         if not rid:
             raise AuthorizationError("Propozycja LLM musi wskazywać znaną recepturę recipe_id", error_code="FIXPLESK-LLM-EXEC-001")
         return self.get(rid)
+
+
+def builtin_recipes() -> RecipeRegistry:
+    """Return registry preloaded with SHA-256 pinned, deterministic Plesk remediation recipes."""
+    definitions = [
+        RemediationRecipe(
+            recipe_id="plesk-server-recovery",
+            version="1.0.0",
+            title="Full Plesk server reachability, daemon, and psa.Configurations fail-closed recovery",
+            impact_class="safe_mutation",
+            steps=(
+                RecipeStep(step_id="probe_external", tool="net.external_tcp_http_probe", args={"ports": [22, 80, 443, 8443]}, mutating=False),
+                RecipeStep(step_id="probe_services", tool="systemd.service_status", args={"services": ["ssh", "nginx", "apache2", "sw-cp-server", "fail2ban"]}, mutating=False),
+                RecipeStep(step_id="probe_psa_configs", tool="plesk.db.configurations_errors", args={"query": "status != 'ok'"}, mutating=False),
+                RecipeStep(step_id="validate_web_configs", tool="web.config_test", args={"targets": ["nginx-config -t", "apache2ctl -t"]}, mutating=False),
+                RecipeStep(step_id="reload_services", tool="systemd.service_reload", args={"services": ["apache2", "nginx", "sw-cp-server"]}, mutating=True),
+                RecipeStep(step_id="verify_external", tool="net.external_tcp_http_probe", args={"ports": [80, 443, 8443]}, mutating=False),
+            ),
+            rollback_steps=(
+                RecipeStep(step_id="restore_nginx_conf", tool="backup.restore_latest", args={"scope": "nginx"}, mutating=True),
+            ),
+        ),
+        RemediationRecipe(
+            recipe_id="vhost-fs-permissions",
+            version="1.0.0",
+            title="Dynamic WWW-Root resolution and single-domain Plesk FS permission audit/repair",
+            impact_class="safe_mutation",
+            steps=(
+                RecipeStep(step_id="resolve_www_root", tool="plesk.bin.site_info", args={"field": "WWW-Root"}, mutating=False),
+                RecipeStep(step_id="repair_fs_dry_run", tool="plesk.repair.fs", args={"flags": ["-n", "-verbose"], "single_domain": True}, mutating=False),
+                RecipeStep(step_id="repair_fs_apply", tool="plesk.repair.fs", args={"flags": ["-y"], "single_domain": True}, mutating=True),
+                RecipeStep(step_id="repair_fs_verify", tool="plesk.repair.fs", args={"flags": ["-n"], "single_domain": True}, mutating=False),
+            ),
+            rollback_steps=(),
+        ),
+        RemediationRecipe(
+            recipe_id="nginx-ulimit-scale",
+            version="1.0.0",
+            title="Monotonic nginx worker_rlimit_nofile scaling via /etc/nginx/ulimit.global_params (KB 213938485)",
+            impact_class="safe_mutation",
+            steps=(
+                RecipeStep(step_id="inspect_ulimit", tool="nginx.ulimit.inspect", args={"file": "/etc/nginx/ulimit.global_params"}, mutating=False),
+                RecipeStep(step_id="raise_ulimit_monotonic", tool="nginx.ulimit.set_monotonic", args={"file": "/etc/nginx/ulimit.global_params", "kb": "213938485"}, mutating=True),
+                RecipeStep(step_id="test_and_reload_nginx", tool="nginx.config_test_and_reload", args={}, mutating=True),
+                RecipeStep(step_id="verify_ulimit", tool="nginx.ulimit.inspect", args={"file": "/etc/nginx/ulimit.global_params"}, mutating=False),
+            ),
+            rollback_steps=(
+                RecipeStep(step_id="restore_ulimit", tool="backup.restore_latest", args={"target": "/etc/nginx/ulimit.global_params"}, mutating=True),
+            ),
+        ),
+        RemediationRecipe(
+            recipe_id="vhost-nginx-reconfigure",
+            version="1.0.0",
+            title="Fail-closed vhost nginx/Apache validation, duplicate location guard, and httpdmng reconfigure",
+            impact_class="safe_mutation",
+            steps=(
+                RecipeStep(step_id="check_duplicate_location", tool="nginx.vhost_conf.check_duplicate_location", args={}, mutating=False),
+                RecipeStep(step_id="reconfigure_domain", tool="plesk.httpdmng.reconfigure_domain", args={"fail_closed": True}, mutating=True),
+                RecipeStep(step_id="test_and_reload_web", tool="web.test_and_reload_both", args={"services": ["apache2", "nginx"]}, mutating=True),
+                RecipeStep(step_id="verify_psa_configs", tool="plesk.db.configurations_errors", args={"expected_count": 0}, mutating=False),
+            ),
+            rollback_steps=(
+                RecipeStep(step_id="restore_vhost_nginx", tool="backup.restore_latest", args={"scope": "vhost_nginx"}, mutating=True),
+            ),
+        ),
+    ]
+    return RecipeRegistry([pin_recipe(r) for r in definitions])
