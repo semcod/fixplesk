@@ -408,3 +408,24 @@ def test_cotutorial_doctor_and_from_rescue_integration(tmp_path: Path, capsys: p
     assert manifest["recipe_id"] == "nginx-ulimit-scale"
     assert (out_dir / "tutorial.json").is_file()
 
+
+def test_lockerless_json_ssh_ls_recognizes_subactor_entry() -> None:
+    json_payload = json.dumps({
+        "ok": True,
+        "items": [
+            {
+                "kind": "host",
+                "id": "subactor",
+                "aliases": ["subactor"],
+                "vault_name": "ssh-subactor",
+                "origin": "https://87.106.87.183",
+                "host": "87.106.87.183",
+                "user": "root",
+            }
+        ],
+    })
+    res = inspect_lockerless_ssh_readiness("ssh-subactor", "subactor.com", ["87.106.87.183"], lockerless_ls_stdout=json_payload)
+    assert res.entry_configured is True
+    assert any("ssh-subactor" in line for line in res.detected_entries)
+
+

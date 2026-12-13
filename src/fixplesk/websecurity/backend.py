@@ -101,7 +101,7 @@ def _scope_for_manifest(backend: Any, manifest: dict[str, Any]) -> Any:
         "mode": "passive",
         "allowed_hosts": sorted(hosts),
         "allowed_schemes": ["https"],
-        "max_qps": 5.0,
+        "max_qps": 1.0,
     })
 
 
@@ -113,6 +113,7 @@ def run_pentests(
     enable_docker: bool = False,
     create_tickets: bool = False,
     apply_tickets: bool = False,
+    skip_sensitive_paths: bool = False,
 ) -> dict[str, Any]:
     """Run the optional `pentests` backend against an already-built manifest."""
     try:
@@ -138,8 +139,20 @@ def run_pentests(
     }
     if scope is not None and "scope" in inspect.signature(run_manifest).parameters:
         kwargs["scope"] = scope
+    effective_manifest = manifest
+    if skip_sensitive_paths:
+        if "skip_sensitive_paths" in inspect.signature(run_manifest).parameters:
+            kwargs["skip_sensitive_paths"] = True
+        else:
+            effective_manifest = {
+                **manifest,
+                "targets": [
+                    {**t, "skip_sensitive_paths": True} if isinstance(t, dict) else t
+                    for t in manifest.get("targets", [])
+                ],
+            }
     try:
-        result = run_manifest(manifest, **kwargs)
+        result = run_manifest(effective_manifest, **kwargs)
     except (TypeError, ValueError) as exc:
         raise ConfigurationError(f"pentests odrzucił manifest: {exc}") from exc
     if not isinstance(result, dict) or not isinstance(result.get("report"), dict):
