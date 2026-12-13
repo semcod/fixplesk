@@ -63,12 +63,14 @@ def _uribus_available() -> bool:
 
 
 def _uribus_version() -> str | None:
-    try:
-        return importlib.metadata.version("uritime-uribus")
-    except importlib.metadata.PackageNotFoundError:
-        mod = sys.modules.get("uribus")
-        ver = getattr(mod, "__version__", None) if mod is not None else None
-        return str(ver) if ver else None
+    for dist_name in ("uribus", "uritime-uribus"):
+        try:
+            return importlib.metadata.version(dist_name)
+        except importlib.metadata.PackageNotFoundError:
+            continue
+    mod = sys.modules.get("uribus")
+    ver = getattr(mod, "__version__", None) if mod is not None else None
+    return str(ver) if ver else None
 
 
 def _read_bounded_json(path: Path, *, label: str) -> Any:

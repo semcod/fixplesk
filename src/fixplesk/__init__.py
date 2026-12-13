@@ -2,4 +2,4 @@
 from .models import Event, Plan, Snapshot
 
 __all__ = ["Event", "Plan", "Snapshot", "__version__"]
-__version__ = "0.8.1"
+__version__ = "0.8.2"

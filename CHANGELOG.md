@@ -1,3 +1,8 @@
+# 0.8.2 — 2026-12-13
+
+- Przywrócono opcjonalne extra `fixplesk[uribus]` z przypięciem do pakietu PyPI `uribus>=0.1.0` (zamiast bezpośredniego URL-a `git+https://`, który był blokowany przez PyPI).
+- Zaktualizowano `_uribus_version()` w `src/fixplesk/websecurity/uribus_runtime.py` (preferencja metadanych dystrybucji `uribus`, z fallbackiem do `uritime-uribus`), komunikaty `CapabilityError` oraz runbook `errors/SEMCOD-FP-003.md`.
+
 # 0.8.1 — 2026-12-13
 
 ## [Unreleased]

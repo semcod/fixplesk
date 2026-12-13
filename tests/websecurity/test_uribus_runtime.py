@@ -284,7 +284,7 @@ def test_open_security_bus_raises_capability_error_when_uribus_missing(tmp_path,
         return real_import_module(name, package=package)
 
     monkeypatch.setattr(importlib, "import_module", fake_import_module)
-    with pytest.raises(CapabilityError, match=r"uritime/uribus\.git"):
+    with pytest.raises(CapabilityError, match=r"fixplesk\[uribus\]"):
         with open_security_bus(tmp_path / "uribus-state"):
             pass
 
@@ -465,3 +465,31 @@ def test_real_uribus_cli_probe_end_to_end(tmp_path):
     assert (state_dir / "events.jsonl").is_file()
     rows = query_paths([state_dir / "events.jsonl"], "select count(*) as n from records").rows
     assert rows[0]["n"] >= 6
+
+
+def test_uribus_version_prefers_uribus_distribution(monkeypatch):
+    from fixplesk.websecurity import uribus_runtime
+
+    calls: list[str] = []
+
+    def fake_version(name: str) -> str:
+        calls.append(name)
+        if name == "uribus":
+            return "0.1.0"
+        raise importlib.metadata.PackageNotFoundError(name)
+
+    monkeypatch.setattr(uribus_runtime.importlib.metadata, "version", fake_version)
+    assert uribus_runtime._uribus_version() == "0.1.0"
+    assert calls == ["uribus"]
+
+    calls.clear()
+
+    def fake_fallback(name: str) -> str:
+        calls.append(name)
+        if name == "uritime-uribus":
+            return "0.1.0-legacy"
+        raise importlib.metadata.PackageNotFoundError(name)
+
+    monkeypatch.setattr(uribus_runtime.importlib.metadata, "version", fake_fallback)
+    assert uribus_runtime._uribus_version() == "0.1.0-legacy"
+    assert calls == ["uribus", "uritime-uribus"]
