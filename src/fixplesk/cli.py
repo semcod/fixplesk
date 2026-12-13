@@ -80,6 +80,10 @@ def parser() -> argparse.ArgumentParser:
     register_guard(commands)
     from .hygiene.cli import register as register_hygiene
     register_hygiene(commands)
+    from .dnsdiag.cli import register as register_dns
+    register_dns(commands)
+    from .websecurity.cli import register as register_websecurity
+    register_websecurity(commands)
 
     def output(command: argparse.ArgumentParser, formats: bool = False) -> None:
         command.add_argument("--output", type=Path)
@@ -252,6 +256,12 @@ def _run(args: argparse.Namespace) -> int:
     if args.command == "hygiene":
         from .hygiene.cli import run as run_hygiene
         return run_hygiene(args, emit)
+    if args.command == "dns-audit":
+        from .dnsdiag.cli import run as run_dns
+        return run_dns(args, emit)
+    if args.command in {"domain-registry", "site-security", "security-backends", "security-sensor", "security-uribus"}:
+        from .websecurity.cli import run as run_websecurity
+        return run_websecurity(args, emit)
     cmd = args.command
     registry = default_registry()
     if cmd == "init":

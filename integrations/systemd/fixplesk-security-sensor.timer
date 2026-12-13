@@ -1,0 +1,12 @@
+# EXAMPLE ONLY. Not installed or enabled by fixplesk.
+[Unit]
+Description=Run fixplesk security sensor daily
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=30m
+Persistent=true
+Unit=fixplesk-security-sensor.service
+
+[Install]
+WantedBy=timers.target

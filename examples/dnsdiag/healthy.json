@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "domain": "example.com",
+  "hosts": ["example.com", "www.example.com", "origin.example.com"],
+  "expected_origins": ["192.0.2.10"],
+  "plesk_records": [
+    {"id": 1, "host": "example.com", "type": "A", "value": "192.0.2.10", "ttl": 300, "CFIdentifier": "cf-apex"},
+    {"id": 2, "host": "www.example.com", "type": "CNAME", "value": "origin.example.com", "ttl": 300, "CFIdentifier": "cf-www"},
+    {"id": 3, "host": "origin.example.com", "type": "A", "value": "192.0.2.10", "ttl": 300, "CFIdentifier": "cf-origin"}
+  ],
+  "module": {
+    "name": "example.com",
+    "isSyncEnabled": true,
+    "isImported": true,
+    "lastOperationName": "export",
+    "lastOperationStatus": 2,
+    "domainRecords": [
+      {"id": 1, "host": "example.com", "type": "A", "value": "192.0.2.10", "ttl": 300, "CFIdentifier": "cf-apex"},
+      {"id": 2, "host": "www.example.com", "type": "CNAME", "value": "origin.example.com", "ttl": 300, "CFIdentifier": "cf-www"},
+      {"id": 3, "host": "origin.example.com", "type": "A", "value": "192.0.2.10", "ttl": 300, "CFIdentifier": "cf-origin"}
+    ]
+  },
+  "nameservers": [
+    {
+      "name": "ns1.example.net",
+      "samples": [[
+        {"host": "example.com", "type": "A", "value": "192.0.2.10", "ttl": 300},
+        {"host": "www.example.com", "type": "CNAME", "value": "origin.example.com", "ttl": 300},
+        {"host": "origin.example.com", "type": "A", "value": "192.0.2.10", "ttl": 300}
+      ]]
+    },
+    {
+      "name": "ns2.example.net",
+      "samples": [[
+        {"host": "example.com", "type": "A", "value": "192.0.2.10", "ttl": 300},
+        {"host": "www.example.com", "type": "CNAME", "value": "origin.example.com", "ttl": 300},
+        {"host": "origin.example.com", "type": "A", "value": "192.0.2.10", "ttl": 300}
+      ]]
+    }
+  ]
+}

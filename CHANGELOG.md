@@ -1,3 +1,20 @@
+# 0.8.0 — 2026-12-12
+
+- Dodano `dns-audit`: deterministyczna, read-only analiza rozbieżności Plesk DNS ↔ moduł Cloudflare ↔ autorytatywne odpowiedzi DNS.
+- Nowe kontrakty `DnsEvidence`, `DnsRecord`, `ModuleState`, `DnsFinding` i `DnsReport`; walidacja schematu, normalizacja hostów/adresów i brak mutacji.
+- Wykrywane klasy problemów: rozjazd strefy Plesk z DNS, stale/orphan A, rotujący pojedynczy answer, niezgodność NS, CNAME przesłaniający A, wielokrotny/stary cel CNAME, brak mapy CFIdentifier, sukces eksportu bez dowodu DNS, ryzyko HTTP-01 i podejrzenie obiektu providera poza modułem.
+- Dodano live collector oparty na `dig`, wymagający jawnego `--allow-network`, oraz offline `--evidence`; opcjonalne `--plesk-dns` i `--module-state` z JSON.
+- Dodano fixture'y syntetyczne, testy analizatora/CLI/collectora i dokument `docs/information/dns-divergence-analyzer.md`.
+- Dodano `site-security` i `domain-registry`: prywatny rejestr domen w `.subactor/recovery/domains/` oraz pasywny audyt stron przez opcjonalny projekt `semcod/pentests`; raporty pozostają w prywatnym `.subactor/recovery/`.
+- Rejestr przyjmuje `--targets-json` i zachowuje trasy/strict-flags per host (`host_targets`), żeby subdomeny nie dziedziczyły tras apeksu.
+- Dodano opcjonalne extras `websecurity` (`pentests`), `infra` (`fixop`), `quality` (`pyqual`) i `security`; `security-backends` pokazuje dostępność projektów.
+- Dodano wąski shim zgodności dla `pentests` 0.1.4: pomija JSON-LD/src/module/template/importmap i nie uznaje HTML fallbacku `/.env` za wyciek.
+- Dodano `security-sensor`: normalizacja raportów do hash-chain eventów, fingerprint/dedupe, kandydaci ticketów Planfile i opcjonalne `--tickets dry-run|apply`.
+- Dodano dokument ciągłych probe'ów oraz przykład systemd (timer nie jest instalowany automatycznie).
+- Dodano opcjonalny most `--uribus`: `uribus.jsonl` z rekordami `sensor` i `intent`, czytelny przez `uribus query`/TUI; extra `[uribus]`.
+- Dodano żywe handlery runtime `UriBus` (`proc://fixplesk/security/{status,probe,remediate}`), idempotentne uzbrajanie reaktywnych triggerów (`TEMPLATE`/`TRIGGER`), CLI `security-uribus` oraz flagi `--uribus-call`/`--uribus-state`/`--arm-trigger` w `security-sensor`.
+- Bez automatycznych napraw DNS, bez bezpośredniego Cloudflare API i bez dostępu SSH.
+
 # 0.6.1 — 2026-09-17
 
 - Pierwsze publiczne wydanie na PyPI (`pip install fixplesk`); import projektu do Git z tagiem bazowym v0.6.0.
