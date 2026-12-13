@@ -1,5 +1,13 @@
 # 0.8.1 — 2026-12-13
 
+## [Unreleased]
+
+## [0.8.1] - 2026-12-13
+
+### Docs
+- Update README.md
+
+
 - Dodano integrację Cotutorial i `uritime.contract-mandate/v1` (`fixplesk cotutorial recipes|probe|generate`) — odczytowa sonda DNS/TCP/HTTPS bez surowego SSH LLM oraz kompilacja wykonywalnych runbooków `cotutorial.tutorial/v1` + pomocników `lockerless ssh connect`.
 - Dodano 4 deterministyczne receptury przypięte skrótem SHA-256 w `recipes.py` (`plesk-server-recovery`, `vhost-fs-permissions`, `nginx-ulimit-scale`, `vhost-nginx-reconfigure`) oraz rozszerzono `CommandAllowlist` o bezpieczne tokeny `plesk repair`, `httpdmng`, `nginx-config`, `apache2ctl` i `systemctl`.
 - Dodano diagnostykę ratunkową po stronie hosta `fixplesk rescue` (`src/fixplesk/rescue/`) do inspekcji SSH, firewalla, usług Plesk i uprawnień systemu plików bez konfiguracji wstępnej.
