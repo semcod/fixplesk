@@ -168,6 +168,14 @@ def render_text(report: RescueReport) -> str:
         for f in report.findings:
             lines.append(f"[{f.severity.upper()}] {f.area}: {f.title}")
             lines.append(f"  {f.detail}")
+            jails_ev = f.evidence.get("jails")
+            if isinstance(jails_ev, dict):
+                for jail_name, jail_ips in jails_ev.items():
+                    if isinstance(jail_ips, list) and jail_ips:
+                        lines.append(f"    jail {jail_name}: {', '.join(str(x) for x in jail_ips[:12])}")
+            caller_ev = f.evidence.get("caller_ip")
+            if caller_ev:
+                lines.append(f"    twoje_ip: {caller_ev}")
             if f.suggested_commands:
                 lines.append(f"  -> {f.suggested_commands[0]}")
     if report.recommended_actions:
