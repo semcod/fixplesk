@@ -987,9 +987,6 @@ security = [
 solver = [
     { name = "z3-solver" },
 ]
-uribus = [
-    { name = "uritime-uribus" },
-]
 websecurity = [
     { name = "pentests" },
 ]
@@ -1021,10 +1018,9 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.11,<1" },
     { name = "scikit-learn", marker = "extra == 'analysis'", specifier = ">=1.4,<2" },
     { name = "setuptools", marker = "extra == 'dev'", specifier = ">=77" },
-    { name = "uritime-uribus", marker = "extra == 'uribus'", git = "https://github.com/uritime/uribus.git?rev=e79b75e33cfc3b686c92037cc3f03e7bdefa540a" },
     { name = "z3-solver", marker = "extra == 'solver'", specifier = ">=4.13,<5" },
 ]
-provides-extras = ["llm", "graphs", "analysis", "solver", "websecurity", "infra", "quality", "security", "rescue", "uribus", "dev"]
+provides-extras = ["llm", "graphs", "analysis", "solver", "websecurity", "infra", "quality", "security", "rescue", "dev"]
 
 [[package]]
 name = "frozenlist"
@@ -4002,19 +3998,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e
 wheels = [
     { url = "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl", hash = "sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec", size = 348210, upload-time = "2026-10-28T09:57:07.276Z" },
 ]
-
-[[package]]
-name = "uritime-uribus"
-version = "0.1.0"
-source = { git = "https://github.com/uritime/uribus.git?rev=e79b75e33cfc3b686c92037cc3f03e7bdefa540a#e79b75e33cfc3b686c92037cc3f03e7bdefa540a" }
-dependencies = [
-    { name = "uritime-urtlog" },
-]
-
-[[package]]
-name = "uritime-urtlog"
-version = "0.4.0"
-source = { git = "https://github.com/uritime/urtlog.git?rev=3524b8ff66d94af8f2546395d5289b1fe00c68c6#3524b8ff66d94af8f2546395d5289b1fe00c68c6" }
 
 [[package]]
 name = "urllib3"

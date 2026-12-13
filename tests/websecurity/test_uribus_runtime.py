@@ -284,7 +284,7 @@ def test_open_security_bus_raises_capability_error_when_uribus_missing(tmp_path,
         return real_import_module(name, package=package)
 
     monkeypatch.setattr(importlib, "import_module", fake_import_module)
-    with pytest.raises(CapabilityError, match="fixplesk\\[uribus\\]"):
+    with pytest.raises(CapabilityError, match=r"uritime/uribus\.git"):
         with open_security_bus(tmp_path / "uribus-state"):
             pass
 

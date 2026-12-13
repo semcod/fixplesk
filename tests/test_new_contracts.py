@@ -141,6 +141,20 @@ def test_python_package_renamed():
     assert importlib.util.find_spec("pleskme") is None
 
 
+def test_pyproject_has_no_direct_url_dependencies():
+    import tomllib
+
+    from packaging.requirements import Requirement
+
+    metadata = tomllib.loads((Path(__file__).resolve().parents[1] / "pyproject.toml").read_text())
+    project = metadata["project"]
+    all_deps = list(project.get("dependencies", []))
+    for extra_deps in project.get("optional-dependencies", {}).values():
+        all_deps.extend(extra_deps)
+    direct_urls = [dep for dep in all_deps if Requirement(dep).url]
+    assert direct_urls == [], f"PyPI rejects direct URL dependencies: {direct_urls}"
+
+
 def test_unresolved_server_scope_blocks_other_domains(tmp_path):
     from fixplesk.store import Store
     store = Store(tmp_path/'state')
