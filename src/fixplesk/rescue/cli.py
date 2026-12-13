@@ -13,6 +13,9 @@ _SECTION_MAP = {
     "plesk-core": ("plesk_core",),
     "firewall": ("firewall",),
     "fs-health": ("filesystem",),
+    "network": ("network",),
+    "vhosts": ("vhosts",),
+    "system": ("system",),
     "packages": ("packages",),
 }
 
@@ -26,17 +29,22 @@ def register(commands: Any) -> None:
     sub = root.add_subparsers(dest="rescue_action", required=True)
 
     specs = (
-        ("triage", "Pełny przegląd ratunkowy hosta (SSH + Plesk + firewall + FS + pakiety)"),
+        ("triage", "Pełny przegląd ratunkowy hosta (SSH + Plesk + firewall + FS + sieć + vhosty + system + pakiety)"),
         ("ssh-doctor", "Diagnostyka sshd, gniazd ssh.socket, kluczy hosta, /run/sshd i portu"),
         ("plesk-core", "Stan rdzenia usług Plesk (sw-cp-server, sw-engine, mariadb, nginx/apache, dpkg)"),
         ("firewall", "Audyt odczytowy reguł iptables/nftables/ufw i banów Fail2Ban"),
         ("fs-health", "Kontrola partycji ro, miejsca na dysku, inodów df -i, lsof +L1 i OOM"),
+        ("network", "Audyt interfejsów IP, routingu, resolv.conf, hosts.deny, Plesk Firewall i trybu Rescue"),
+        ("vhosts", "Kontrola vhost_nginx.conf, nginx worker_rlimit_nofile, psa.Configurations, PHP-FPM i FS domen"),
+        ("system", "Kontrola RAM/swap, load average, NTP, błędów MariaDB, procesów w stanie D i `plesk db`"),
         ("packages", "Lista zalecanych pakietów systemowych i Python do naprawy serwera"),
     )
     for name, help_text in specs:
         p = sub.add_parser(name, help=help_text)
         p.add_argument("--root", type=Path, default=Path("/"), help="Katalog główny (np. /mnt z Rescue OS)")
         p.add_argument("--ssh-port", type=int, default=22, help="Oczekiwany port TCP dla SSH (domyślnie 22)")
+        if name in {"triage", "vhosts"}:
+            p.add_argument("--domain", action="append", default=[], help="Domena vhost do kontroli (można powtarzać)")
         p.add_argument("--format", choices=["json", "markdown", "text"], default="json")
         p.add_argument("--output", type=Path)
 
@@ -49,6 +57,7 @@ def run(args: argparse.Namespace, emit: Callable[[Any, Path | None], None], *, r
         runner=runner,
         root=args.root,
         ssh_port=int(getattr(args, "ssh_port", 22)),
+        domains=tuple(getattr(args, "domain", ()) or ()),
         sections=sections,
     )
     fmt = getattr(args, "format", "json")

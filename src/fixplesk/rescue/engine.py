@@ -2,18 +2,30 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Sequence
 
-from ..transport import LocalRunner, Runner
+from ..transport import Runner
 from ._exec import is_live_root
 from .checks_firewall import diagnose_firewall
 from .checks_fs import diagnose_filesystem
+from .checks_network import diagnose_network
 from .checks_plesk import diagnose_plesk_core
 from .checks_ssh import diagnose_ssh
+from .checks_system import diagnose_system
+from .checks_vhosts import diagnose_vhosts
 from .models import PortBinding, RescueFinding, RescueReport, ServiceProbe
 from .toolkit import inspect_rescue_packages
 
-ALL_SECTIONS: tuple[str, ...] = ("ssh", "plesk_core", "firewall", "filesystem", "packages")
+ALL_SECTIONS: tuple[str, ...] = (
+    "ssh",
+    "plesk_core",
+    "firewall",
+    "filesystem",
+    "network",
+    "vhosts",
+    "system",
+    "packages",
+)
 _SEVERITY_ORDER = {"critical": 0, "error": 1, "warning": 2, "info": 3}
 
 
@@ -22,9 +34,12 @@ def run_rescue_triage(
     *,
     root: Path = Path("/"),
     ssh_port: int = 22,
+    domains: Sequence[str] = (),
     sections: Iterable[str] = ALL_SECTIONS,
 ) -> RescueReport:
     """Execute read-only host rescue diagnostics without needing config.toml or network."""
+    from ..transport import LocalRunner
+
     chosen = tuple(dict.fromkeys(sections))
     effective_runner = runner or LocalRunner(timeout=15)
     mode = "live" if is_live_root(root) else "chroot_root"
@@ -57,6 +72,21 @@ def run_rescue_triage(
         fs_find, fs_gaps = diagnose_filesystem(effective_runner, root=root)
         findings.extend(fs_find)
         gaps.extend(fs_gaps)
+
+    if "network" in chosen:
+        net_find, net_gaps = diagnose_network(effective_runner, root=root)
+        findings.extend(net_find)
+        gaps.extend(net_gaps)
+
+    if "vhosts" in chosen:
+        vh_find, vh_gaps = diagnose_vhosts(effective_runner, root=root, domains=domains)
+        findings.extend(vh_find)
+        gaps.extend(vh_gaps)
+
+    if "system" in chosen:
+        sys_find, sys_gaps = diagnose_system(effective_runner, root=root)
+        findings.extend(sys_find)
+        gaps.extend(sys_gaps)
 
     if "packages" in chosen:
         packages = inspect_rescue_packages()

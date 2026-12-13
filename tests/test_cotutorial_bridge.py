@@ -14,8 +14,12 @@ from fixplesk.cotutorial_bridge import (
     HttpProbeResult,
     PortProbeResult,
     build_cotutorial_bundle,
+    build_cotutorial_from_rescue_report,
+    inspect_lockerless_ssh_readiness,
     probe_server_reachability,
+    run_cotutorial_doctor,
     safe_tutorial_id,
+    select_recipe_from_rescue_report,
     validate_host_or_domain,
     validate_ssh_entry,
     write_cotutorial_bundle,
@@ -23,6 +27,7 @@ from fixplesk.cotutorial_bridge import (
 from fixplesk.errors import AuthorizationError, ConfigurationError
 from fixplesk.models import Plan, Step
 from fixplesk.recipes import builtin_recipes, verify_recipe_pin
+from fixplesk.rescue.models import RescueFinding, RescueReport
 
 
 def test_extended_command_allowlist_and_guards() -> None:
@@ -287,3 +292,119 @@ def test_cli_cotutorial_recipes_and_generate(tmp_path: Path, capsys: pytest.Capt
         capsys.readouterr()
         chk = subprocess.run(["bash", "-n", str(rdir / "recovery-helper.sh")], capture_output=True, text=True, check=False)
         assert chk.returncode == 0, f"{recipe_id}: {chk.stderr}"
+
+
+def test_cotutorial_doctor_and_from_rescue_integration(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    ls_without_subactor = "\n".join([
+        "TYP   NAZWA   CEL / ORIGIN   WPIS VAULT   KLUCZ   TRYB   STATUS",
+        "host  plesk   root@217.160.250.222 ssh-plesk ed25519 0600 warn(1)",
+    ])
+    lr_missing = inspect_lockerless_ssh_readiness(
+        "ssh-subactor", "subactor.com", ["87.106.87.183"], lockerless_ls_stdout=ls_without_subactor
+    )
+    assert lr_missing.entry_configured is False
+    assert "lockerless ssh keygen subactor --host 87.106.87.183 --user root --import" in lr_missing.recommended_commands
+
+    doc_blocked = run_cotutorial_doctor(
+        "subactor.com",
+        ssh_entry="ssh-subactor",
+        domains=["subactor.com", "cybermysz.pl"],
+        resolver=lambda _n: ["87.106.87.183"],
+        tcp_checker=lambda _ip, port, _t: PortProbeResult(
+            port=port,
+            reachable=(port == 2222),
+            status="open" if port == 2222 else "connection_refused",
+            latency_ms=3.0,
+        ),
+        http_checker=lambda d, _t: HttpProbeResult(domain=d, url=f"https://{d}/", reachable=False, error="Connection refused"),
+        lockerless_ls_stdout=ls_without_subactor,
+    )
+    assert doc_blocked.ready_for_remote_cotutorial is False
+    assert any("2222" in b for b in doc_blocked.blockers)
+    assert any("ssh-subactor" in b for b in doc_blocked.blockers)
+    assert any("fixplesk rescue triage" in cmd for cmd in doc_blocked.kvm_rescue_commands)
+
+    ls_with_plesk = ls_without_subactor
+    doc_ready = run_cotutorial_doctor(
+        "prototypowanie.pl",
+        ssh_entry="ssh-plesk",
+        domains=["prototypowanie.pl"],
+        resolver=lambda _n: ["217.160.250.222"],
+        tcp_checker=lambda _ip, port, _t: PortProbeResult(port=port, reachable=True, status="open", latency_ms=2.0),
+        http_checker=lambda d, _t: HttpProbeResult(domain=d, url=f"https://{d}/", reachable=True, status_code=200),
+        lockerless_ls_stdout=ls_with_plesk,
+    )
+    assert doc_ready.ready_for_remote_cotutorial is True
+    assert doc_ready.blockers == []
+
+    # Step 2 guidance now includes fixplesk rescue + exact keygen command
+    bundle_refused = build_cotutorial_bundle(
+        host="subactor.com",
+        ssh_entry="ssh-subactor",
+        domains=["subactor.com"],
+        probe_report=doc_blocked.reachability,
+    )
+    step2 = bundle_refused["tutorial"]["steps"][1]
+    assert "fixplesk rescue triage" in step2["description"]
+    assert "lockerless ssh keygen subactor --host 87.106.87.183 --user root --import" in step2["bang_commands"]
+
+    # RescueReport -> pinned recipe selection & CLI --from-rescue compilation
+    rescue_ulimit = RescueReport(
+        mode="live",
+        root_path="/",
+        overall_status="degraded",
+        findings=[
+            RescueFinding(
+                id="vhost-nginx-ulimit-low",
+                area="vhosts",
+                severity="error",
+                title="Low nginx ulimit",
+                detail="100 domains",
+            )
+        ],
+    )
+    assert select_recipe_from_rescue_report(rescue_ulimit) == "nginx-ulimit-scale"
+
+    rescue_nginx = RescueReport(
+        mode="live",
+        root_path="/",
+        overall_status="critical",
+        findings=[
+            RescueFinding(
+                id="vhost-duplicate-location-root",
+                area="vhosts",
+                severity="critical",
+                title="Duplicate location /",
+                detail="vhost_nginx.conf",
+            )
+        ],
+    )
+    assert select_recipe_from_rescue_report(rescue_nginx) == "vhost-nginx-reconfigure"
+    rescue_bundle = build_cotutorial_from_rescue_report(rescue_nginx, host="subactor.com", ssh_entry="ssh-subactor")
+    assert rescue_bundle["recipe_id"] == "vhost-nginx-reconfigure"
+    assert rescue_bundle["contract_mandate"]["rescue_report_findings"] == ["vhost-duplicate-location-root"]
+
+    rescue_file = tmp_path / "rescue-report.json"
+    rescue_file.write_text(rescue_ulimit.model_dump_json(indent=2), encoding="utf-8")
+    out_dir = tmp_path / "from-rescue-out"
+    rc = main(
+        [
+            "cotutorial",
+            "generate",
+            "--host",
+            "subactor.com",
+            "--ssh-entry",
+            "ssh-subactor",
+            "--domain",
+            "subactor.com",
+            "--from-rescue",
+            str(rescue_file),
+            "--out-dir",
+            str(out_dir),
+        ]
+    )
+    assert rc == 0
+    manifest = json.loads(capsys.readouterr().out)
+    assert manifest["recipe_id"] == "nginx-ulimit-scale"
+    assert (out_dir / "tutorial.json").is_file()
+
