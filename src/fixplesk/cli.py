@@ -84,6 +84,8 @@ def parser() -> argparse.ArgumentParser:
     register_dns(commands)
     from .websecurity.cli import register as register_websecurity
     register_websecurity(commands)
+    from .cotutorial_cli import register as register_cotutorial
+    register_cotutorial(commands)
 
     def output(command: argparse.ArgumentParser, formats: bool = False) -> None:
         command.add_argument("--output", type=Path)
@@ -262,6 +264,9 @@ def _run(args: argparse.Namespace) -> int:
     if args.command in {"domain-registry", "site-security", "security-backends", "security-sensor", "security-uribus"}:
         from .websecurity.cli import run as run_websecurity
         return run_websecurity(args, emit)
+    if args.command == "cotutorial":
+        from .cotutorial_cli import run as run_cotutorial
+        return run_cotutorial(args, emit)
     cmd = args.command
     registry = default_registry()
     if cmd == "init":

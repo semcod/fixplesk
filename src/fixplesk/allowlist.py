@@ -15,9 +15,20 @@ class CommandAllowlist:
     def __init__(self, allowed_commands: dict[str, set[str] | tuple[str, ...]] | None = None) -> None:
         self._allowed: dict[str, set[str]] = {
             cmd: set(opts) for cmd, opts in (allowed_commands or {
-                "/usr/sbin/plesk": {"bin", "site", "subdomain", "--update", "-u", "-www-root", "-domain", "--version"},
+                "/usr/sbin/plesk": {
+                    "bin", "site", "subdomain", "--update", "-u", "-www-root", "-domain",
+                    "--version", "repair", "fs", "web", "-n", "-y", "-verbose",
+                    "-domains-only", "--info", "db",
+                },
                 "/usr/sbin/nginx": {"-t", "-T", "-s", "reload"},
                 "/usr/sbin/apachectl": {"-t", "-S", "graceful"},
+                "/usr/sbin/apache2ctl": {"-t", "-S", "graceful"},
+                "/opt/psa/admin/bin/httpdmng": {"--reconfigure-domain", "--reconfigure-all"},
+                "/opt/psa/admin/bin/nginx-config": {"-t"},
+                "/usr/bin/systemctl": {
+                    "status", "is-active", "reload", "restart", "show", "-p", "--value",
+                    "daemon-reload", "--no-pager",
+                },
                 "/usr/bin/mysqlcheck": {"--check", "--databases", "--all-databases"},
             }).items()
         }
