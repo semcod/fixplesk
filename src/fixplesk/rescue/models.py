@@ -8,7 +8,7 @@ from pydantic import Field
 
 from ..models import Model, Severity, utcnow
 
-RescueArea = Literal["ssh", "plesk_core", "firewall", "filesystem", "packages"]
+RescueArea = Literal["ssh", "plesk_core", "firewall", "filesystem", "network", "vhosts", "system", "packages"]
 PackageCategory = Literal[
     "ssh_net",
     "firewall",

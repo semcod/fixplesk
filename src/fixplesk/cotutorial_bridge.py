@@ -5,14 +5,16 @@ import hashlib
 import json
 import re
 import shlex
+import shutil
 import socket
 import ssl
+import subprocess
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Literal
+from typing import Any, Callable, Literal, Sequence
 
 from pydantic import Field
 
@@ -20,6 +22,7 @@ from .allowlist import CommandAllowlist
 from .errors import ConfigurationError
 from .models import Model, Plan
 from .recipes import RemediationRecipe, builtin_recipes, verify_recipe_pin
+from .rescue.models import RescueReport
 from .security import atomic_write
 
 _HOST_OR_DOMAIN_RE = re.compile(
@@ -65,6 +68,29 @@ class ServerReachabilityReport(Model):
     recommended_recipe: str
     summary: str
     probed_at: str
+
+
+class LockerlessReadiness(Model):
+    ssh_entry: str
+    host: str
+    lockerless_available: bool
+    entry_configured: bool
+    detected_entries: list[str] = Field(default_factory=list)
+    recommended_commands: list[str] = Field(default_factory=list)
+    summary: str
+
+
+class CotutorialDoctorReport(Model):
+    host: str
+    ssh_entry: str
+    domains: list[str] = Field(default_factory=list)
+    reachability: ServerReachabilityReport
+    lockerless: LockerlessReadiness
+    ready_for_remote_cotutorial: bool
+    blockers: list[str] = Field(default_factory=list)
+    kvm_rescue_commands: list[str] = Field(default_factory=list)
+    next_actions: list[str] = Field(default_factory=list)
+    recommended_recipe: str
 
 
 def validate_host_or_domain(value: str) -> str:
@@ -846,6 +872,8 @@ def build_cotutorial_bundle(
     remote_probe_dep = "step-1-probe-external"
     if needs_reachability_boundary:
         target_ip_hint = effective_probe.resolved_ips[0] if effective_probe.resolved_ips else clean_host
+        alias = clean_ssh[4:] if clean_ssh.startswith("ssh-") and len(clean_ssh) > 4 else clean_ssh
+        keygen_cmd = f"lockerless ssh keygen {alias} --host {target_ip_hint} --user root --import"
         steps.append(
             {
                 "id": "step-2-human-restore-reachability",
@@ -854,17 +882,18 @@ def build_cotutorial_bundle(
                 "kind": "manual",
                 "description": (
                     f"{effective_probe.summary} "
-                    "In the VPS KVM/VNC console inspect daemons and firewall bans: "
-                    "`systemctl status ssh nginx apache2 sw-cp-server fail2ban`, "
-                    "`fail2ban-client status`, `iptables -S | grep -E 'REJECT|DROP|f2b'`, `ss -tlnp`. "
-                    f"After SSH is reachable, ensure `{clean_ssh}` exists in `lockerless ssh ls --table` "
-                    f"(if missing: `lockerless ssh import` or `lockerless ssh keygen`)."
+                    "In the VPS KVM/VNC console inspect host internals with fixplesk rescue: "
+                    "`pip install -U fixplesk && fixplesk rescue triage --format text` "
+                    "(checks sshd, ssh.socket, iptables/nft/Fail2Ban REJECT, mounts ro, disk/inodes, network, vhosts). "
+                    "Once port 22 is open, ensure `"
+                    f"{clean_ssh}` exists in `lockerless ssh ls --table` (e.g. `{keygen_cmd}`)."
                 ),
                 "depends_on": ["step-1-probe-external"],
                 "probe": None,
                 "bang_links": [console_url, f"https://{clean_host}:8443/"],
                 "bang_commands": [
                     "lockerless ssh ls --table",
+                    keygen_cmd,
                     f"bash {helper_cmd_target} probe-external",
                 ],
                 "boundary_code": "vps_network_or_firewall_recovery_required",
@@ -1059,3 +1088,240 @@ def write_cotutorial_bundle(bundle: dict[str, Any], out_dir: Path) -> dict[str, 
         "diagnosis": probe_diag,
         "cotutorial_run_command": f"cotutorial run {tutorial_path} --executor shell --allow-shell-probes --save-portal",
     }
+
+
+def _ssh_alias_for_entry(ssh_entry: str) -> str:
+    return ssh_entry[4:] if ssh_entry.startswith("ssh-") and len(ssh_entry) > 4 else ssh_entry
+
+
+def inspect_lockerless_ssh_readiness(
+    ssh_entry: str,
+    host: str,
+    resolved_ips: Sequence[str] = (),
+    *,
+    lockerless_ls_stdout: str | None = None,
+    lockerless_available: bool | None = None,
+) -> LockerlessReadiness:
+    """Inspect whether `lockerless ssh ls` already knows `ssh_entry` or target host/IP (read-only)."""
+    clean_ssh = validate_ssh_entry(ssh_entry)
+    clean_host = validate_host_or_domain(host)
+    alias = _ssh_alias_for_entry(clean_ssh)
+    target_ip = resolved_ips[0] if resolved_ips else clean_host
+    recommended = [
+        "lockerless ssh ls --table",
+        f"lockerless ssh keygen {alias} --host {target_ip} --user root --import",
+    ]
+
+    if lockerless_ls_stdout is not None:
+        available = True if lockerless_available is None else bool(lockerless_available)
+        stdout = lockerless_ls_stdout
+    else:
+        exe = shutil.which("lockerless")
+        available = bool(exe) if lockerless_available is None else bool(lockerless_available)
+        stdout = ""
+        if available and exe:
+            proc = subprocess.run(
+                [exe, "ssh", "ls"],
+                shell=False,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+            if proc.returncode == 0:
+                stdout = proc.stdout
+
+    detected: list[str] = []
+    entry_configured = False
+    for raw in stdout.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(("TYP ", "SSH w ")):
+            continue
+        tokens = line.split()
+        if tokens and tokens[0] in {"host", "key"}:
+            detected.append(line)
+        if clean_ssh in tokens or alias in tokens or any(tok == clean_ssh for tok in tokens):
+            entry_configured = True
+
+    if not available:
+        summary = f"lockerless CLI nie jest dostępne w PATH; wymagana rejestracja wpisu '{clean_ssh}' ({target_ip})."
+    elif entry_configured:
+        summary = f"Wpis Lockerless SSH '{clean_ssh}' jest gotowy do połączenia z {target_ip}."
+    else:
+        summary = (
+            f"Brak wpisu '{clean_ssh}' w `lockerless ssh ls`; "
+            f"uruchom `{recommended[1]}` lub `lockerless import ssh {alias}`."
+        )
+
+    return LockerlessReadiness(
+        ssh_entry=clean_ssh,
+        host=clean_host,
+        lockerless_available=available,
+        entry_configured=entry_configured,
+        detected_entries=detected[:25],
+        recommended_commands=recommended if not entry_configured else ["lockerless ssh ls --table"],
+        summary=summary,
+    )
+
+
+def run_cotutorial_doctor(
+    host: str,
+    ssh_entry: str = "ssh-plesk",
+    domains: Sequence[str] = (),
+    *,
+    ssh_port: int = 22,
+    extra_ports: tuple[int, ...] = (22, 2222, 2200, 80, 443, 8443, 8880),
+    timeout: float = 3.0,
+    check_http: bool = True,
+    resolver: Callable[[str], list[str]] | None = None,
+    tcp_checker: Callable[[str, int, float], PortProbeResult] | None = None,
+    http_checker: Callable[[str, float], HttpProbeResult] | None = None,
+    lockerless_ls_stdout: str | None = None,
+    lockerless_available: bool | None = None,
+) -> CotutorialDoctorReport:
+    """Run external multi-port preflight and Lockerless SSH readiness checks before Cotutorial."""
+    clean_host = validate_host_or_domain(host)
+    clean_ssh = validate_ssh_entry(ssh_entry)
+    clean_domains = [validate_host_or_domain(d) for d in (domains or [clean_host])]
+
+    ports_tuple = tuple(dict.fromkeys([ssh_port, *extra_ports]))
+    reachability = probe_server_reachability(
+        clean_host,
+        clean_domains,
+        ports=ports_tuple,
+        ssh_port=ssh_port,
+        timeout=timeout,
+        check_http=check_http,
+        resolver=resolver,
+        tcp_checker=tcp_checker,
+        http_checker=http_checker,
+    )
+    lockerless = inspect_lockerless_ssh_readiness(
+        clean_ssh,
+        clean_host,
+        reachability.resolved_ips,
+        lockerless_ls_stdout=lockerless_ls_stdout,
+        lockerless_available=lockerless_available,
+    )
+
+    by_port = {p.port: p for p in reachability.ports}
+    ssh_open = bool(by_port.get(ssh_port) and by_port[ssh_port].reachable)
+    alt_ssh_open = [p for p in (2222, 2200) if p != ssh_port and by_port.get(p) and by_port[p].reachable]
+
+    blockers: list[str] = []
+    if reachability.diagnosis == "dns_failed":
+        blockers.append(f"DNS dla {clean_host} nie rozwiązuje się na żaden adres IP.")
+    elif not ssh_open:
+        if alt_ssh_open:
+            blockers.append(
+                f"Port SSH {ssh_port} jest zamknięty/odrzucany, ale wykryto otwarty alternatywny port SSH: {alt_ssh_open}."
+            )
+        else:
+            blockers.append(
+                f"Port SSH {ssh_port} ({clean_host} -> {reachability.resolved_ips[:1]}) zwraca "
+                f"{by_port[ssh_port].status if ssh_port in by_port else 'unreachable'}."
+            )
+    if not lockerless.lockerless_available:
+        blockers.append("Brak `lockerless` CLI w PATH.")
+    elif not lockerless.entry_configured:
+        blockers.append(f"Brak wpisu '{clean_ssh}' w `lockerless ssh ls`.")
+
+    kvm_rescue_commands = [
+        "pip install -U fixplesk && fixplesk rescue triage --format text",
+        "fixplesk rescue triage --format json --output rescue-report.json",
+    ]
+    next_actions: list[str] = []
+    if not ssh_open and not alt_ssh_open:
+        next_actions.append("W konsoli KVM/VNC serwera uruchom: pip install -U fixplesk && fixplesk rescue triage --format text")
+        next_actions.append("Odblokuj port 22 (Fail2Ban / firewall REJECT) i uruchom ssh/nginx/apache2/sw-cp-server.")
+    elif alt_ssh_open and not ssh_open:
+        next_actions.append(f"Użyj otwartego portu SSH {alt_ssh_open[0]} (`--ssh-port {alt_ssh_open[0]}`) przy rejestracji w Lockerless i generowaniu runbooka.")
+    if not lockerless.entry_configured:
+        target_ip = reachability.resolved_ips[0] if reachability.resolved_ips else clean_host
+        alias = _ssh_alias_for_entry(clean_ssh)
+        next_actions.append(f"Zarejestruj hosta: lockerless ssh keygen {alias} --host {target_ip} --user root --import")
+    if not blockers:
+        next_actions.append(
+            f"Wszystko gotowe: uruchom `fixplesk cotutorial generate --host {clean_host} --ssh-entry {clean_ssh} --probe-live`"
+        )
+
+    ready = ssh_open and lockerless.lockerless_available and lockerless.entry_configured
+    return CotutorialDoctorReport(
+        host=clean_host,
+        ssh_entry=clean_ssh,
+        domains=clean_domains,
+        reachability=reachability,
+        lockerless=lockerless,
+        ready_for_remote_cotutorial=ready,
+        blockers=blockers,
+        kvm_rescue_commands=kvm_rescue_commands,
+        next_actions=next_actions,
+        recommended_recipe=reachability.recommended_recipe,
+    )
+
+
+def select_recipe_from_rescue_report(report: RescueReport) -> str:
+    """Select the safest pinned remediation recipe from inside-server RescueReport findings."""
+    ids = [f.id for f in report.findings]
+    if any(
+        fid.startswith(("fw-", "ssh-", "net-", "plesk-unit-down", "sys-plesk-db"))
+        or fid in {"plesk-panel-port-missing", "plesk-https-port-missing", "vhost-php-fpm-down"}
+        for fid in ids
+    ):
+        return "plesk-server-recovery"
+    if any(
+        fid in {"vhost-duplicate-location-root", "vhost-psa-configurations-broken"}
+        or fid.startswith("plesk-web-config-invalid")
+        for fid in ids
+    ):
+        return "vhost-nginx-reconfigure"
+    if any(fid == "vhost-nginx-ulimit-low" for fid in ids):
+        return "nginx-ulimit-scale"
+    if any(fid.startswith("vhost-fs-permissions-error") for fid in ids):
+        return "vhost-fs-permissions"
+    return "plesk-server-recovery"
+
+
+def build_cotutorial_from_rescue_report(
+    rescue_report: RescueReport,
+    *,
+    host: str,
+    ssh_entry: str = "ssh-plesk",
+    domains: Sequence[str] = (),
+    probe_report: ServerReachabilityReport | None = None,
+    helper_path: Path | None = None,
+    min_ulimit: int = 16384,
+    ssh_port: int = 22,
+    console_url: str = "https://my.ionos.com/",
+) -> dict[str, Any]:
+    """Compile an inside-server RescueReport directly into a pinned Cotutorial + contract bundle."""
+    chosen_recipe = select_recipe_from_rescue_report(rescue_report)
+    bundle = build_cotutorial_bundle(
+        host=host,
+        ssh_entry=ssh_entry,
+        domains=list(domains),
+        recipe_id=chosen_recipe,
+        probe_report=probe_report,
+        helper_path=helper_path,
+        min_ulimit=min_ulimit,
+        ssh_port=ssh_port,
+        console_url=console_url,
+    )
+    finding_ids = [f.id for f in rescue_report.findings]
+    summary_suffix = (
+        f" [from rescue {rescue_report.mode}: status={rescue_report.overall_status}, "
+        f"findings={', '.join(finding_ids[:8]) or 'none'}]"
+    )
+    bundle["tutorial"]["summary"] = f"{bundle['tutorial']['summary']}{summary_suffix}"
+    for step in bundle["tutorial"]["steps"]:
+        if step["id"] == "step-3-probe-remote-plesk" and finding_ids:
+            step["description"] = f"{step['description']} Rescue baseline findings: {', '.join(finding_ids[:10])}."
+    bundle["contract_mandate"]["rescue_report_findings"] = finding_ids[:20]
+    bundle["contract_mandate"]["rescue_overall_status"] = rescue_report.overall_status
+    bundle["rescue_diagnosis"] = {
+        "overall_status": rescue_report.overall_status,
+        "finding_ids": finding_ids,
+        "selected_recipe": chosen_recipe,
+    }
+    return bundle
+
