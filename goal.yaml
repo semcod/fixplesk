@@ -227,7 +227,7 @@ strategies:
   python:
     test: python3 -c "import pathlib; assert pathlib.Path('pyproject.toml').exists()"
     build: python -m build
-    publish: twine upload --skip-existing dist/*{version}*
+    publish: twine upload --skip-existing dist/fixplesk-{version}*
     publish_enabled: true
     dependencies:
       file: requirements.txt
