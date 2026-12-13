@@ -1,0 +1,12 @@
+{
+  "os": {"distro": "debian", "version": "12", "arch": "x86_64"},
+  "plesk": {"version": "18.0.65", "edition": "Web Pro", "panel_port": 8443},
+  "extensions": [
+    {"slug": "wp-toolkit", "version": "6.6.0", "enabled": true}
+  ],
+  "commands": {
+    "site": {"binary": "/usr/sbin/plesk", "supported_subcommands": ["bin"], "supported_options": ["--info", "-u", "-www-root"]},
+    "subdomain": {"binary": "/usr/sbin/plesk", "supported_subcommands": ["bin"], "supported_options": ["--info", "-u", "-domain", "-www-root"]},
+    "apachectl": {"binary": "/usr/sbin/apachectl", "supported_subcommands": [], "supported_options": ["-t"]}
+  }
+}

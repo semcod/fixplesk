@@ -73,6 +73,9 @@ def explain_plan(config: Config, plan: Plan, executor=None) -> dict[str, Any]:
                     if supported else {"kind": "manual" if mutating else "not_needed", "available": not mutating,
                                        "procedure": step.manual_recovery or ("Brak uniwersalnego rollbacku." if mutating else "Odczyt nie ma planowanej zmiany do cofnięcia.")})
         rows.append({"number": i+1, "tool": p.name, "command": redact(p.argv), "mutating": mutating,
+                     "impact_class": p.spec.impact_class() if p.spec else "read_only",
+                     "verification_path": "Bieżąca flaga i wersja po zapisie" if supported else ("jawne postconditions" if step.postconditions else "brak zmiany"),
+                     "rollback_path": rollback["procedure"],
                      "why": reason, "evidence_ids": evidence,
                      "confidence": "evidence_linked_hypothesis" if evidence else "operator_review_required" if mutating else "diagnostic_check",
                      "expected_effect": p.step.suggest.text if p.step.suggest else p.spec.description if p.spec else "Sprawdzenie",

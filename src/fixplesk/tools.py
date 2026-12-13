@@ -94,14 +94,24 @@ class ToolSpec:
     admin_only: bool = False
     server_wide: bool = False
     wordpress_code: bool = False
+    destructive: bool = False
     available: bool = True
     unavailable_reason: str = ""
+
+    def impact_class(self) -> Literal["read_only", "safe_mutation", "destructive"]:
+        if self.destructive:
+            return "destructive"
+        if self.mutating:
+            return "safe_mutation"
+        return "read_only"
 
     def metadata(self) -> dict[str, Any]:
         return {"name": self.name, "description": self.description,
                 "mutating": self.mutating, "backup_required": self.backup_required,
                 "admin_only": self.admin_only, "server_wide": self.server_wide,
-                "wordpress_code": self.wordpress_code, "available": self.available,
+                "wordpress_code": self.wordpress_code, "destructive": self.destructive,
+                "impact_class": self.impact_class(),
+                "available": self.available,
                 "unavailable_reason": self.unavailable_reason,
                 "parameters": self.params.model_json_schema()}
 
