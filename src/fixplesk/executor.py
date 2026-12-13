@@ -150,7 +150,8 @@ class Executor:
 
     def run(self, plan: Plan, *, execute: bool = False, approve: str | None = None,
             backup_ref: str | None = None, allow_server_wide: bool = False,
-            approve_llm: bool = False, accept_manual_recovery: bool = False) -> ExecutionReport:
+            approve_llm: bool = False, accept_manual_recovery: bool = False,
+            approve_destructive: bool = False) -> ExecutionReport:
         from .explain import explain_plan
         target = self.config.target(plan.domain)
         if (plan.tenant_id, plan.subscription_id) != (target.tenant_id, target.subscription_id):
@@ -175,6 +176,11 @@ class Executor:
         if plan.origin == "llm" and not approve_llm:
             raise AuthorizationError("Plan LLM wymaga --approve-llm i przeglądu człowieka")
         specs = [p.spec for p in prepared if p.spec]
+        if any(s.destructive for s in specs) and not approve_destructive:
+            raise AuthorizationError(
+                "Operacja destrukcyjna wymaga osobnej autoryzacji (--approve-destructive)",
+                error_code="FIXPLESK-AUTH-DESTRUCTIVE",
+            )
         server_wide = any(s.server_wide for s in specs)
         if server_wide and not allow_server_wide:
             raise AuthorizationError("Operacja współdzielona wymaga --allow-server-wide")

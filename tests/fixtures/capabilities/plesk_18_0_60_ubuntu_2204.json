@@ -1,0 +1,13 @@
+{
+  "os": {"distro": "ubuntu", "version": "22.04", "arch": "x86_64"},
+  "plesk": {"version": "18.0.60", "edition": "Web Host", "panel_port": 8443},
+  "extensions": [
+    {"slug": "wp-toolkit", "version": "6.5.1", "enabled": true},
+    {"slug": "ssl-it", "version": "1.14.0", "enabled": true}
+  ],
+  "commands": {
+    "site": {"binary": "/usr/sbin/plesk", "supported_subcommands": ["bin"], "supported_options": ["--info", "--update", "-www-root", "-php_handler_id"]},
+    "subdomain": {"binary": "/usr/sbin/plesk", "supported_subcommands": ["bin"], "supported_options": ["--info", "--update", "-domain", "-www-root"]},
+    "nginx": {"binary": "/usr/sbin/nginx", "supported_subcommands": [], "supported_options": ["-t", "-s"]}
+  }
+}

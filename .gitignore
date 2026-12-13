@@ -16,3 +16,5 @@ dist/
 config.local.toml
 .koru/
 .planfile/
+/.worktrees/
+.subactor/recovery/

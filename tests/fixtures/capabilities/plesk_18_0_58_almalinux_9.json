@@ -1,0 +1,9 @@
+{
+  "os": {"distro": "almalinux", "version": "9.4", "arch": "aarch64"},
+  "plesk": {"version": "18.0.58", "edition": "Web Admin", "panel_port": 8443},
+  "extensions": [],
+  "commands": {
+    "site": {"binary": "/usr/sbin/plesk", "supported_subcommands": ["bin"], "supported_options": ["--info", "--update", "-www-root"]},
+    "nginx": {"binary": "/usr/sbin/nginx", "supported_subcommands": [], "supported_options": ["-t"]}
+  }
+}

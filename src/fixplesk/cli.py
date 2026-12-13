@@ -181,6 +181,7 @@ def parser() -> argparse.ArgumentParser:
     apply.add_argument("--allow-server-wide", action="store_true")
     apply.add_argument("--approve-llm", action="store_true")
     apply.add_argument("--accept-manual-recovery", action="store_true")
+    apply.add_argument("--approve-destructive", action="store_true")
     apply.add_argument("--format", choices=["json", "text", "markdown"], default="json")
     output(apply)
     explain = commands.add_parser("explain", help="Krok po kroku: dowody, walidacja, ryzyka, rollback; bez procesów")
@@ -234,6 +235,10 @@ def parser() -> argparse.ArgumentParser:
     export = commands.add_parser("export-plesk", help="Eksport bez surowych logów dla czytnika raportów w Plesk")
     export.add_argument("--report", type=Path, required=True)
     export.add_argument("--output-dir", type=Path, required=True)
+    proposals = commands.add_parser("proposals", help="Wygeneruj propozycje planfile.ticket-proposal.v1 bez tworzenia ticketów")
+    proposals.add_argument("--report", type=Path, required=True)
+    proposals.add_argument("--evidence-id", default="")
+    output(proposals)
     return p
 
 
@@ -353,6 +358,10 @@ def _run(args: argparse.Namespace) -> int:
         if args.fact.stat().st_size > 1_000_000:
             raise ConfigurationError("Fakt twin przekracza limit 1 MB")
         emit(validate_fact(json.loads(args.fact.read_text()), instance_id=args.instance_id), args.output)
+    elif cmd == "proposals":
+        from .planfile_proposals import proposals_from_report, serialize_proposals
+        report = read_model(args.report, DiagnosticReport)
+        emit(serialize_proposals(proposals_from_report(report, evidence_id=args.evidence_id)), args.output)
     elif cmd == "diagnose":
         if args.offline and (args.domain or args.llm or args.fetch_sources or args.allow_remote):
             raise ConfigurationError("--offline wymaga --snapshot i wyklucza --domain, --llm, --allow-remote oraz --fetch-sources")
@@ -472,7 +481,8 @@ def _run(args: argparse.Namespace) -> int:
             result = Executor(config).run(read_model(args.plan, Plan), execute=args.execute,
                 approve=args.approve, backup_ref=args.backup_ref,
                 allow_server_wide=args.allow_server_wide, approve_llm=args.approve_llm,
-                accept_manual_recovery=args.accept_manual_recovery)
+                accept_manual_recovery=args.accept_manual_recovery,
+                approve_destructive=args.approve_destructive)
             if result.dry_run and args.format != "json":
                 emit(render_explanation(result.explanation, args.format), args.output)
             else:

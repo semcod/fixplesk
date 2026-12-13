@@ -1,0 +1,25 @@
+name: release-hardening
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  hardening-and-dr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and dev tools
+        run: python -m pip install -e ".[dev]"
+      - name: Run full pytest suite
+        run: python -m pytest -q
+      - name: Run lint gate
+        run: ruff check src tests
+      - name: Build clean wheel and sdist
+        run: python -m build --outdir .subactor/recovery/dist
+      - name: Generate SBOM, checksums, and execute DR restore drill
+        run: python scripts/release_hardening.py --out-dir .subactor/recovery/release-hardening
