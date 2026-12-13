@@ -95,6 +95,8 @@ def normalize_security_report(report: dict[str, Any], *, observed_at: datetime |
     """Convert a pentests report into a hash-chainable event list and ticket candidates."""
     stamp = observed_at or utcnow()
     raw_events = []
+    refused_hosts: list[str] = []
+    waf_hosts: list[str] = []
     for target in report.get("targets", []):
         host = str(target.get("base_url", "")).split("//", 1)[-1].split("/", 1)[0]
         repo_path = str(target.get("repo_path") or "") or None
@@ -103,6 +105,13 @@ def normalize_security_report(report: dict[str, Any], *, observed_at: datetime |
                 continue
             check = str(finding.get("check") or "")
             detail = str(finding.get("detail") or "")
+            low_detail = detail.lower()
+            if "connection refused" in low_detail or "errno 111" in low_detail:
+                if host and host not in refused_hosts:
+                    refused_hosts.append(host)
+            if "http 403" in low_detail or "http 429" in low_detail or "circuit breaker" in check.lower():
+                if host and host not in waf_hosts:
+                    waf_hosts.append(host)
             code = f"{finding.get('control', 'unknown')}:{check.split(' - ')[0]}"
             fingerprint = _digest({"host": host, "code": code, "check": check})
             event_id = _digest({"fingerprint": fingerprint, "observed_at": stamp.isoformat()})
@@ -121,6 +130,29 @@ def normalize_security_report(report: dict[str, Any], *, observed_at: datetime |
                 "evidence_digest": _digest({"finding": finding, "target": host}),
                 "repo_path": repo_path,
             })
+    if len(refused_hosts) >= 2 or (refused_hosts and waf_hosts):
+        sb_code = "PT-WAF-001:fail2ban-self-ban-suspected"
+        sb_check = "Fail2Ban / WAF self-ban pattern"
+        sb_fp = _digest({"host": "origin-fleet", "code": sb_code, "check": sb_check})
+        raw_events.append({
+            "event_id": _digest({"fingerprint": sb_fp, "observed_at": stamp.isoformat()}),
+            "observed_at": stamp,
+            "probe": "site-security",
+            "target": "origin-fleet",
+            "host": "origin-fleet",
+            "status": "FAIL",
+            "code": sb_code,
+            "check": sb_check,
+            "detail": (
+                f"Detected {len(refused_hosts)} Connection refused target(s) ({', '.join(refused_hosts[:6])}) "
+                f"and {len(waf_hosts)} WAF/403 target(s); halt scans and inspect "
+                "fixplesk cotutorial doctor / fixplesk rescue unban."
+            ),
+            "severity": "critical",
+            "fingerprint": sb_fp,
+            "evidence_digest": _digest({"refused_hosts": refused_hosts, "waf_hosts": waf_hosts}),
+            "repo_path": None,
+        })
     raw_events.sort(key=lambda e: (e["host"], e["code"], e["detail"]))
     events = []
     previous = ""

@@ -1134,7 +1134,30 @@ def inspect_lockerless_ssh_readiness(
 
     detected: list[str] = []
     entry_configured = False
-    for raw in stdout.splitlines():
+    stripped = stdout.strip()
+    if stripped.startswith("{"):
+        try:
+            payload = json.loads(stripped)
+        except json.JSONDecodeError:
+            payload = None
+        if isinstance(payload, dict) and isinstance(payload.get("items"), list):
+            for item in payload["items"]:
+                if not isinstance(item, dict):
+                    continue
+                kind = str(item.get("kind") or "")
+                item_id = str(item.get("id") or "").strip()
+                vault_name = str(item.get("vault_name") or "").strip()
+                aliases = [str(a).strip() for a in (item.get("aliases") or []) if str(a).strip()]
+                host_val = str(item.get("host") or "").strip()
+                user_val = str(item.get("user") or "").strip()
+                target_disp = f"{user_val}@{host_val}" if user_val and host_val else (host_val or str(item.get("origin") or ""))
+                if kind == "host" or clean_ssh in (vault_name, item_id, *aliases) or alias in (item_id, *aliases):
+                    detected.append(f"{kind or 'host'} {item_id} {target_disp} {vault_name}".strip())
+                if clean_ssh in (vault_name, item_id, *aliases) or (alias and alias in (item_id, *aliases)):
+                    entry_configured = True
+            stripped = ""
+
+    for raw in stripped.splitlines():
         line = raw.strip()
         if not line or line.startswith(("TYP ", "SSH w ")):
             continue
