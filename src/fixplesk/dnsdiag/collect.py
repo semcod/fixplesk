@@ -12,11 +12,13 @@ from ..transport import LocalRunner
 from .models import DnsEvidence, DnsRecord, ModuleState, NameserverEvidence
 
 
-def _dig() -> str:
+def _dig(runner: Any | None = None) -> str:
     found = shutil.which("dig")
-    if not found:
-        raise ConfigurationError("Brak klienta dig (bind-utils); bez niego live DNS jest niedostępny")
-    return str(Path(found).resolve())
+    if found:
+        return str(Path(found).resolve())
+    if runner is not None and not isinstance(runner, LocalRunner):
+        return "dig"
+    raise ConfigurationError("Brak klienta dig (bind-utils); bez niego live DNS jest niedostępny")
 
 
 def _lines(output: str) -> list[str]:
@@ -24,7 +26,7 @@ def _lines(output: str) -> list[str]:
 
 
 def query(runner: LocalRunner, nameserver: str, host: str, rtype: str) -> list[DnsRecord]:
-    result = runner.run([_dig(), "+noall", "+answer", "@" + nameserver, host, rtype])
+    result = runner.run([_dig(runner), "+noall", "+answer", "@" + nameserver, host, rtype])
     if result.returncode != 0:
         raise TransportError(f"dig nie odpowiedział dla {host}/{rtype} @ {nameserver}")
     records = []
@@ -43,7 +45,7 @@ def query(runner: LocalRunner, nameserver: str, host: str, rtype: str) -> list[D
 
 
 def resolve_nameservers(runner: LocalRunner, domain: str) -> list[str]:
-    result = runner.run([_dig(), "+short", "NS", domain])
+    result = runner.run([_dig(runner), "+short", "NS", domain])
     if result.returncode != 0:
         raise TransportError(f"Nie można odczytać NS dla {domain}")
     names = []

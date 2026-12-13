@@ -1,6 +1,11 @@
 from __future__ import annotations
 
+import shutil
+
+import pytest
+
 from fixplesk.dnsdiag.collect import collect_live
+from fixplesk.errors import ConfigurationError
 from fixplesk.transport import CommandResult
 
 
@@ -41,3 +46,23 @@ def test_collect_live_rejects_bad_samples():
         assert "samples" in str(exc).lower() or "zakres" in str(exc).lower()
     else:
         raise AssertionError("samples=0 should be rejected")
+
+
+def test_collect_live_uses_injected_runner_without_system_dig(monkeypatch):
+    monkeypatch.setattr(shutil, "which", lambda _name: None)
+    runner = FakeDig({("example.com", "A"): ["192.0.2.10"], ("example.com", "AAAA"): [], ("example.com", "CNAME"): []})
+    evidence = collect_live(
+        "example.com",
+        hosts=["example.com"],
+        nameservers=["ns1.example.net"],
+        samples=1,
+        runner=runner,
+    )
+    assert runner.calls[0][0] == "dig"
+    assert evidence.nameservers[0].samples[0][0].value == "192.0.2.10"
+
+
+def test_collect_live_real_runner_requires_dig(monkeypatch):
+    monkeypatch.setattr(shutil, "which", lambda _name: None)
+    with pytest.raises(ConfigurationError, match="dig"):
+        collect_live("example.com", hosts=["example.com"], nameservers=["ns1.example.net"], samples=1)
