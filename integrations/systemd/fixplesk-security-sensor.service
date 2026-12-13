@@ -1,0 +1,34 @@
+# EXAMPLE ONLY. Review paths, create a dedicated account and test before enabling.
+[Unit]
+Description=fixplesk passive security sensor (evidence + Planfile candidate tickets)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=fixplesk-sensor
+Group=fixplesk-sensor
+StateDirectory=fixplesk-sensor
+StateDirectoryMode=0700
+UMask=0077
+# Adjust venv and registry paths. The registry must not be world-readable.
+ExecStart=/opt/fixplesk-venv/bin/fixplesk security-sensor \
+  --registry /var/lib/fixplesk-sensor/domains/registry.json \
+  --all-hosts --allow-network \
+  --out-dir /var/lib/fixplesk-sensor/runs/%S \
+  --tickets dry-run --min-priority high --uribus --format json
+# Alternative with live UriBus PLAN->LOG dispatch, SENSOR emission and trigger evaluation:
+# ExecStart=/opt/fixplesk-venv/bin/fixplesk security-sensor \
+#   --registry /var/lib/fixplesk-sensor/domains/registry.json \
+#   --all-hosts --allow-network \
+#   --out-dir /var/lib/fixplesk-sensor/runs/%S \
+#   --uribus-call --uribus-state /var/lib/fixplesk-sensor/uribus --arm-trigger \
+#   --tickets dry-run --min-priority high --format json
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+TimeoutStartSec=900

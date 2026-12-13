@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fixplesk"
-version = "0.7.0"
+version = "0.8.0"
 description = "Tenant-scoped Plesk and WordPress diagnostics, declarative playbooks, and guarded remediation"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -31,7 +31,12 @@ llm = ["litellm>=1.70,<2"]
 graphs = ["networkx>=3.2,<4"]
 analysis = ["scikit-learn>=1.4,<2"]
 solver = ["z3-solver>=4.13,<5"]
- dev = ["pytest>=8,<10", "pytest-cov>=5,<8", "build>=1.2,<2", "ruff>=0.11,<1",
+websecurity = ["pentests>=0.1.4"]
+infra = ["fixop>=0.1.18"]
+quality = ["pyqual>=0.1.152"]
+security = ["pentests>=0.1.4", "fixop>=0.1.18", "pyqual>=0.1.152"]
+uribus = ["uritime-uribus @ git+https://github.com/uritime/uribus.git@e79b75e33cfc3b686c92037cc3f03e7bdefa540a"]
+dev = ["pytest>=8,<10", "pytest-cov>=5,<8", "build>=1.2,<2", "ruff>=0.11,<1",
     "setuptools>=77",
     "goal>=2.1.0; python_version >= '3.12'",
     "costs>=0.1.53; python_version >= '3.9'",
