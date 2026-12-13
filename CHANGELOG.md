@@ -1,3 +1,9 @@
+# 0.8.1 — 2026-12-13
+
+- Dodano bezkonfiguracyjny moduł diagnostyki ratunkowej serwera od środka `fixplesk rescue` (`triage`, `ssh-doctor`, `plesk-core`, `firewall`, `fs-health`, `packages`), działający wyłącznie odczytowo także przeciwko zamontowanemu obrazowi `--root /mnt` (PR `#7`).
+- Dodano opcjonalne extra `fixplesk[rescue]` (`psutil`, `rich`, `distro`) oraz audyt brakujących pakietów systemowych i Python do naprawy hosta.
+- Dodano most `cotutorial` do dynamicznej obsługi receptur ratunkowych Pleska z twardym przypinaniem wersji/digestów i testami integracyjnymi (PR `#6`).
+
 # 0.8.0 — 2026-12-12
 
 - Dodano `dns-audit`: deterministyczna, read-only analiza rozbieżności Plesk DNS ↔ moduł Cloudflare ↔ autorytatywne odpowiedzi DNS.
