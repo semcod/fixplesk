@@ -41,15 +41,33 @@ from .checks_vhosts import (
 from .engine import ALL_SECTIONS, render_markdown, render_text, run_rescue_triage
 from .models import PackageSuggestion, PortBinding, RescueFinding, RescueReport, ServiceProbe
 from .toolkit import inspect_rescue_packages
+from .unban import (
+    BanEntry,
+    UnbanPlan,
+    build_ban_entries,
+    build_unban_commands,
+    collect_fail2ban_bans,
+    detect_caller_ip,
+    interactive_select_unban,
+    render_unban_text,
+    run_fail2ban_unban,
+    validate_ip_address,
+)
 
 __all__ = [
     "ALL_SECTIONS",
+    "BanEntry",
     "CORE_UNITS",
     "PackageSuggestion",
     "PortBinding",
     "RescueFinding",
     "RescueReport",
     "ServiceProbe",
+    "UnbanPlan",
+    "build_ban_entries",
+    "build_unban_commands",
+    "collect_fail2ban_bans",
+    "detect_caller_ip",
     "diagnose_filesystem",
     "diagnose_firewall",
     "diagnose_network",
@@ -77,9 +95,13 @@ __all__ = [
     "inspect_ssh_config_files",
     "inspect_timedatectl",
     "inspect_vhost_nginx_confs",
+    "interactive_select_unban",
     "parse_ss_listening",
     "parse_systemctl_show",
     "render_markdown",
     "render_text",
+    "render_unban_text",
+    "run_fail2ban_unban",
     "run_rescue_triage",
+    "validate_ip_address",
 ]

@@ -7,13 +7,11 @@ from pathlib import Path
 from ..transport import Runner
 from ._exec import is_live_root, resolve_bin, safe_run
 from .models import RescueFinding
+from .unban import build_ban_entries, collect_fail2ban_bans, detect_caller_ip
 
 _IP_RULE_PORT_RE = re.compile(r"--dports?\s+([0-9,:]+)")
 _IP_TARGET_RE = re.compile(r"(?:-j|--jump)\s+(REJECT|DROP)\b", re.IGNORECASE)
 _NFT_RULE_RE = re.compile(r"dport\s+(?:\{([^}]+)\}|(\d+)).*\b(reject|drop)\b", re.IGNORECASE)
-_JAIL_LIST_RE = re.compile(r"Jail list:\s*(.+)$", re.MULTILINE)
-_BANNED_COUNT_RE = re.compile(r"Currently banned:\s*(\d+)")
-_BANNED_IPS_RE = re.compile(r"Banned IP list:\s*(.*)$", re.MULTILINE)
 
 
 def _ports_from_spec(spec: str) -> list[int]:
@@ -155,34 +153,29 @@ def diagnose_firewall(
     )
 
     f2b_bin = resolve_bin(("/usr/bin/fail2ban-client", "/usr/sbin/fail2ban-client"))
-    if f2b_bin:
-        res = safe_run(runner, [f2b_bin, "status"], label="fail2ban-client status", gaps=gaps)
-        if res is not None and res.returncode == 0:
-            jm = _JAIL_LIST_RE.search(res.stdout)
-            jails = [j.strip() for j in jm.group(1).split(",") if j.strip()] if jm else []
-            active_bans: dict[str, list[str]] = {}
-            for jail in jails[:12]:
-                jres = safe_run(runner, [f2b_bin, "status", jail], label=f"fail2ban-client status {jail}", gaps=gaps)
-                if jres is None or jres.returncode != 0:
-                    continue
-                cnt_m = _BANNED_COUNT_RE.search(jres.stdout)
-                if cnt_m and int(cnt_m.group(1)) > 0:
-                    ips_m = _BANNED_IPS_RE.search(jres.stdout)
-                    ips = ips_m.group(1).split() if ips_m else []
-                    active_bans[jail] = ips[:20]
-            if active_bans:
-                first_jail = next(iter(active_bans))
-                findings.append(RescueFinding(
-                    id="fw-fail2ban-active-bans",
-                    area="firewall",
-                    severity="error" if any(k in {"sshd", "ssh", "recidive"} for k in active_bans) else "warning",
-                    title=f"Fail2Ban aktywnie blokuje adresy IP w {len(active_bans)} jail(ach)",
-                    detail="Jeśli Twoje IP trafiło na listę banów (np. w recidive lub sshd), połączenie dostanie timeout/Connection refused.",
-                    evidence={"jails": active_bans},
-                    suggested_commands=[
-                        f"fail2ban-client status {first_jail}",
-                        f"fail2ban-client set {first_jail} unbanip <TWOJE_IP>",
-                    ],
-                ))
+    active_bans = collect_fail2ban_bans(runner, fail2ban_bin=f2b_bin, gaps=gaps)
+    if active_bans:
+        caller_ip = detect_caller_ip(runner=runner)
+        entries = build_ban_entries(active_bans, caller_ip=caller_ip)
+        all_ips = [e.ip for e in entries]
+        first_jail = next(iter(active_bans))
+        target_ip = caller_ip if (caller_ip and caller_ip in all_ips) else all_ips[0]
+        preview_ips = ", ".join(all_ips[:6])
+        more = f" (+{len(all_ips) - 6} więcej)" if len(all_ips) > 6 else ""
+        caller_note = f" Twoje wykryte IP: {caller_ip}." if caller_ip else ""
+        findings.append(RescueFinding(
+            id="fw-fail2ban-active-bans",
+            area="firewall",
+            severity="error" if any(k in {"sshd", "ssh", "recidive"} for k in active_bans) else "warning",
+            title=f"Fail2Ban aktywnie blokuje {len(all_ips)} adres(ów) IP w {len(active_bans)} jail(ach)",
+            detail=f"Zbanowane IP: {preview_ips}{more}.{caller_note} Użyj `fixplesk rescue unban` aby interaktywnie wybrać lub odbanować IP.",
+            evidence={"jails": active_bans, "banned_ips": all_ips, "caller_ip": caller_ip},
+            suggested_commands=[
+                f"fail2ban-client status {first_jail}",
+                "fixplesk rescue unban",
+                f"fixplesk rescue unban --ip {target_ip} --apply",
+                f"fail2ban-client set {first_jail} unbanip {target_ip}",
+            ],
+        ))
 
     return findings, gaps

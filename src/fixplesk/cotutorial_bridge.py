@@ -884,7 +884,8 @@ def build_cotutorial_bundle(
                     f"{effective_probe.summary} "
                     "In the VPS KVM/VNC console inspect host internals with fixplesk rescue: "
                     "`pip install -U fixplesk && fixplesk rescue triage --format text` "
-                    "(checks sshd, ssh.socket, iptables/nft/Fail2Ban REJECT, mounts ro, disk/inodes, network, vhosts). "
+                    "(checks sshd, ssh.socket, iptables/nft/Fail2Ban REJECT, mounts ro, disk/inodes, network, vhosts) "
+                    "and `fixplesk rescue unban` to list/unban Fail2Ban IPs interactively. "
                     "Once port 22 is open, ensure `"
                     f"{clean_ssh}` exists in `lockerless ssh ls --table` (e.g. `{keygen_cmd}`)."
                 ),
@@ -1228,6 +1229,7 @@ def run_cotutorial_doctor(
 
     kvm_rescue_commands = [
         "pip install -U fixplesk && fixplesk rescue triage --format text",
+        "fixplesk rescue unban",
         "fixplesk rescue triage --format json --output rescue-report.json",
     ]
     next_actions: list[str] = []

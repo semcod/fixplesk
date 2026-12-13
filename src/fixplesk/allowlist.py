@@ -29,6 +29,8 @@ class CommandAllowlist:
                     "status", "is-active", "reload", "restart", "show", "-p", "--value",
                     "daemon-reload", "--no-pager",
                 },
+                "/usr/bin/fail2ban-client": {"status", "set", "get", "unbanip", "unban", "addignoreip"},
+                "/usr/sbin/fail2ban-client": {"status", "set", "get", "unbanip", "unban", "addignoreip"},
                 "/usr/bin/mysqlcheck": {"--check", "--databases", "--all-databases"},
             }).items()
         }
