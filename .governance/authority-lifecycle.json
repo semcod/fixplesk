@@ -1,0 +1,17 @@
+{
+  "schema": "wellmanifest.authority-lifecycle/profile/v1",
+  "principal": {
+    "uri": "authority://principal/fixplesk-operator",
+    "kind": "operator"
+  },
+  "fencingToken": 1,
+  "scopes": [
+    "fixplesk:diagnostics",
+    "fixplesk:dry-run"
+  ],
+  "requires_explicit_approval": [
+    "apply --execute",
+    "security-uribus remediate --apply",
+    "--allow-network"
+  ]
+}
