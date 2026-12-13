@@ -15,9 +15,8 @@ def _uribus():
         return importlib.import_module("uribus")
     except ImportError as exc:
         raise CapabilityError(
-            "Brak uribus. Zainstaluj z repozytorium: "
-            "python -m pip install 'git+https://github.com/uritime/uribus.git@e79b75e33cfc3b686c92037cc3f03e7bdefa540a' "
-            "albo dodaj /home/tom/github/uritime/uribus/src oraz urtlog/src do PYTHONPATH."
+            "Brak uribus. Zainstaluj: python -m pip install 'fixplesk[uribus]' "
+            "(lub 'uribus>=0.1.0') albo dodaj /home/tom/github/uritime/uribus/src oraz urtlog/src do PYTHONPATH."
         ) from exc
 
 
