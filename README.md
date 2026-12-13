@@ -348,6 +348,23 @@ Szczegóły: `docs/guard/ARCHITECTURE.md`, `docs/guard/ROADMAP.md`, `docs/guard/
 Poprzednia instrukcja: `docs/history/README_0.4.0.md`.
 
 
+## Diagnostyka ratunkowa serwera od środka (`rescue`)
+
+Podkomendy `fixplesk rescue` działają lokalnie **bez `config.toml`, bez sieci i bez działającego SSH**, również na zamontowanym obrazie dysku z Rescue OS (`--root /mnt`):
+
+```bash
+fixplesk rescue triage --format text
+fixplesk rescue ssh-doctor --format text
+fixplesk rescue plesk-core --format text
+fixplesk rescue firewall --format text
+fixplesk rescue fs-health --format text
+fixplesk rescue packages --format markdown
+fixplesk rescue triage --root /mnt --format text
+```
+
+- Sprawdza kolejno: konfigurację `sshd` (`sshd -t`, uprawnienia `ssh_host_*_key`, `/run/sshd`, konflikt `ssh.socket`, nasłuch `ss -tulpn`), rdzeń usług Pleska (`sw-cp-server`, `sw-engine`, `mariadb`, `nginx`/`apache2`, `dpkg --audit`, log instalatora), reguły zapory (`iptables`, `nft`, `ufw`, bany `fail2ban`), system plików (`/proc/mounts` `ro`, `df -PT`, inody `df -Pi`, `lsof +L1`, OOM/I/O jądra) oraz brakujące pakiety systemowe/Python (`fixplesk[rescue]`).
+- Tryb w 100% odczytowy — proponuje jawne polecenia naprawcze z redakcją sekretów.
+
 ## License
 
 Licensed under the MIT License (see `LICENSE`).
