@@ -1,0 +1,9 @@
+[Unit]
+Description=fixplesk passive security-uribus probe (dry-run / trigger only)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=fixplesk security-uribus probe --all-hosts --arm-trigger --registry %h/.local/state/fixplesk/domains/registry.json --state-dir %h/.local/state/fixplesk/uribus --format json
+NoNewPrivileges=yes
+PrivateTmp=yes

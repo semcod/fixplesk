@@ -536,6 +536,51 @@ def dispatch_security_call(
         )
 
 
+def render_systemd_units(
+    *,
+    exec_start: str = "fixplesk security-uribus probe --all-hosts --arm-trigger",
+    on_calendar: str = "*-*-* 03:30:00",
+    registry_path: str = "%h/.local/state/fixplesk/domains/registry.json",
+    state_dir: str = "%h/.local/state/fixplesk/uribus",
+) -> dict[str, str]:
+    """Render optional systemd user service and timer for passive security-uribus scans."""
+    clean_exec = str(exec_start or "").strip()
+    if not clean_exec or "\n" in clean_exec or "\r" in clean_exec:
+        raise ConfigurationError("exec_start musi być niepustą pojedynczą linią")
+    clean_cal = str(on_calendar or "").strip()
+    if not clean_cal or "\n" in clean_cal or "\r" in clean_cal:
+        raise ConfigurationError("on_calendar musi być niepustą pojedynczą linią")
+    service = "\n".join([
+        "[Unit]",
+        "Description=fixplesk passive security-uribus probe (dry-run / trigger only)",
+        "After=network-online.target",
+        "",
+        "[Service]",
+        "Type=oneshot",
+        f"ExecStart={clean_exec} --registry {registry_path} --state-dir {state_dir} --format json",
+        "NoNewPrivileges=yes",
+        "PrivateTmp=yes",
+        "",
+    ])
+    timer = "\n".join([
+        "[Unit]",
+        "Description=Scheduled fixplesk security-uribus passive fleet scan",
+        "",
+        "[Timer]",
+        f"OnCalendar={clean_cal}",
+        "RandomizedDelaySec=120",
+        "Persistent=true",
+        "",
+        "[Install]",
+        "WantedBy=timers.target",
+        "",
+    ])
+    return {
+        "fixplesk-security-sensor.service": service,
+        "fixplesk-security-sensor.timer": timer,
+    }
+
+
 __all__ = [
     "CapabilityError",
     "DEFAULT_TEMPLATE_EVENT_ID",
@@ -552,4 +597,5 @@ __all__ = [
     "dispatch_security_call",
     "open_security_bus",
     "register_security_handlers",
+    "render_systemd_units",
 ]

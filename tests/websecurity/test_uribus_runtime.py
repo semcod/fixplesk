@@ -493,3 +493,28 @@ def test_uribus_version_prefers_uribus_distribution(monkeypatch):
     monkeypatch.setattr(uribus_runtime.importlib.metadata, "version", fake_fallback)
     assert uribus_runtime._uribus_version() == "0.1.0-legacy"
     assert calls == ["uribus", "uritime-uribus"]
+
+
+def test_render_systemd_units_matches_repo_units_and_cli_writes(tmp_path: Path) -> None:
+    from fixplesk.cli import main as cli_main
+    from fixplesk.websecurity import uribus_runtime
+
+    units = uribus_runtime.render_systemd_units()
+    repo_root = Path(__file__).resolve().parents[2]
+    for name, body in units.items():
+        assert (repo_root / "systemd" / name).read_text(encoding="utf-8") == body
+
+    out_dir = tmp_path / "systemd-user"
+    rc = cli_main([
+        "security-uribus",
+        "render-systemd",
+        "--write-dir",
+        str(out_dir),
+        "--format",
+        "json",
+    ])
+    assert rc == 0
+    assert (out_dir / "fixplesk-security-sensor.service").is_file()
+    assert (out_dir / "fixplesk-security-sensor.timer").is_file()
+    assert "NoNewPrivileges=yes" in (out_dir / "fixplesk-security-sensor.service").read_text(encoding="utf-8")
+    assert "WantedBy=timers.target" in (out_dir / "fixplesk-security-sensor.timer").read_text(encoding="utf-8")
