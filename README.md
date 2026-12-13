@@ -4,13 +4,13 @@
 
 ## AI Cost Tracking
 
-![PyPI](https://img.shields.io/badge/pypi-fixplesk-blue) ![Version](https://img.shields.io/badge/version-0.8.0-blue) ![Python](https://img.shields.io/badge/python-3.11+-blue) ![License](https://img.shields.io/badge/license-MIT-green)
-![AI Cost](https://img.shields.io/badge/AI%20Cost-$1.68-orange) ![Human Time](https://img.shields.io/badge/Human%20Time-5.8h-blue) ![Model](https://img.shields.io/badge/Model-openrouter%2Fqwen%2Fqwen3--coder--next-lightgrey)
+![PyPI](https://img.shields.io/badge/pypi-costs-blue) ![Version](https://img.shields.io/badge/version-0.8.1-blue) ![Python](https://img.shields.io/badge/python-3.9+-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green)
+![AI Cost](https://img.shields.io/badge/AI%20Cost-$2.56-orange) ![Human Time](https://img.shields.io/badge/Human%20Time-21.2h-blue) ![Model](https://img.shields.io/badge/Model-openrouter%2Fqwen%2Fqwen3--coder--next-lightgrey)
 
-- 🤖 **LLM usage:** $1.6812 (12 commits)
-- 👤 **Human dev:** ~$582 (5.8h @ $100/h, 30min dedup)
+- 🤖 **LLM usage:** $2.5601 (29 commits)
+- 👤 **Human dev:** ~$2124 (21.2h @ $100/h, 30min dedup)
 
-Generated on 2026-09-17 using [openrouter/qwen/qwen3-coder-next](https://openrouter.ai/qwen/qwen3-coder-next)
+Generated on 2026-12-13 using [openrouter/qwen/qwen3-coder-next](https://openrouter.ai/qwen/qwen3-coder-next)
 
 ---
 
@@ -367,4 +367,4 @@ fixplesk rescue triage --root /mnt --format text
 
 ## License
 
-Licensed under the MIT License (see `LICENSE`).
+Licensed under Apache-2.0.
