@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 from datetime import datetime
 from pathlib import Path
@@ -15,6 +16,12 @@ from ..models import Model, utcnow
 from ..security import atomic_write
 
 SEVERITY_ORDER = {"critical": 4, "high": 3, "normal": 2, "low": 1}
+_PLANFILE_PLACEHOLDER_RE = re.compile(r"<([a-z][a-z0-9_+-]*(?:\s+[a-z0-9_+-]+)*)>")
+
+
+def _sanitize_planfile_text(text: str) -> str:
+    """Escape HTML-tag-like tokens so Planfile does not mistake them for unfilled placeholders."""
+    return _PLANFILE_PLACEHOLDER_RE.sub(r"&lt;\1&gt;", text)
 
 
 class ProbeEvent(Model):
@@ -126,8 +133,8 @@ def normalize_security_report(report: dict[str, Any], *, observed_at: datetime |
     tickets = []
     for event in events:
         priority = event.severity
-        title = f"{event.host}: {event.code}"
-        description = (
+        title = _sanitize_planfile_text(f"{event.host}: {event.code}")
+        description = _sanitize_planfile_text(
             f"Wykryto przez {event.probe}: {event.check}\n"
             f"Status: {event.status}\n{event.detail}\n"
             f"Fingerprint: {event.fingerprint}\nEvidence: sha256:{event.evidence_digest}"

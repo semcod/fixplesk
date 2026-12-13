@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from fixplesk.websecurity.sensor import (
@@ -68,3 +69,29 @@ def test_ticket_creation_skips_missing_repo():
     _, tickets = normalize_security_report(report())
     results = create_planfile_tickets(tickets, apply=False, min_priority="high")
     assert results and results[0].get("skipped") == "no repo_path"
+
+
+def test_ticket_description_escapes_html_tag_placeholders():
+    html_report = {
+        "targets": [
+            {
+                "id": "example-com",
+                "base_url": "https://example.com",
+                "findings": [
+                    {
+                        "control": "PT-003",
+                        "check": "/ form containment",
+                        "status": "WARN",
+                        "detail": "Found 1 <form> and <script> element",
+                    }
+                ],
+            }
+        ]
+    }
+    events, tickets = normalize_security_report(html_report)
+    assert events[0].detail == "Found 1 <form> and <script> element"
+    assert verify_event_chain(events)[0] is True
+    assert "&lt;form&gt;" in tickets[0].description
+    assert "&lt;script&gt;" in tickets[0].description
+    assert not re.search(r"<[a-z][a-z0-9_+-]*(?:\s+[a-z0-9_+-]+)*>", tickets[0].title)
+    assert not re.search(r"<[a-z][a-z0-9_+-]*(?:\s+[a-z0-9_+-]+)*>", tickets[0].description)
