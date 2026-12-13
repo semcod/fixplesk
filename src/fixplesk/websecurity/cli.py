@@ -29,6 +29,7 @@ from .uribus_runtime import (
     arm_security_trigger,
     dispatch_security_call,
     open_security_bus,
+    render_systemd_units,
 )
 
 DEFAULT_REGISTRY = Path(".subactor/recovery/domains/registry.json")
@@ -160,6 +161,15 @@ def register(commands: argparse._SubParsersAction) -> None:
     u_call.add_argument("--plan-only", action="store_true")
     u_call.add_argument("--format", choices=["json", "text"], default="text")
     u_call.add_argument("--output", type=Path)
+
+    u_sys = uribus_actions.add_parser("render-systemd", help="Wygeneruj opcjonalny unit i timer systemd --user")
+    u_sys.add_argument("--exec-start", default="fixplesk security-uribus probe --all-hosts --arm-trigger")
+    u_sys.add_argument("--on-calendar", default="*-*-* 03:30:00")
+    u_sys.add_argument("--registry", default="%h/.local/state/fixplesk/domains/registry.json")
+    u_sys.add_argument("--state-dir", default="%h/.local/state/fixplesk/uribus")
+    u_sys.add_argument("--write-dir", type=Path, help="Opcjonalny katalog zapisu unitów (np. ~/.config/systemd/user)")
+    u_sys.add_argument("--format", choices=["json", "text"], default="text")
+    u_sys.add_argument("--output", type=Path)
 
 
 def _registry_build(args: argparse.Namespace) -> tuple[DomainRegistry, Path]:
@@ -405,6 +415,29 @@ def _run_backends(args: argparse.Namespace, emit: Callable[[Any, Path | None], N
 
 def _run_uribus(args: argparse.Namespace, emit: Callable[[Any, Path | None], None]) -> int:
     action = args.uribus_action
+    if action == "render-systemd":
+        units = render_systemd_units(
+            exec_start=args.exec_start,
+            on_calendar=args.on_calendar,
+            registry_path=args.registry,
+            state_dir=args.state_dir,
+        )
+        written: list[str] = []
+        if args.write_dir is not None:
+            out_dir = Path(args.write_dir)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for name, body in units.items():
+                dest = out_dir / name
+                dest.write_text(body, encoding="utf-8")
+                written.append(str(dest))
+        if args.format == "json":
+            emit({"units": units, "written": written}, args.output)
+        else:
+            sections = [f"# --- {name} ---\n{body}" for name, body in units.items()]
+            if written:
+                sections.append("Zapisano: " + ", ".join(written))
+            emit("\n".join(sections), args.output)
+        return 0
     if action == "arm-trigger":
         state_dir = args.state_dir or DEFAULT_URIBUS_STATE_DIR
         on_statuses = _parse_csv(args.on_statuses)
