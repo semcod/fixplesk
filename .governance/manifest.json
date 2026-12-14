@@ -94,9 +94,11 @@
       },
       "infrastructure": {
         "ownedPaths": [
+          ".dockerignore",
           "Dockerfile*",
           "compose*.yml",
           "compose*.yaml",
+          "docker/**",
           "infra/**",
           ".github/workflows/**"
         ]
