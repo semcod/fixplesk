@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-002",
+  "summary": "Exclude managed governance files from ruff check",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-002/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "pyproject.toml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "331cdab5c9077fb340f18c4b6495c717038cf7a6",
+    "architecture": {
+      "components": [
+        {
+          "name": "ruff-config",
+          "paths": [
+            "pyproject.toml"
+          ]
+        }
+      ],
+      "dataChanges": [],
+      "decision": "Exclude digest-pinned .governance and wellmanifest_governance.py in [tool.ruff] extend-exclude.",
+      "interfaceChanges": [],
+      "responsibilityChanges": false,
+      "rollback": "Revert pyproject.toml ruff exclusion change.",
+      "status": "accepted",
+      "ui": {
+        "evidence": [],
+        "impact": "none",
+        "states": []
+      }
+    },
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "nonGoals": [
+      "Modify fixplesk Python modules or managed governance files"
+    ],
+    "outcome": "python -m ruff check . passes in CI while respecting pinned .governance digests.",
+    "runtimeDependencies": [],
+    "targetBranch": "main",
+    "validation": [
+      {
+        "commands": [
+          "ruff check .",
+          "./project/governance-check.sh"
+        ],
+        "criterion": "AC-01",
+        "evidence": "ruff check . skips .governance and wellmanifest_governance.py cleanly."
+      }
+    ]
+  }
+}

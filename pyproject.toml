@@ -66,7 +66,7 @@ gate = "project/governance-check.sh"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["examples/guard/reviewable-session"]
+extend-exclude = ["examples/guard/reviewable-session", ".governance", "wellmanifest_governance.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
