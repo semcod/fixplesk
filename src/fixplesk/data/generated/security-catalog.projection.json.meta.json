@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:fa9571857cb8dd3986fa0c31639a6f2337bc3fb259f5bee4804b62ac53bcbf60",
+  "entryCount": 36,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:a73e438055b519ab401cc54b9c3c10fe7a68bd7246d09899e059f6897ea7ec0d",
+      "format": "toon@1",
+      "path": "src/fixplesk/data/generated/security-catalog.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "SECURITY_CATALOG_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:4df3225ac02104bd61ba638c4cf71cd3ae46e6972d159499fd38b89233625a33",
+  "source": "src/fixplesk/data/security-catalog.registry.policy",
+  "specSha256": "sha256:9e8a884bc5d4bc528c9b5b1788d0520280faeb47d6ab6c8f3e6ffceb7620af37",
+  "target": "src/fixplesk/data/generated/security-catalog.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.scope/service-catalog/v1"
+}
