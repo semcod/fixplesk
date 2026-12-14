@@ -7,4 +7,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends php-cli passwd 
 WORKDIR /app
 COPY . /app
 RUN python -m pip install --no-cache-dir '.[dev]'
-CMD ["python", "-m", "pytest", "tests", "--ignore=tests/e2e", "-q", "-p", "no:cacheprovider", "--junitxml=/reports/twin-suite.xml", "--cov=fixplesk", "--cov-report=json:/reports/twin-coverage.json"]
+CMD ["python", "-m", "pytest", "tests", "--ignore=tests/e2e", "-q", "-o", "addopts=-ra", "-p", "no:cacheprovider", "--junitxml=/reports/twin-suite.xml", "--cov=fixplesk", "--cov-report=json:/reports/twin-coverage.json"]

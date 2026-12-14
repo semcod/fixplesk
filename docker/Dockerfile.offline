@@ -6,4 +6,4 @@ COPY . /app
 # Build needs a package index or prepared mirror. Runtime tests have no network.
 RUN python -m pip install --no-cache-dir '.[graphs,analysis,solver]' 'pytest>=8,<10'
 USER 65532:65532
-CMD ["python", "-m", "pytest", "tests/offline", "-q", "-p", "no:cacheprovider"]
+CMD ["python", "-m", "pytest", "tests/offline", "-q", "-o", "addopts=-ra", "-p", "no:cacheprovider"]
