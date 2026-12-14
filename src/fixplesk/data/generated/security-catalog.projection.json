@@ -1,0 +1,410 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S01",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S01"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S02",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S02"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S03",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S03"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S04",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S04"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S05",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S05"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S06",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S06"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S07",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S07"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S08",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S08"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S09",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S09"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S10",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S10"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S11",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S11"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S12",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S12"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S13",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S13"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S14",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S14"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S15",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S15"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S16",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S16"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S17",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S17"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S18",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S18"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S19",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S19"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S20",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S20"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S21",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S21"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S22",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S22"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S23",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S23"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S24",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S24"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S25",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S25"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S26",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S26"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S27",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S27"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S28",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S28"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S29",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S29"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S30",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S30"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S31",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S31"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S32",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S32"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S33",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S33"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S34",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S34"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S35",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S35"
+    },
+    {
+      "content_sha256": "sha256:46c3ce6c53b847971bb99c10a030d5af0afb7dc47eb976189d99b935564b93f6",
+      "effects": [
+        "read"
+      ],
+      "id": "S36",
+      "source_id": "SECURITY_SOURCES",
+      "source_kind": "soa-service",
+      "source_path": "src/fixplesk/data/security_catalog.json",
+      "uri": "soa-service://S36"
+    }
+  ],
+  "entry_count": 36,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "SECURITY_CATALOG_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "src/fixplesk/data/security-catalog.registry.policy",
+  "spec_sha256": "sha256:9e8a884bc5d4bc528c9b5b1788d0520280faeb47d6ab6c8f3e6ffceb7620af37",
+  "target_schema": "wellmanifest.scope/service-catalog/v1",
+  "ttl": null
+}
