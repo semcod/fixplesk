@@ -56,7 +56,12 @@ fixplesk = ["py.typed", "data/*.yml", "data/*.json"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
-addopts = "-ra"
+addopts = "-ra -p wellmanifest_governance"
+
+[tool.wellmanifest]
+standard = "0.20.176"
+revision = "fbb3607dee7f8048f9b960e6d38a3d64dfb49949"
+gate = "project/governance-check.sh"
 
 [tool.ruff]
 line-length = 100

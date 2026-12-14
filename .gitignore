@@ -18,3 +18,18 @@ config.local.toml
 .planfile/
 /.worktrees/
 .subactor/
+
+# Repository-local worktrees and operational state
+/.subactor/leases/
+/.subactor/sessions/
+/.subactor/recovery/
+/.subactor/receipts/
+/.subactor/cache/
+/.subactor/snapshots/
+*.egg
+
+# Explicit first-bootstrap payload leaves
+!/.subactor/
+/.subactor/*
+!/.subactor/.gitignore
+!/.subactor/manifest.json

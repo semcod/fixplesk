@@ -1,0 +1,43 @@
+{
+  "repository": "semcod/fixplesk",
+  "requiredChecks": [
+    {
+      "name": "synthetic-twin",
+      "workflowFile": ".github/workflows/docker.yml"
+    },
+    {
+      "name": "real-wordpress",
+      "workflowFile": ".github/workflows/docker.yml"
+    },
+    {
+      "name": "twin-demo",
+      "workflowFile": ".github/workflows/docker.yml"
+    },
+    {
+      "name": "governance / remote lifecycle",
+      "workflowFile": ".github/workflows/new-project-governance.yml"
+    },
+    {
+      "name": "governance / enforce",
+      "workflowFile": ".github/workflows/new-project-governance.yml"
+    },
+    {
+      "name": "offline-docker",
+      "workflowFile": ".github/workflows/offline.yml"
+    },
+    {
+      "name": "hardening-and-dr",
+      "workflowFile": ".github/workflows/release-hardening.yml"
+    },
+    {
+      "name": "python",
+      "workflowFile": ".github/workflows/tests.yml"
+    },
+    {
+      "name": "php",
+      "workflowFile": ".github/workflows/tests.yml"
+    }
+  ],
+  "schema": "new-project.required-checks/v1",
+  "version": 1
+}
