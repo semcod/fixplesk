@@ -1,0 +1,144 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "semcod-fixplesk",
+  "version": "1.0.0",
+  "repository": "https://github.com/semcod/fixplesk",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "discover_fixplesk_capabilities",
+      "uri": "proc://semcod-fixplesk/discover-capabilities/v1",
+      "description": "Build an immutable, secret-free CapabilityInventory from observed OS and Plesk profile data.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fixplesk/capabilities.py:discover_capabilities",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_data"
+        ],
+        "properties": {
+          "profile_data": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "id": "validate_fixplesk_readonly_sql",
+      "uri": "proc://semcod-fixplesk/validate-readonly-sql/v1",
+      "description": "Reject destructive or modifying SQL statements unless explicit write mode is requested.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fixplesk/db_safety.py:validate_sql_query",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sql"
+        ],
+        "properties": {
+          "sql": {
+            "type": "string",
+            "minLength": 1
+          },
+          "allow_writes": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "id": "redact_fixplesk_payload",
+      "uri": "proc://semcod-fixplesk/redact-payload/v1",
+      "description": "Recursively redact sensitive keys in diagnostic payloads before storage or display.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fixplesk/security.py:redact",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {}
+        }
+      }
+    },
+    {
+      "id": "compute_fixplesk_canonical_hash",
+      "uri": "proc://semcod-fixplesk/compute-canonical-hash/v1",
+      "description": "Compute a deterministic SHA-256 hash over canonically serialized JSON data.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fixplesk/security.py:canonical_hash",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {}
+        }
+      }
+    },
+    {
+      "id": "validate_fixplesk_https_url",
+      "uri": "proc://semcod-fixplesk/validate-https-url/v1",
+      "description": "Validate that a target endpoint uses HTTPS without disallowed URL components.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fixplesk/security.py:https_url",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "allow_path": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "id": "match_fixplesk_dsl_condition",
+      "uri": "proc://semcod-fixplesk/match-dsl-condition/v1",
+      "description": "Evaluate a declarative fixplesk DSL rule condition against a diagnostic context.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fixplesk/dsl.py:matches",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "condition",
+          "context"
+        ],
+        "properties": {
+          "condition": {
+            "type": "object"
+          },
+          "context": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}
