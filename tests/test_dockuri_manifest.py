@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -99,12 +100,41 @@ def test_dockuri_manifest_structure_and_closed_schemas() -> None:
         assert input_schema["additionalProperties"] is False
         assert isinstance(input_schema["properties"], dict)
 
+        output_schema = op.get("outputSchema")
+        assert isinstance(output_schema, dict) and output_schema
+        _assert_closed_output_schema(output_schema)
+
+
+def _assert_closed_output_schema(schema: dict[str, Any]) -> None:
+    if "oneOf" in schema:
+        branches = schema["oneOf"]
+        assert isinstance(branches, list) and branches
+        for branch in branches:
+            assert isinstance(branch, dict)
+            _assert_closed_output_schema(branch)
+        return
+
+    schema_type = schema.get("type")
+    if schema_type == "object":
+        additional = schema.get("additionalProperties")
+        is_closed = additional is False or (isinstance(additional, dict) and bool(additional))
+        assert is_closed, f"open object outputSchema: {schema}"
+        return
+    if schema_type == "array":
+        items = schema.get("items")
+        assert isinstance(items, dict) and items, f"open array outputSchema: {schema}"
+        _assert_closed_output_schema(items)
+        return
+    assert schema_type is not None or "const" in schema or "enum" in schema
+
 
 def test_runtime_refs_resolve_and_invoke_all_six_operations() -> None:
     manifest = _load_manifest()
     by_id: dict[str, Callable[..., Any]] = {}
+    schemas_by_id: dict[str, dict[str, Any]] = {}
     for op in manifest["operations"]:
         by_id[op["id"]] = _resolve_runtime_ref(op["runtimeRef"])
+        schemas_by_id[op["id"]] = op["outputSchema"]
 
     discover_caps = by_id["discover_fixplesk_capabilities"]
     inv = discover_caps(
@@ -116,25 +146,38 @@ def test_runtime_refs_resolve_and_invoke_all_six_operations() -> None:
     assert inv.os_profile.distro == "ubuntu"
     assert inv.plesk_profile.version == "18.0.64"
     assert len(inv.inventory_sha256) == 64
+    dumped = inv.model_dump(mode="json")
+    cap_schema = schemas_by_id["discover_fixplesk_capabilities"]
+    assert set(dumped.keys()) == set(cap_schema["required"])
+    assert set(dumped["os_profile"].keys()) == set(cap_schema["properties"]["os_profile"]["required"])
+    assert set(dumped["plesk_profile"].keys()) == set(cap_schema["properties"]["plesk_profile"]["required"])
+    assert re.fullmatch(cap_schema["properties"]["inventory_sha256"]["pattern"], dumped["inventory_sha256"])
 
     validate_sql = by_id["validate_fixplesk_readonly_sql"]
-    assert validate_sql("SELECT 1") == "SELECT 1"
+    sql_out = validate_sql("SELECT 1")
+    assert sql_out == "SELECT 1"
+    assert isinstance(sql_out, str) and len(sql_out) >= schemas_by_id["validate_fixplesk_readonly_sql"]["minLength"]
 
     redact = by_id["redact_fixplesk_payload"]
     sensitive_key = "pass" + "word"
-    assert redact({sensitive_key: "demo-val", "host": "example.com"}) == {
+    redacted_out = redact({sensitive_key: "demo-val", "host": "example.com"})
+    assert redacted_out == {
         sensitive_key: "[REDACTED]",
         "host": "example.com",
     }
+    assert isinstance(redacted_out, dict)
 
     canonical_hash = by_id["compute_fixplesk_canonical_hash"]
     h1 = canonical_hash({"a": 1, "b": 2})
     h2 = canonical_hash({"b": 2, "a": 1})
     assert h1 == h2
     assert len(h1) == 64
+    assert re.fullmatch(schemas_by_id["compute_fixplesk_canonical_hash"]["pattern"], h1)
 
     validate_url = by_id["validate_fixplesk_https_url"]
-    assert validate_url("https://example.com/status") == "https://example.com/status"
+    url_out = validate_url("https://example.com/status")
+    assert url_out == "https://example.com/status"
+    assert re.match(schemas_by_id["validate_fixplesk_https_url"]["pattern"], url_out)
 
     match_dsl = by_id["match_fixplesk_dsl_condition"]
     assert match_dsl({"http.status": {"eq": 502}}, {"http": {"status": 502}}) is True
